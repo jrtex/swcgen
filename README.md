@@ -1,0 +1,39 @@
+# SW5e Character Builder
+
+A web app for creating level-1 characters for [Star Wars 5e (SW5e)](https://sw5e.com), the Star Wars adaptation of D&D 5th edition.
+
+It walks you through each step of building a character:
+
+- **Species**: all 30 core species, including droids
+- **Class**: all 10 classes, with level-1 choices such as skills, fighting style, expertise and maneuvers
+- **Ability scores**: entered by hand, with species and feat bonuses applied automatically
+- **Background**: the 20 core backgrounds
+- **Feat**: any feat, with the background's suggestions highlighted and prerequisites flagged
+- **Powers**: Force and tech power picker for casting classes
+- **Details**: name, personality, appearance and backstory
+
+The finished character is shown as a character sheet that you can print or save as a PDF. Characters are saved in your browser, and you can export or import them as JSON files.
+
+## Running it
+
+Requires [Node.js](https://nodejs.org) 18 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173.
+
+## Other commands
+
+| Command | What it does |
+|---|---|
+| `npm test` | Run the rules tests |
+| `npm run build` | Build a static site into `dist/` |
+| `npm run preview` | Serve the built site locally |
+| `npm run fetch-data` | Refresh the rules data from the SW5e API |
+
+## Credits
+
+Rules content comes from [SW5e.com](https://sw5e.com), a fan-made, non-commercial project. Star Wars is a trademark of Lucasfilm Ltd. This project is not affiliated with either.
