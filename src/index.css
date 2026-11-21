@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+:root[data-theme='dark'] {
+  --bg: 8 12 18;
+  --panel: 14 20 30;
+  --panel2: 21 30 44;
+  --line: 42 57 78;
+  --ink: 222 231 241;
+  --muted: 138 155 177;
+  --accent: 94 200 255;
+  --warn: 255 182 72;
+  --ok: 96 214 146;
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --bg: 238 242 247;
+  --panel: 255 255 255;
+  --panel2: 232 238 245;
+  --line: 203 213 226;
+  --ink: 18 27 40;
+  --muted: 86 101 120;
+  --accent: 0 116 178;
+  --warn: 176 100 0;
+  --ok: 18 132 74;
+  color-scheme: light;
+}
+
+html,
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--ink));
+}
+body {
+  @apply font-sans antialiased;
+  background-image: radial-gradient(ellipse at top, rgb(var(--accent) / 0.07), transparent 60%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-lg border border-line bg-panel;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-line bg-panel2 px-3 py-1.5 text-sm font-medium text-ink transition hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line disabled:hover:text-ink;
+  }
+  .btn-primary {
+    @apply border-accent bg-accent/15 text-accent hover:bg-accent/25;
+  }
+  .btn-danger {
+    @apply hover:border-warn hover:text-warn;
+  }
+  .input {
+    @apply w-full rounded-md border border-line bg-bg px-2.5 py-1.5 text-sm text-ink placeholder:text-muted/70 focus:border-accent focus:outline-none;
+  }
+  .label {
+    @apply font-mono text-xs uppercase tracking-[0.12em] text-muted;
+  }
+  .h-section {
+    @apply font-mono text-sm uppercase tracking-[0.18em] text-accent;
+  }
+  .chip {
+    @apply rounded-full border border-line px-2.5 py-1 text-sm transition hover:border-accent disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-line;
+  }
+  .chip-on {
+    @apply border-accent bg-accent/15 text-accent;
+  }
+  .badge {
+    @apply inline-flex items-center rounded border px-1.5 py-px font-mono text-[10px] uppercase tracking-wider;
+  }
+}
+
+/* Markdown from the SW5e API */
+.prose-sw {
+  @apply text-sm leading-relaxed text-ink/90;
+}
+.prose-sw p {
+  @apply my-2;
+}
+.prose-sw ul {
+  @apply my-2 list-disc pl-5;
+}
+.prose-sw ol {
+  @apply my-2 list-decimal pl-5;
+}
+.prose-sw h4,
+.prose-sw h5 {
+  @apply mt-3 font-semibold text-ink;
+}
+.prose-sw strong {
+  @apply text-ink;
+}
+.prose-sw blockquote {
+  @apply my-2 border-l-2 border-line pl-3 text-muted;
+}
+.prose-sw hr {
+  @apply my-2 border-line;
+}
+.prose-sw table {
+  @apply my-2 w-full text-xs;
+}
+.prose-sw th,
+.prose-sw td {
+  @apply border border-line px-1.5 py-0.5 text-left;
+}
+
+@media print {
+  :root,
+  :root[data-theme] {
+    --bg: 255 255 255;
+    --panel: 255 255 255;
+    --panel2: 245 245 245;
+    --line: 170 170 170;
+    --ink: 0 0 0;
+    --muted: 70 70 70;
+    --accent: 0 0 0;
+    --warn: 120 70 0;
+    --ok: 0 0 0;
+  }
+  body {
+    background-image: none;
+    font-size: 11px;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-break-avoid {
+    break-inside: avoid;
+  }
+  @page {
+    margin: 12mm;
+  }
+}

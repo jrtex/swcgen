@@ -1,0 +1,73 @@
+import { useEffect } from 'react';
+import { useRoute, href } from './router';
+import { useStore } from './store';
+import Roster from './pages/Roster';
+import Builder from './pages/Builder';
+import Sheet from './pages/Sheet';
+
+export default function App() {
+  const route = useRoute();
+  const theme = useStore((s) => s.settings.theme);
+  const setSettings = useStore((s) => s.setSettings);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  // Expand all <details> when printing so feature/power text is included, then restore.
+  useEffect(() => {
+    let opened: HTMLDetailsElement[] = [];
+    const before = () => {
+      opened = [...document.querySelectorAll('details:not([open])')] as HTMLDetailsElement[];
+      opened.forEach((el) => (el.open = true));
+    };
+    const after = () => {
+      opened.forEach((el) => (el.open = false));
+      opened = [];
+    };
+    window.addEventListener('beforeprint', before);
+    window.addEventListener('afterprint', after);
+    return () => {
+      window.removeEventListener('beforeprint', before);
+      window.removeEventListener('afterprint', after);
+    };
+  }, []);
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <header className="no-print border-b border-line bg-panel/80 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
+          <a href={href.roster()} className="flex items-center gap-2.5">
+            <svg viewBox="0 0 32 32" className="h-7 w-7 text-accent" aria-hidden>
+              <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" strokeWidth="2.5" />
+              <circle cx="16" cy="16" r="4" fill="currentColor" />
+              <path d="M16 3v6M16 23v6M3 16h6M23 16h6" stroke="currentColor" strokeWidth="1.5" />
+            </svg>
+            <span className="font-mono text-sm uppercase tracking-[0.2em]">
+              SW5e <span className="text-accent">Character Builder</span>
+            </span>
+          </a>
+          <button
+            className="btn"
+            onClick={() => setSettings({ theme: theme === 'dark' ? 'light' : 'dark' })}
+            aria-label="Toggle light/dark theme"
+          >
+            {theme === 'dark' ? '☀ Light' : '☾ Dark'}
+          </button>
+        </div>
+      </header>
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
+        {route.page === 'roster' && <Roster />}
+        {route.page === 'builder' && <Builder id={route.id} step={route.step} />}
+        {route.page === 'sheet' && <Sheet id={route.id} />}
+      </main>
+      <footer className="no-print border-t border-line py-4 text-center text-xs text-muted">
+        Rules content from{' '}
+        <a className="underline hover:text-accent" href="https://sw5e.com" target="_blank" rel="noreferrer">
+          SW5e.com
+        </a>{' '}
+        (fan-made, non-commercial). Star Wars is a trademark of Lucasfilm Ltd. Not affiliated.
+      </footer>
+    </div>
+  );
+}

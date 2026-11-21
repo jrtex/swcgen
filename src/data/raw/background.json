@@ -1,0 +1,3842 @@
+[
+ {
+  "name": "Agent",
+  "flavorText": "Many organizations active in the galaxy aren't bound by strictures of geography. These factions pursue their agendas without regard for political boundaries, and their members operate anywhere the organization deems necessary. These groups employ listeners, rumormongers, smugglers, mercenaries, cache-holders (people who guard caches of wealth or items for use by the faction's operatives), haven keepers, and message drop minders, to name a few. At the core of every faction are those who don't merely fulfill a small function for that organization, but who serve as its hands, head, and heart. As a prelude to your adventuring career (and in preparation for it), you served as an agent of a particular faction. You might have operated openly or secretly, depending on the faction and its goals, as well as how those goals mesh with your own. Becoming an adventurer doesn't necessarily require you to relinquish membership in your faction (though you can choose to do so), and it might enhance your status in the faction.",
+  "skillProficiencies": "Choose two from Deception, Investigation, Lore, and Persuasion",
+  "toolProficiencies": null,
+  "languages": "Two of your choice",
+  "suggestedCharacteristics": "Agents are shaped by their experience in their faction's communities. Their study of the history and tenets of their faction and their relationships to it affect their mannerisms and ideals. Their flaws might be some hidden hypocrisy or heretical idea, or an ideal or bond taken to an extreme.",
+  "featureName": "Safe Haven",
+  "featureText": "As a faction agent, you have access to a secret network of supporters and operatives who can provide assistance on your adventures. You know a set of secret signs and passwords you can use to identify such operatives, who can provide you with access to a hidden safe house, free room and board, or assistance in finding information. These agents never risk their lives for you or risk revealing their true identities.\r\n",
+  "featOptions": [
+   {
+    "name": "Silver-Tongued",
+    "roll": 1,
+    "description": null
+   },
+   {
+    "name": "Investigator",
+    "roll": 2,
+    "description": null
+   },
+   {
+    "name": "Loremaster",
+    "roll": 3,
+    "description": null
+   },
+   {
+    "name": "Charmer",
+    "roll": 4,
+    "description": null
+   },
+   {
+    "name": "Linguist",
+    "roll": 5,
+    "description": null
+   },
+   {
+    "name": "Alert",
+    "roll": 6,
+    "description": null
+   },
+   {
+    "name": "Observant",
+    "roll": 7,
+    "description": null
+   },
+   {
+    "name": "Practiced",
+    "roll": 8,
+    "description": null
+   }
+  ],
+  "personalityTraitOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I idolize a particular hero of my faction, and constantly refer to that person's deeds and example."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I can find common ground between the fiercest enemies, empathizing with them and always working towards peace."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I see omens in every event and action."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "Nothing can shake my optimistic attitude."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I quote (or misquote) sacred texts and proverbs in almost every situation."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I am tolerant (or intolerant) of other factions and respect (or condemn) them."
+   },
+   {
+    "name": null,
+    "roll": 7,
+    "description": "I've enjoyed fine food, drink, and high society among my faction's elite. Rough living grates on me."
+   },
+   {
+    "name": null,
+    "roll": 8,
+    "description": "I have little practical experience dealing with people in the  world."
+   }
+  ],
+  "idealOptions": [
+   {
+    "name": "Tradition",
+    "roll": 1,
+    "description": "The ancient traditions of worship and sacrifice must be preserved and upheld. (Lawful)"
+   },
+   {
+    "name": "Charity",
+    "roll": 2,
+    "description": "I always try to help those in need, no matter what the personal cost. (Light)"
+   },
+   {
+    "name": "Change",
+    "roll": 3,
+    "description": "We must help bring about the changes the gods are constantly working in the world. (Chaotic)"
+   },
+   {
+    "name": "Power",
+    "roll": 4,
+    "description": "I hope to one day rise to the top of my faith's religious hierarchy. (Lawful)"
+   },
+   {
+    "name": "Faith",
+    "roll": 5,
+    "description": "I trust that my leader will guide my actions, I have faith that if I work hard, things will go well. (Lawful)"
+   },
+   {
+    "name": "Aspiration",
+    "roll": 6,
+    "description": "I seek to prove myself worthy of my leader's favor by matching my actions against his or her teachings. (Any)"
+   }
+  ],
+  "flawOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I judge others harshly, and myself even more severely."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I put too much trust in those who wield power within my faction's hierarchy."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "My piety sometimes leads me to blindly trust those that profess faith in my faction."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I am inflexible in my thinking."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I am suspicious of strangers and expect the worst of them."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "Once I pick a goal, I become obsessed with it to the detriment of everything else in my life."
+   }
+  ],
+  "bondOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I would die to recover an artifact of my faction that was lost long ago."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I will someday get revenge on the corrupt faction hierarchy who branded me a heretic."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I owe my life to the faction member who took me in when my parents died."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "Everything I do is for the common people."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I will do anything to protect the faction where I served."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I seek to preserve a sacred text that my enemies consider heretical and seek to destroy."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Bounty Hunter",
+  "flavorText": "Before you became an adventurer, your life was already full of conflict and excitement, because you made a living tracking down people for pay. Unlike some people who collect bounties, though, you aren't a savage who follows quarry into or through the wilderness. You're involved in a lucrative trade, in the place where you live, that routinely tests your skills and survival instincts. What's more, you aren't alone, as a bounty hunter in the wild would be: you routinely interact with both the criminal subculture and other bounty hunters, maintaining contacts in both areas to help you succeed.\r\n\r\nYou might be a cunning thief-catcher, prowling the rooftops to catch one of the myriad burglars of the city. Perhaps you are someone who has your ear to the street, aware of the doings of street gangs. You might be a \"velvet mask\" bounty hunter, one who blends in with high society and noble circles in order to catch the criminals that prey on the rich, whether pickpockets or con artists. As a member of an adventuring party, you might find it more difficult to pursue a personal agenda that doesn't fit with the group's objectives - but on the other hand, you can take down much more formidable targets with the help of your companions.",
+  "skillProficiencies": "Choose two from Deception, Insight, Persuasion, and Stealth",
+  "toolProficiencies": "Your choice of demolitions kit, security kit, or slicer's kit",
+  "languages": "One of your choice",
+  "suggestedCharacteristics": "Your bond might involve other bounty hunters or the organizations or individuals that employ you. Your ideal could be associated with your determination always to catch your quarry or your desire to maintain your reputation for being dependable.",
+  "featureName": "Ear to the Ground",
+  "featureText": "You are in frequent contact with people in the segment of society that your chosen quarries move through. These people might be associated with the criminal underworld, the rough-and-tumble folk of the streets, or members of high society. This connection comes in the form of a contact in any city you visit, a person who provides information about the people and places of the local area.\r\n",
+  "featOptions": [
+   {
+    "name": "Silver-Tongued",
+    "roll": 1,
+    "description": null
+   },
+   {
+    "name": "Empathic",
+    "roll": 2,
+    "description": null
+   },
+   {
+    "name": "Charmer",
+    "roll": 3,
+    "description": null
+   },
+   {
+    "name": "Stealthy",
+    "roll": 4,
+    "description": null
+   },
+   {
+    "name": "Specialist",
+    "roll": 5,
+    "description": null
+   },
+   {
+    "name": "Linguist",
+    "roll": 6,
+    "description": null
+   },
+   {
+    "name": "Alert",
+    "roll": 7,
+    "description": null
+   },
+   {
+    "name": "Athlete",
+    "roll": 8,
+    "description": null
+   }
+  ],
+  "personalityTraitOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I always have a plan for what to do when things go wrong."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I am always calm, no matter what the situation. I never raise my voice or let my emotions control me."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "The first thing I do in a new place is note the locations of everything valuable � or where such things could be hidden."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I would rather make a new friend than a new enemy."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I am incredibly slow to trust. Those who seem the fairest often have the most to hide."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I don't pay attention to the risks in a situation. Never tell me the odds."
+   },
+   {
+    "name": null,
+    "roll": 7,
+    "description": "The best way to get me to do something is to tell me I can't do it."
+   },
+   {
+    "name": null,
+    "roll": 8,
+    "description": "I blow up at the slightest insult."
+   }
+  ],
+  "idealOptions": [
+   {
+    "name": "Honor",
+    "roll": 1,
+    "description": "I don't steal from others in the trade. (Lawful)"
+   },
+   {
+    "name": "Freedom",
+    "roll": 2,
+    "description": "Chains are meant to be broken, as are those who would forge them. (Chaotic)"
+   },
+   {
+    "name": "Charity",
+    "roll": 3,
+    "description": "I steal from the wealthy so that I can help people in need. (Light)"
+   },
+   {
+    "name": "Greed",
+    "roll": 4,
+    "description": "I will do whatever it takes to become wealthy. (Dark)"
+   },
+   {
+    "name": "People",
+    "roll": 5,
+    "description": "I'm loyal to my friends, not to any ideals, and everyone else can jog on for all I care. (Neutral)"
+   },
+   {
+    "name": "Redemption",
+    "roll": 6,
+    "description": "There's a spark of good in everyone. (Light)"
+   }
+  ],
+  "flawOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "When I see something valuable, I can't think about anything but how to steal it."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "When faced with a choice between money and my friends, I usually choose the money."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "If there's a plan, I'll forget it. If I don't forget it, I'll ignore it."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I have a �tell� that reveals when I'm lying."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I turn tail and run when things look bad."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "An innocent person is in prison for a crime that I committed. I'm okay with that."
+   }
+  ],
+  "bondOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I'm trying to pay off an old debt I owe to a generous benefactor."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "My ill-gotten gains go to support my family."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "Something important was taken from me, and I aim to steal it back."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I will become the greatest thief that ever lived."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I'm guilty of a terrible crime. I hope I can redeem myself for it."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "Someone I loved died because of a mistake I made. That will never happen again."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Criminal",
+  "flavorText": "You are an experienced criminal with a history of breaking the law. You have spent a lot of time among other criminals and still have contacts within the criminal underworld. You're far closer than most people to the world of murder, theft, and violence that pervades the underbelly of civilization, and you have survived up to this point by flouting the rules and regulations of society.",
+  "skillProficiencies": "Choose two from Deception, Intimidation, Sleight of Hand, and Stealth",
+  "toolProficiencies": "One type of gaming set, your choice of demolitions kit, security kit, or slicer's kit",
+  "languages": null,
+  "suggestedCharacteristics": "Criminals might seem like villains on the surface, and many of them are villainous to the core. But some have an abundance of endearing, if not redeeming, characteristics. There might be honor among thieves, but criminals rarely show any respect for law or authority. ",
+  "featureName": "Criminal Contact",
+  "featureText": "You have a reliable and trustworthy contact who acts as your liaison to a network of other criminals. You know how to get messages to and from your contact, even over great distances; specifically, you know the local messengers, corrupt caravan masters, and seedy sailors who can deliver messages for you.\r\n",
+  "featOptions": [
+   {
+    "name": "Silver-Tongued",
+    "roll": 1,
+    "description": null
+   },
+   {
+    "name": "Threatening",
+    "roll": 2,
+    "description": null
+   },
+   {
+    "name": "Quick-Fingered",
+    "roll": 3,
+    "description": null
+   },
+   {
+    "name": "Stealthy",
+    "roll": 4,
+    "description": null
+   },
+   {
+    "name": "Competitor",
+    "roll": 5,
+    "description": null
+   },
+   {
+    "name": "Specialist",
+    "roll": 6,
+    "description": null
+   },
+   {
+    "name": "Feigned Confidence",
+    "roll": 7,
+    "description": null
+   },
+   {
+    "name": "Observant",
+    "roll": 8,
+    "description": null
+   }
+  ],
+  "personalityTraitOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I always have a plan for what to do when things go wrong."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I am always calm, no matter what the situation. I never raise my voice or let my emotions control me."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "The first thing I do in a new place is note the locations of everything valuable � or where such things could be hidden."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I would rather make a new friend than a new enemy."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I am incredibly slow to trust. Those who seem the fairest often have the most to hide."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I don't pay attention to the risks in a situation. Never tell me the odds."
+   },
+   {
+    "name": null,
+    "roll": 7,
+    "description": "The best way to get me to do something is to tell me I can't do it."
+   },
+   {
+    "name": null,
+    "roll": 8,
+    "description": "I blow up at the slightest insult."
+   }
+  ],
+  "idealOptions": [
+   {
+    "name": "Honor",
+    "roll": 1,
+    "description": "I don't steal from others in the trade. (Lawful)"
+   },
+   {
+    "name": "Freedom",
+    "roll": 2,
+    "description": "Chains are meant to be broken, as are those who would forge them. (Chaotic)"
+   },
+   {
+    "name": "Charity",
+    "roll": 3,
+    "description": "I steal from the wealthy so that I can help people in need. (Light)"
+   },
+   {
+    "name": "Greed",
+    "roll": 4,
+    "description": "I will do whatever it takes to become wealthy. (Dark)"
+   },
+   {
+    "name": "People",
+    "roll": 5,
+    "description": "I'm loyal to my friends, not to any ideals, and everyone else can take a trip down the Styx for all I care. (Neutral)"
+   },
+   {
+    "name": "Redemption",
+    "roll": 6,
+    "description": "There's a spark of good in everyone. (Light)"
+   }
+  ],
+  "flawOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "When I see something valuable, I can't think about anything but how to steal it."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "When faced with a choice between money and my friends, I usually choose the money."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "If there's a plan, I'll forget it. If I don't forget it, I'll ignore it."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I have a �tell� that reveals when I'm lying."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I turn tail and run when things look bad."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "An innocent person is in prison for a crime that I committed. I'm okay with that."
+   }
+  ],
+  "bondOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I'm trying to pay off an old debt I owe to a generous benefactor."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "My ill-gotten gains go to support my family."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "Something important was taken from me, and I aim to steal it back."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I will become the greatest thief that ever lived."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I'm guilty of a terrible crime. I hope I can redeem myself for it."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "Someone I loved died because of a mistake I made. That will never happen again."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Entertainer",
+  "flavorText": "You thrive in front of an audience, knowing how to entrance them, entertain them, and even inspire them. Your poetics can stir the hearts of those who hear you, awakening grief or joy, laughter or anger. Your music raises their spirits or captures their sorrow. Your dance steps captivate, your humor cuts to the quick. Whatever techniques you use, your art is your life.",
+  "skillProficiencies": "Choose two from Acrobatics, Insight, Performance, and Sleight of Hand",
+  "toolProficiencies": "Disguise kit, one type of musical instrument",
+  "languages": null,
+  "suggestedCharacteristics": "Successful entertainers have to be able to capture and hold an audience's attention, so they tend to have flamboyant or forceful personalities. They're inclined toward the romantic and often cling to high-minded ideals about the practice of art and the appreciation of beauty.",
+  "featureName": "By Popular Demand",
+  "featureText": "You can always find a place to perform, usually in an inn or cantina but possibly with a circus, at a theater, or even in a noble's court. At such a place, you receive free lodging and food of a modest or comfortable standard (depending on the quality of the establishment), as long as you perform each night. In addition, your performance makes you something of a local figure. When strangers recognize you in a town where you have performed, they typically take a liking to you.\r\n",
+  "featOptions": [
+   {
+    "name": "Acrobat",
+    "roll": 1,
+    "description": null
+   },
+   {
+    "name": "Empathic",
+    "roll": 2,
+    "description": null
+   },
+   {
+    "name": "Performer",
+    "roll": 3,
+    "description": null
+   },
+   {
+    "name": "Quick-Fingered",
+    "roll": 4,
+    "description": null
+   },
+   {
+    "name": "Specialist",
+    "roll": 5,
+    "description": null
+   },
+   {
+    "name": "Entertainer",
+    "roll": 6,
+    "description": null
+   },
+   {
+    "name": "Practiced",
+    "roll": 7,
+    "description": null
+   },
+   {
+    "name": "Actor",
+    "roll": 8,
+    "description": null
+   }
+  ],
+  "personalityTraitOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I know a story relevant to almost every situation."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "Whenever I come to a new place, I collect local rumors and spread gossip."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I'm a hopeless romantic, always searching for that �special someone.�"
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "Nobody stays angry at me or around me for long, since I can defuse any amount of tension."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I love a good insult, even one directed at me."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I get bitter if I'm not the center of attention."
+   },
+   {
+    "name": null,
+    "roll": 7,
+    "description": "I'll settle for nothing less than perfection."
+   },
+   {
+    "name": null,
+    "roll": 8,
+    "description": "I change my mood or my mind as quickly as I change key in a song."
+   }
+  ],
+  "idealOptions": [
+   {
+    "name": "Beauty",
+    "roll": 1,
+    "description": "When I perform, I make the world better than it was. (Light)"
+   },
+   {
+    "name": "Tradition",
+    "roll": 2,
+    "description": "The stories, legends, and songs of the past must never be forgotten, for they teach us who we are. (Lawful)"
+   },
+   {
+    "name": "Creativity",
+    "roll": 3,
+    "description": "The world is in need of new ideas and bold action. (Chaotic)"
+   },
+   {
+    "name": "Greed",
+    "roll": 4,
+    "description": "I'm only in it for the money and fame. (Dark)"
+   },
+   {
+    "name": "People",
+    "roll": 5,
+    "description": "I like seeing the smiles on people's faces when I perform. That's all that matters. (Neutral)"
+   },
+   {
+    "name": "Honesty",
+    "roll": 6,
+    "description": "Art should reflect the soul; it should come from within and reveal who we really are. (Any)"
+   }
+  ],
+  "flawOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I'll do anything to win fame and renown."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I'm a sucker for a pretty face."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "A scandal prevents me from ever going home again. That kind of trouble seems to follow me around."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I once satirized a noble who still wants my head. It was a mistake that I will likely repeat."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I have trouble keeping my true feelings hidden. My sharp tongue lands me in trouble."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "Despite my best efforts, I am unreliable to my friends."
+   }
+  ],
+  "bondOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "My instrument is my most treasured possession, and it reminds me of someone I love."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "Someone stole my precious instrument, and someday I'll get it back."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I want to be famous, whatever it takes."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I idolize a hero of the old tales and measure my deeds against that person's."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I will do anything to prove myself superior to my hated rival."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I would do anything for the other members of my old troupe."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Force Adept",
+  "flavorText": "You are keenly attuned to the flow of the mysterious energy field known as the Force.  With proper training, you could learn to consciously sense and manipulate that energy further.  As it is, you may appear to have heightened senses, extremely quick reflexes, an intuitive understanding of others, or an uncanny ability to persuade people to your way of thinking. Your powers may have lain dormant for a long time, perhaps you felt something inside of you but never knew what it was. Perhaps your abilities were awoken by a strong encounter with another force-sensitive with the powers of the Force, or an object associated with the Force, such as a lightsaber.\r\n",
+  "skillProficiencies": "Choose two from Deception, Insight, Perception, and Persuasion",
+  "toolProficiencies": "Two of your choice of artisan's implements, gaming sets, or musical instruments",
+  "languages": null,
+  "suggestedCharacteristics": "Force adepts can come from all walks of life and have varied life experiences.  Often, though, there is an underlying influence that the Force has on the personalities of Force Adepts, especially once they begin to be conscious of their connection to the Force. ",
+  "featureName": "Guided by the Force",
+  "featureText": "When you attempt to learn a piece of knowledge, you often instinctively know where or from whom you can obtain it. Usually, this information comes from a seemingly random person, book, or data file. Your GM might rule that the knowledge you seek is secreted away in an almost inaccessible place, or that it simply cannot be found.\r\n",
+  "featOptions": [
+   {
+    "name": "Silver-Tongued",
+    "roll": 1,
+    "description": null
+   },
+   {
+    "name": "Empathic",
+    "roll": 2,
+    "description": null
+   },
+   {
+    "name": "Perceptive",
+    "roll": 3,
+    "description": null
+   },
+   {
+    "name": "Charmer",
+    "roll": 4,
+    "description": null
+   },
+   {
+    "name": "Crafter",
+    "roll": 5,
+    "description": null
+   },
+   {
+    "name": "Competitor",
+    "roll": 6,
+    "description": null
+   },
+   {
+    "name": "Entertainer",
+    "roll": 7,
+    "description": null
+   },
+   {
+    "name": "Force-Sensitive",
+    "roll": 8,
+    "description": null
+   }
+  ],
+  "personalityTraitOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I see omens in every event and action. The Force tries to speak to us, we just need to listen."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I am always calm, no matter what the situation. I never raise my voice or let my emotions control me."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "The Force has chosen me for a greater purpose.  I am destined for greatness."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I would rather make a new friend than a new enemy. We are all connected to each other."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I've always been good at everything and things come to me naturally, but I am proud of my accomplishments."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I don�t pay attention to the risks in a situation. The odds are always in my favor."
+   },
+   {
+    "name": null,
+    "roll": 7,
+    "description": "The best way to get me to do something is to tell me I can�t do it."
+   },
+   {
+    "name": null,
+    "roll": 8,
+    "description": "My emotions sometimes get the most of me, but they help me succeed."
+   }
+  ],
+  "idealOptions": [
+   {
+    "name": "Dilligence",
+    "roll": 1,
+    "description": "I seek to prove myself worthy of the Force by matching my actions against the Jedi teachings. (Lawful)"
+   },
+   {
+    "name": "Change",
+    "roll": 2,
+    "description": "We must help bring about the changes the Force is constantly working in the world. (Chaotic)"
+   },
+   {
+    "name": "Redemption",
+    "roll": 3,
+    "description": "There's a spark of good in everyone. (Light)"
+   },
+   {
+    "name": "Power",
+    "roll": 4,
+    "description": "I will do whatever it takes to have power. (Dark)"
+   },
+   {
+    "name": "Faith",
+    "roll": 5,
+    "description": "I trust that the Force will guide my actions; I have faith that if I work hard, things will go well. (Neutral)"
+   },
+   {
+    "name": "Growth",
+    "roll": 6,
+    "description": "Self-improvement is an unending chore, but one that must be done. (Any)"
+   }
+  ],
+  "flawOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "My faith in the Force sometimes leads me to blindly trust others that profess that same faith."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "The Jedi and Sith worship the Force as a religion. I think they are idiots for worshipping a hammer."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I'm convinced of the significance of my destiny, and blind to my shortcomings and the risk of failure."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I have trouble trusting in my allies that don't share my connection to the Force."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I remember every insult I've received and nurse a silent resentment toward anyone who's ever wronged me."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "Once I pick a goal, I become obsessed with it to the detriment of everything else in my life."
+   }
+  ],
+  "bondOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I'm searching for instruction in the ways of the Force."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I am fully dedicated to the will of the Force.  It leads and I follow."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I must return a relic to the temple it was taken from."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I will become the greatest user of the Force that ever lived."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I�m guilty of a terrible crime. I hope I can redeem myself for it."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "Someone I loved died because of a mistake I made. That will never happen again."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Gambler",
+  "flavorText": "You are a skilled gambler who spends most of your time in casinos, bar rooms, and gambling dens. Are your activities legal, or do you break the law? Have you ever cheated in a game, or do you play by the rules? No matter what, your life has been one of excitement, chance, and danger.",
+  "skillProficiencies": "Choose two from Deception, Insight, Intimidation, and Sleight of Hand",
+  "toolProficiencies": "Two types of gaming sets",
+  "languages": null,
+  "suggestedCharacteristics": "Gambling is your passion, for better or for worse. Most gamblers see their vices as virtues, and overlook things in their pursuit of the rush.",
+  "featureName": "Let's Make It Interesting",
+  "featureText": "You can convince nearly anyone to put up something they aren't normally willing to part with (property or information) in a game of chance. Your GM might rule that they will only agree to a game of their choosing, and they may only agree if they feel the odds are in their favor.\r\n",
+  "featOptions": [
+   {
+    "name": "Silver-Tongued",
+    "roll": 1,
+    "description": null
+   },
+   {
+    "name": "Empathic",
+    "roll": 2,
+    "description": null
+   },
+   {
+    "name": "Threatening",
+    "roll": 3,
+    "description": null
+   },
+   {
+    "name": "Quick-Fingered",
+    "roll": 4,
+    "description": null
+   },
+   {
+    "name": "Competitor",
+    "roll": 5,
+    "description": null
+   },
+   {
+    "name": "Keen Mind",
+    "roll": 6,
+    "description": null
+   },
+   {
+    "name": "Observant",
+    "roll": 7,
+    "description": null
+   },
+   {
+    "name": "Practiced",
+    "roll": 8,
+    "description": null
+   }
+  ],
+  "personalityTraitOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I like to impress everyone I meet with a simple trick or a quick joke."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I constantly make side bets on everything that happens around me."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "No matter how high the stakes, I always appear calm."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I try to be unpredictable, so no one will know when I'm bluffing."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I never back down from a challenge."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I can't get satisfaction out of something if the stakes are too low."
+   },
+   {
+    "name": null,
+    "roll": 7,
+    "description": "I tend to make friends out of enemies, and enemies out of friends."
+   },
+   {
+    "name": null,
+    "roll": 8,
+    "description": "I prefer one game above all others."
+   }
+  ],
+  "idealOptions": [
+   {
+    "name": "Risk",
+    "roll": 1,
+    "description": "Nothing worth doing is ever a sure thing. (Chaotic)"
+   },
+   {
+    "name": "Victory",
+    "roll": 2,
+    "description": "Never make a bet unless you're sure you can win. (Lawful)"
+   },
+   {
+    "name": "Greed",
+    "roll": 3,
+    "description": "Anything that isn't mine soon will be. (Dark)"
+   },
+   {
+    "name": "Charity",
+    "roll": 4,
+    "description": "I share my winnings with the less fortunate. (Light)"
+   },
+   {
+    "name": "Surprise",
+    "roll": 5,
+    "description": "Life is a game worth playing, because you never know how the dice will land. (Any)"
+   },
+   {
+    "name": "Laziness",
+    "roll": 6,
+    "description": "Working is for chumps. (Any)"
+   }
+  ],
+  "flawOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I can't step away from the table when I'm losing."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I spend money faster than I can make it."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "Everyone has a price. Mine happens to be pretty low."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I assume everyone is hiding something from me."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I tend to value money more than people."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I like to think I could drink anyone under the table, but I'm really a lightweight."
+   }
+  ],
+  "bondOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I owe a lot of money to the wrong kind of people."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I still keep the first coin I ever won. It's my good luck charm."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "Most of my winnings go to my home."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "Someday I will own my own casino."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I lost a large sum of money to a con artist; I seek to get it back."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I hide my gambling behind a normal life. My friends have no idea who I really am."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Investigator",
+  "flavorText": "Rarer than watch or patrol members are a community's investigators, who are responsible for solving crimes after the fact. Though such folk are seldom found in rural areas, nearly every settlement of decent size has at least one or two watch members who have the skill to investigate crime scenes and track down criminals.",
+  "skillProficiencies": "Choose two from Insight, Investigation, Perception, and Survival",
+  "toolProficiencies": null,
+  "languages": "Two of your choice",
+  "suggestedCharacteristics": "Years of service in the City Watch have led to the rigid discipline most often seen in military service. Working with your comrades has created a strong family bond and pride in your community.",
+  "featureName": "Watcher's Eye",
+  "featureText": "Your experience in enforcing the law, and dealing with lawbreakers, gives you a feel for local laws and criminals. You can easily find the local outpost of the watch or a similar organization, and just as easily pick out the dens of criminal activity in a community, although you're more likely to be welcome in the former locations rather than the latter.\r\n",
+  "featOptions": [
+   {
+    "name": "Empathic",
+    "roll": 1,
+    "description": null
+   },
+   {
+    "name": "Investigator",
+    "roll": 2,
+    "description": null
+   },
+   {
+    "name": "Perceptive",
+    "roll": 3,
+    "description": null
+   },
+   {
+    "name": "Survivalist",
+    "roll": 4,
+    "description": null
+   },
+   {
+    "name": "Linguist",
+    "roll": 5,
+    "description": null
+   },
+   {
+    "name": "Alert",
+    "roll": 6,
+    "description": null
+   },
+   {
+    "name": "Observant",
+    "roll": 7,
+    "description": null
+   },
+   {
+    "name": "Keen Mind",
+    "roll": 8,
+    "description": null
+   }
+  ],
+  "personalityTraitOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I'm always polite and respectful."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I'm haunted by memories of war. I can't get the images of violence out of my mind."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I've lost too many friends, and I'm slow to make new ones."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I'm full of inspiring and cautionary tales from my guard service relevant to almost every combat situation."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I can stare down a hell hound without flinching."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I enjoy being strong and like breaking things."
+   },
+   {
+    "name": null,
+    "roll": 7,
+    "description": "I have a crude sense of humor."
+   },
+   {
+    "name": null,
+    "roll": 8,
+    "description": "I face problems head-on. A simple, direct solution is the best path to success."
+   }
+  ],
+  "idealOptions": [
+   {
+    "name": "Greater Good",
+    "roll": 1,
+    "description": "Our lot is to lay down our lives in defense of others. (Light)"
+   },
+   {
+    "name": "Responsibility",
+    "roll": 2,
+    "description": "I do what I must and obey just authority. (Lawful)"
+   },
+   {
+    "name": "Independence",
+    "roll": 3,
+    "description": "When people follow orders blindly, they embrace a kind of tyranny. (Chaotic)"
+   },
+   {
+    "name": "Might",
+    "roll": 4,
+    "description": "In life as in war, the stronger force wins. (Dark)"
+   },
+   {
+    "name": "Live and Let Live",
+    "roll": 5,
+    "description": "Ideals aren't worth killing over or going to war for. (Neutral)"
+   },
+   {
+    "name": "Nation",
+    "roll": 6,
+    "description": "My city, nation, or people are all that matter. (Any)"
+   }
+  ],
+  "flawOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "The monstrous enemy we faced in battle still leaves me quivering with fear."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I have little respect for anyone who is not a proven warrior."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I made a terrible mistake in battle that cost many lives, and I would do anything to keep that mistake secret."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "My hatred of my enemies is blind and unreasoning."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I obey the law, even if the law causes misery."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I'd rather eat my armor than admit when I'm wrong."
+   }
+  ],
+  "bondOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I would still lay down my life for the people I served with."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "Someone saved my life on the battlefield. To this day, I will never leave a friend behind."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "My honor is my life."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I'll never forget the crushing defeat my company suffered or the enemies who dealt it."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "Those who fight beside me are those worth dying for."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I fight for those who cannot fight for themselves."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Jedi",
+  "flavorText": "You are a devout follower of the Jedi Order: an ancient, monastic peacekeeping organization united in its observance of the light side of the Force. A noble order of protectors noted for their ability to tap into the power of the Force, the Jedi serve as guardians of peace and justice in the Galactic Republic. You follow the Jedi Code:\r\n\r\n*\"There is no emotion, there is peace.\r\nThere is no ignorance, there is knowledge.\r\nThere is no passion, there is serenity.\r\nThere is no chaos, there is harmony.\r\nThere is no death, there is the Force.\"*\r\n",
+  "skillProficiencies": "Choose two from Insight, Investigation, Lore, and Persuasion",
+  "toolProficiencies": "Artificer's tools",
+  "languages": "One of your choice",
+  "suggestedCharacteristics": "Jedi are shaped by their experience in their temple. Their study of the history and tenets of the Jedi Order and their relationships to temples, shrines, or hierarchies affect their mannerisms and ideals. Their flaws might be some hidden hypocrisy or heretical idea, or an ideal or bond taken to an extreme.",
+  "featureName": "Shelter of the Faithful",
+  "featureText": "As a Jedi, you command the respect of those who are loyal to the Jedi Order. You and your adventuring companions can expect to receive free healing and care at any Jedi temple, and those who support your religion will support you (but only you) at a modest lifestyle.\r\n\r\nYou might also have ties to a specific Jedi temple and have a residence there. This could be the temple where you trained, or a temple where you have found a new home. While near your temple, you can call upon the Jedi for assistance, provided the assistance you ask for is not hazardous and you remain in good standing with your temple.\r\n",
+  "featOptions": [
+   {
+    "name": "Empathic",
+    "roll": 1,
+    "description": null
+   },
+   {
+    "name": "Investigator",
+    "roll": 2,
+    "description": null
+   },
+   {
+    "name": "Loremaster",
+    "roll": 3,
+    "description": null
+   },
+   {
+    "name": "Charmer",
+    "roll": 4,
+    "description": null
+   },
+   {
+    "name": "Linguist",
+    "roll": 5,
+    "description": null
+   },
+   {
+    "name": "Crafter",
+    "roll": 6,
+    "description": null
+   },
+   {
+    "name": "Formfighting Dabbler",
+    "roll": 7,
+    "description": null
+   },
+   {
+    "name": "Force-Sensitive",
+    "roll": 8,
+    "description": null
+   }
+  ],
+  "personalityTraitOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I idolize a particular Jedi, and constantly refer to that person's deeds and example."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I can find common ground between the fiercest enemies, empathizing with them and always working towards peace."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I see omens in every event and action. The Force tries to speak to us, we just need to listen"
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "Nothing can shake my optimistic attitude."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I quote (or misquote) sacred Jedi texts and proverbs in almost every situation."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I am tolerant (or intolerant) of those who don't support the Jedi."
+   },
+   {
+    "name": null,
+    "roll": 7,
+    "description": "I've enjoyed fine food, drink, and high society. Rough living grates on me."
+   },
+   {
+    "name": null,
+    "roll": 8,
+    "description": "I've spent so long in the Jedi temple that I have little practical experience dealing with people in the  world."
+   }
+  ],
+  "idealOptions": [
+   {
+    "name": "Tradition",
+    "roll": 1,
+    "description": "The ancient traditions of worship and sacrifice must be preserved and upheld. (Lawful)"
+   },
+   {
+    "name": "Charity",
+    "roll": 2,
+    "description": "I always try to help those in need, no matter what the personal cost. (Light)"
+   },
+   {
+    "name": "Change",
+    "roll": 3,
+    "description": "We must help bring about the changes the Force is constantly working in the world. (Chaotic)"
+   },
+   {
+    "name": "Power",
+    "roll": 4,
+    "description": "I hope to one day rise to the rank of Jedi Master. (Lawful)"
+   },
+   {
+    "name": "Faith",
+    "roll": 5,
+    "description": "I trust that the Force will guide my actions; I have faith that if I work hard, things will go well. (Lawful)"
+   },
+   {
+    "name": "Aspiration",
+    "roll": 6,
+    "description": "I seek to prove myself worthy of the Force by matching my actions against the Jedi teachings. (Any)"
+   }
+  ],
+  "flawOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I judge others harshly, and myself even more severely."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I put too much trust in those who wield power within my temple's hierarchy."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "My piety sometimes leads me to blindly trust those that profess faith in the Force."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I am inflexible in my thinking."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I am suspicious of strangers and expect the worst of them."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "Once I pick a goal, I become obsessed with it to the detriment of everything else in my life."
+   }
+  ],
+  "bondOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I would die to recover an ancient Jedi relic that was lost long ago."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I will someday get revenge on those who razed my temple."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I owe my life to the Jedi who took me in when my parents died."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "Everything I do is for the common people."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I will do anything to protect the temple where I served."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I seek to preserve a sacred text that my enemies seek to destroy."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Mandalorian",
+  "flavorText": "You are a child of Mandalore. As a member of the most renowned warrior culture in history, your people are known for being strong and hardy. Mandalorian culture is built around the honor and glory that come from victory in battle.",
+  "skillProficiencies": "Choose two from Athletics, Intimidation, Piloting, and Survival",
+  "toolProficiencies": "One set of artisan's implements",
+  "languages": "Mando'a",
+  "suggestedCharacteristics": "Mandalorians are a meritocracy where birthplace, rank, status, and citizenship mean nothing. You are what you do. Mandalorians live by the Resol'nare (the \"Six Actions\"). As a true Mandalorian you should strive to live by this code as much as possible by remaining honorable. Your flaw(s) might consist of any dishonor you've committed, or even being too honorable.",
+  "featureName": "Child of Mandalore",
+  "featureText": "Other Mandalorians know, and will look out for you. If you're ever in need of a place to stay, or a meal to eat, other Mandalorians  will help you as long as your clans aren't feuding. This could be in the form of shelters, meals, even healing. If the Mandalorians are of your clan or a clan friendly to you, they may be willing to help you even at cost to themselves.\r\n",
+  "featOptions": [
+   {
+    "name": "Brawny",
+    "roll": 1,
+    "description": null
+   },
+   {
+    "name": "Threatening",
+    "roll": 2,
+    "description": null
+   },
+   {
+    "name": "Ace Pilot",
+    "roll": 3,
+    "description": null
+   },
+   {
+    "name": "Survivalist",
+    "roll": 4,
+    "description": null
+   },
+   {
+    "name": "Crafter",
+    "roll": 5,
+    "description": null
+   },
+   {
+    "name": "Durable",
+    "roll": 6,
+    "description": null
+   },
+   {
+    "name": "Weapon Expert",
+    "roll": 7,
+    "description": null
+   },
+   {
+    "name": "Athlete",
+    "roll": 8,
+    "description": null
+   }
+  ],
+  "personalityTraitOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I try and bring my culture to outsiders."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I always put my clan first."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I follow the Resol'nare to the letter."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I love a good spar."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I enjoy traveling the galaxy."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I keep a small trophy on me to remind me of a past victory."
+   },
+   {
+    "name": null,
+    "roll": 7,
+    "description": "I view the force as dishonorable in combat."
+   },
+   {
+    "name": null,
+    "roll": 8,
+    "description": "I've seen the horrors of battle and try to prevent it."
+   }
+  ],
+  "idealOptions": [
+   {
+    "name": "Tradition",
+    "roll": 1,
+    "description": "I live by my clan's ways, and will continue to do so. (Lawful)"
+   },
+   {
+    "name": "Power",
+    "roll": 2,
+    "description": "I strive to be the best warrior, no matter who stands in my way. (Dark)"
+   },
+   {
+    "name": "Respect",
+    "roll": 3,
+    "description": "I have earned the respect of many, and I intend to keep it. (Light)"
+   },
+   {
+    "name": "Freedom",
+    "roll": 4,
+    "description": "I enjoy having the ability to do whatever I want. (Chaotic)"
+   },
+   {
+    "name": "Comradery",
+    "roll": 5,
+    "description": "I'll put everything on the line for those dear to me. (Any)"
+   },
+   {
+    "name": "Aspiration",
+    "roll": 6,
+    "description": "I'll succeed in my goals, it just takes time and effort. (Any)"
+   }
+  ],
+  "flawOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I look down on outsiders."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I have no respect for anyone who flees. Cowardice is unacceptable."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I don't see much use in talking, a blaster is all I need to make my point."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I stick to my traditions no matter what, even at the cost of others."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I retreated once, and I've regretted it ever since."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I value a victory regardless of the ethics behind the victory."
+   }
+  ],
+  "bondOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I lost someone dear to me in battle, I will always honor them."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "Honor is everything to me."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I will lay down my life for those beside me."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I must keep the traditions of my ancestors alive."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "No matter where I go, Mandalore is my home."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "In death, I will find glory."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Mercenary",
+  "flavorText": "As a sell-sword who fought battles for coin, you're well acquainted with risking life and limb for a chance at a share of treasure. Now, you look forward to fighting foes and reaping even greater rewards as an adventurer. Your experience makes you familiar with the ins and outs of mercenary life, and you likely have harrowing stories of events on the battlefield. You might have served with a large outfit or a smaller band of sell-swords, maybe even more than one. \r\n\r\nNow you're looking for something else, perhaps greater reward for the risks you take, or the freedom to choose your own activities. For whatever reason, you're leaving behind the life of a soldier for hire, but your skills are undeniably suited for battle, so now you fight on in a different way.",
+  "skillProficiencies": "Choose two from Athletics, Investigation, Persuasion, and Piloting",
+  "toolProficiencies": "One type of gaming set",
+  "languages": "One of your choice",
+  "suggestedCharacteristics": "Mercenaries are shaped by their lively nature, for the better and the worse. They tend to be driven by either their commitment to money or something more valuable.",
+  "featureName": "Mercenary Life",
+  "featureText": "You know the mercenary life as only someone who has experienced it can. You are able to identify mercenary companies by their emblems, and you know a little about any such company, including the names and reputations of its commanders and leaders, and who has hired them recently. You can find the cantinas and feasthalls where mercenaries abide in any area, as long as you speak the language, and if you spend at least an hour in such a location you can come across one of the following bits of information: a job offer, significant rumor, referral to a skilled merchant, blacksmith, etc., or a hint towards the pursuit of your current quest. Additionally, you can find mercenary work between adventures sufficient to maintain a comfortable lifestyle (see \"Practicing a Profession\" under \"Downtime Activities\" in chapter 8 of the Player's Handbook).\r\n",
+  "featOptions": [
+   {
+    "name": "Brawny",
+    "roll": 1,
+    "description": null
+   },
+   {
+    "name": "Investigator",
+    "roll": 2,
+    "description": null
+   },
+   {
+    "name": "Charmer",
+    "roll": 3,
+    "description": null
+   },
+   {
+    "name": "Ace Pilot",
+    "roll": 4,
+    "description": null
+   },
+   {
+    "name": "Competitor",
+    "roll": 5,
+    "description": null
+   },
+   {
+    "name": "Linguist",
+    "roll": 6,
+    "description": null
+   },
+   {
+    "name": "Weapon Expert",
+    "roll": 7,
+    "description": null
+   },
+   {
+    "name": "Durable",
+    "roll": 8,
+    "description": null
+   }
+  ],
+  "personalityTraitOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I do not fear death, but accept it as part of life."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I have a crude sense of humor."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I face problems head-on. A simple, direct solution is the best path to success."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I find it good luck to have a flask of ale on me even when the most of my other belongings are gone."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I ask a lot of questions."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I never pass up a friendly wager."
+   },
+   {
+    "name": null,
+    "roll": 7,
+    "description": "I am always polite and respectful when speaking to those above my station."
+   },
+   {
+    "name": null,
+    "roll": 8,
+    "description": "I like a job well done, especially if I'm not the one doing it."
+   }
+  ],
+  "idealOptions": [
+   {
+    "name": "Greed",
+    "roll": 1,
+    "description": "I'm only doing it for the money. (Dark)"
+   },
+   {
+    "name": "Fairness",
+    "roll": 2,
+    "description": "We all did the work. it is only right that everyone gets a share of the reward. (Lawful)"
+   },
+   {
+    "name": "Live and Let Live",
+    "roll": 3,
+    "description": "You may not have a family left, but your enemy may. A little compassion goes a long way. (Light)"
+   },
+   {
+    "name": "Measure of Last Resort",
+    "roll": 4,
+    "description": "Sometimes we have to do things that we REALLY don't want to do, but we must remember that we only do them because we have to. (Chaotic)"
+   },
+   {
+    "name": "Debts",
+    "roll": 5,
+    "description": "I never leave a favor left undone and nor will I leave those whom owe me favors on the hook. (Neutral)"
+   },
+   {
+    "name": "Aspiration",
+    "roll": 6,
+    "description": "I have heard a tale of a legendary person of my class. I strive to be more like them. (Any)"
+   }
+  ],
+  "flawOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I am always looking for the bigger pay."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I can't tell a lie for the life of me."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I judge too easily by special appearance and pride."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I am almost always carrying some ale in with my gear."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I believe that I am the only skilled person of the group and am even open about it."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I will never let a comrade stand alone, even if it gets me killed."
+   }
+  ],
+  "bondOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I have a personal debt that must be paid."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I am with friends whom I trust with my life as they should trust me with theirs."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I come from a family that dislikes weaknesses, so I push myself to know my weaknesses."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "My life is my honor. I shall, until death, shape my life to what I want it to be."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "Without a purpose in the world, I find myself to be broken which I do not like."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I secretly pursue a love interest that is forbidden by a family whether it is my own or my love's family."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Noble",
+  "flavorText": "You understand wealth, power, and privilege. You carry a noble title, and your family owns land, collects taxes, and wields significant political influence. You might be a pampered aristocrat unfamiliar with manual labor, a former merchant just elevated to the nobility, or an honest, hard-working landowner who cares deeply about the people who live and work on your land.\r\n\r\nWork with your GM to come up with an appropriate title and determine how much authority that title carries, as well as your family and their influence on you. Is your family old and established, or was your title only recently bestowed? How much influence do they wield, how do people regard them?\r\n\r\nWhat's your position in the family? Are you the heir to the head of the family or the head itself? Are you far down the line of succession? How does the head of your family feel about your adventuring career? Are you in your family's good graces? \r\n\r\nDoes your family have a coat of arms you might wear, a signet ring, or particular colors? \r\n\r\nThese details help establish your family and your title as features of the world of the campaign.\r\n",
+  "skillProficiencies": "Choose two from Deception, Insight, Lore, and Persuasion",
+  "toolProficiencies": "One type of gaming set",
+  "languages": "One of your choice",
+  "suggestedCharacteristics": "Nobles are born and raised to a very different lifestyle than most people ever experience, and their personalities reflect that upbringing. A noble title comes with a plethora of bonds�responsibilities to family, to other nobles (including the sovereign), to the people entrusted to the family's care, or even to the title itself. But this responsibility is often a good way to undermine a noble.",
+  "featureName": "Position of Privilege",
+  "featureText": "Thanks to your noble birth, people are inclined to think the best of you. You are welcome in high society, and people assume you have the right to be wherever you are. The common folk make every effort to accommodate you and avoid your displeasure, and other people of high birth treat you as a member of the same social sphere. You can secure an audience with a local noble if you need to.\r\n",
+  "featOptions": [
+   {
+    "name": "Silver-Tongued",
+    "roll": 1,
+    "description": null
+   },
+   {
+    "name": "Empathic",
+    "roll": 2,
+    "description": null
+   },
+   {
+    "name": "Loremaster",
+    "roll": 3,
+    "description": null
+   },
+   {
+    "name": "Charmer",
+    "roll": 4,
+    "description": null
+   },
+   {
+    "name": "Competitor",
+    "roll": 5,
+    "description": null
+   },
+   {
+    "name": "Linguist",
+    "roll": 6,
+    "description": null
+   },
+   {
+    "name": "Inspiring Leader",
+    "roll": 7,
+    "description": null
+   },
+   {
+    "name": "Observant",
+    "roll": 8,
+    "description": null
+   }
+  ],
+  "personalityTraitOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "My eloquent flattery makes everyone I talk to feel like the most wonderful and important person in the world."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "The common folk love me for my kindness and generosity."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "No one could doubt by looking at my regal bearing that I am a cut above the unwashed masses."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I take great pains to always look my best and follow the latest fashions."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I don't like to get my hands dirty, and I won't be caught dead in unsuitable accommodations."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "Despite my noble birth, I do not place myself above other folk. We all have the same blood."
+   },
+   {
+    "name": null,
+    "roll": 7,
+    "description": "My favor, once lost, is lost forever."
+   },
+   {
+    "name": null,
+    "roll": 8,
+    "description": "If you do me an injury, I will crush you, ruin your name, and salt your fields."
+   }
+  ],
+  "idealOptions": [
+   {
+    "name": "Respect",
+    "roll": 1,
+    "description": "Respect is due to me because of my position, but all people regardless of station deserve to be treated with dignity. (Light)"
+   },
+   {
+    "name": "Responsibility",
+    "roll": 2,
+    "description": "It is my duty to respect the authority of those above me, just as those below me must respect mine. (Lawful)"
+   },
+   {
+    "name": "Independence",
+    "roll": 3,
+    "description": "I must prove that I can handle myself without the coddling of my family. (Chaotic)"
+   },
+   {
+    "name": "Power",
+    "roll": 4,
+    "description": "If I can attain more power, no one will tell me what to do. (Dark)"
+   },
+   {
+    "name": "Family",
+    "roll": 5,
+    "description": "Blood runs thicker than water. (Any)"
+   },
+   {
+    "name": "Noble Obligation",
+    "roll": 6,
+    "description": "It is my duty to protect and care for the people beneath me. (Light)"
+   }
+  ],
+  "flawOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I secretly believe that everyone is beneath me."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I hide a truly scandalous secret that could ruin my family forever."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I too often hear veiled insults and threats in every word addressed to me, and I'm quick to anger."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I have an insatiable desire for carnal pleasures."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "In fact, the world does revolve around me."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "By my words and actions, I often bring shame to my family."
+   }
+  ],
+  "bondOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I will face any challenge to win the approval of my family."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "My house's alliance with another noble family must be sustained at all costs."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "Nothing is more important than the other members of my family."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I am in love with the heir of a family that my family despises."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "My loyalty to my sovereign is unwavering."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "The common folk must see me as a hero of the people."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Nomad",
+  "flavorText": "You grew up in the wilds, far from civilization and the comforts of town and technology. You've witnessed the migration of herds larger than forests, survived weather more extreme than any city-dweller could comprehend, and enjoyed the solitude of being the only thinking creature for miles in any direction. The wilds are in your blood, whether you were a nomad, an explorer, a recluse, a hunter-gatherer, or even a marauder. Even in places where you don't know the specific features of the terrain, you know the ways of the wild.",
+  "skillProficiencies": "Choose two from Animal Handling, Athletics, Medicine, and Survival",
+  "toolProficiencies": "One type of musical instrument",
+  "languages": "One of your choice",
+  "suggestedCharacteristics": "Often considered rude and uncouth among civilized folk, nomads have little respect for the niceties of life in the cities. The ties of tribe, clan, family, and the natural world are the most important bonds to nomads.",
+  "featureName": "Wanderer",
+  "featureText": "You have an excellent memory for maps and geography, and you can always recall the general layout of terrain, settlements, and other features around you. In addition, you can find food and fresh water for yourself and up to five other people each day, provided that the land offers berries, small game, water, and so forth.\r\n",
+  "featOptions": [
+   {
+    "name": "Animal Handler",
+    "roll": 1,
+    "description": null
+   },
+   {
+    "name": "Brawny",
+    "roll": 2,
+    "description": null
+   },
+   {
+    "name": "Medic",
+    "roll": 3,
+    "description": null
+   },
+   {
+    "name": "Survivalist",
+    "roll": 4,
+    "description": null
+   },
+   {
+    "name": "Entertainer",
+    "roll": 5,
+    "description": null
+   },
+   {
+    "name": "Linguist",
+    "roll": 6,
+    "description": null
+   },
+   {
+    "name": "Dungeon Delver",
+    "roll": 7,
+    "description": null
+   },
+   {
+    "name": "Observant",
+    "roll": 8,
+    "description": null
+   }
+  ],
+  "personalityTraitOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I'm driven by a wanderlust that led me away from home."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I watch over my friends as if they were a litter of newborn pups."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I once ran twenty-five miles without stopping to warn my clan of an approaching horde. I'd do it again if I had to."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I have a lesson for every situation, drawn from observing nature."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I place no stock in wealthy or well-mannered folk. Money and manners won't save you from a hungry rancor."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I'm always picking things up, absently fiddling with them, and sometimes accidentally breaking them."
+   },
+   {
+    "name": null,
+    "roll": 7,
+    "description": "I feel far more comfortable around animals than people."
+   },
+   {
+    "name": null,
+    "roll": 8,
+    "description": "I was, in fact, raised by wampas."
+   }
+  ],
+  "idealOptions": [
+   {
+    "name": "Change",
+    "roll": 1,
+    "description": "Life is like the seasons, in constant change, and we must change with it. (Chaotic)"
+   },
+   {
+    "name": "Greater Good",
+    "roll": 2,
+    "description": "It is each person's responsibility to make the most happiness for the whole tribe. (Light)"
+   },
+   {
+    "name": "Honor",
+    "roll": 3,
+    "description": "If I dishonor myself, I dishonor my whole clan. (Lawful)"
+   },
+   {
+    "name": "Might",
+    "roll": 4,
+    "description": "The strongest are meant to rule. (Dark)"
+   },
+   {
+    "name": "Nature",
+    "roll": 5,
+    "description": "The natural world is more important than all the constructs of civilization. (Neutral)"
+   },
+   {
+    "name": "Glory",
+    "roll": 6,
+    "description": "I must earn glory in battle, for myself and my clan. (Any)"
+   }
+  ],
+  "flawOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I am too enamored of ale, wine, and other intoxicants."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "There's no room for caution in a life lived to the fullest."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I remember every insult I've received and nurse a silent resentment toward anyone who's ever wronged me."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I am slow to trust members of other species, tribes, and societies."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "Violence is my answer to almost any challenge."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "Don't expect me to save those who can't save themselves. It is nature's way that the strong thrive and the weak perish."
+   }
+  ],
+  "bondOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "My family, clan, or tribe is the most important thing in my life, even when they are far from me."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "An injury to the unspoiled wilderness of my home is an injury to me."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I will bring terrible wrath down on the Darkdoers who destroyed my homeland."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I am the last of my tribe, and it is up to me to ensure their names enter legend."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I suffer awful visions of a coming disaster and will do anything to prevent it."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "It is my duty to provide children to sustain my tribe."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Outlaw",
+  "flavorText": "You are a notorious free adventurer who, due to unfortunate circumstances, has lost favor with the law. However, being of the common people, they protect you due to your just nature. A protector of the people, a thorn in the side of authorities.",
+  "skillProficiencies": "Choose two from Acrobatics, Athletics, Insight, and Survival",
+  "toolProficiencies": "Disguise kit",
+  "languages": "One of your choice",
+  "suggestedCharacteristics": "An outlaw is a hero for the common people who takes pride in his humble origins and revels in disrupting authority to help those he's close to.",
+  "featureName": "Notorious",
+  "featureText": "Since you come from the ranks of the common folk, you fit among them with ease. You can find a place to hide, rest, or recuperate among other commoners, unless you've shown yourself to be a danger to them. They will shield you from the law or anyone else searching for you, though they will not risk their lives for you.\r\n",
+  "featOptions": [
+   {
+    "name": "Acrobat",
+    "roll": 1,
+    "description": null
+   },
+   {
+    "name": "Brawny",
+    "roll": 2,
+    "description": null
+   },
+   {
+    "name": "Empathic",
+    "roll": 3,
+    "description": null
+   },
+   {
+    "name": "Survivalist",
+    "roll": 4,
+    "description": null
+   },
+   {
+    "name": "Specialist",
+    "roll": 5,
+    "description": null
+   },
+   {
+    "name": "Linguist",
+    "roll": 6,
+    "description": null
+   },
+   {
+    "name": "Alert",
+    "roll": 7,
+    "description": null
+   },
+   {
+    "name": "Observant",
+    "roll": 8,
+    "description": null
+   }
+  ],
+  "personalityTraitOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I judge people by their actions, not their words."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "If someone is in trouble, I'm always ready to lend help."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "When I set my mind to something, I follow through no matter what gets in my way."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I have a strong sense of fair play and always try to find the most equitable solution to arguments."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I'm confident in my own abilities and do what I can to instill confidence in others."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "Thinking is for other people. I prefer action."
+   },
+   {
+    "name": null,
+    "roll": 7,
+    "description": "I misuse long words in an attempt to sound smarter."
+   },
+   {
+    "name": null,
+    "roll": 8,
+    "description": "I get bored easily. When am I going to get on with my destiny?"
+   }
+  ],
+  "idealOptions": [
+   {
+    "name": "Respect",
+    "roll": 1,
+    "description": "People deserve to be treated with dignity and respect. (Light)"
+   },
+   {
+    "name": "Fairness",
+    "roll": 2,
+    "description": "No one should get preferential treatment before the law, and no one is above the law. (Lawful)"
+   },
+   {
+    "name": "Freedom",
+    "roll": 3,
+    "description": "Tyrants must not be allowed to oppress the people. (Chaotic)"
+   },
+   {
+    "name": "Might",
+    "roll": 4,
+    "description": "If I become strong, I can take what I want�what I deserve. (Dark)"
+   },
+   {
+    "name": "Sincerity",
+    "roll": 5,
+    "description": "There's no good in pretending to be something I'm not. (Neutral)"
+   },
+   {
+    "name": "Destiny",
+    "roll": 6,
+    "description": "Nothing and no one can steer me away from my higher calling. (Any)"
+   }
+  ],
+  "flawOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "The tyrant who rules my land will stop at nothing to see me killed."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I'm convinced of the significance of my destiny, and blind to my shortcomings and the risk of failure."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "The people who knew me when I was young know my shameful secret, so I can never go home again."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I have a weakness for the vices of the city, especially hard drink."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "Secretly, I believe that things would be better if I were a tyrant lording over the land."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I have trouble trusting in my allies."
+   }
+  ],
+  "bondOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I have a family, but I have no idea where they are. One day, I hope to see them again."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I worked the land, I love the land, and I will protect the land."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "A proud noble once gave me a horrible beating, and I will take my revenge on any bully I encounter."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "My tools are symbols of my past life, and I carry them so that I will never forget my roots."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I protect those who cannot protect themselves."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I wish my childhood sweetheart had come with me to pursue my destiny."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Pirate",
+  "flavorText": "You are an experienced pirate. Banditry and raiding are common in the Outer Rim, and little negative stigma is given to pirates.  Those that prey on the Empire are sometimes even held in high regard as bold warriors. However, you still have contacts within the criminal underworld and you're far closer than most people to the world of murder, theft, and violence that pervades the underbelly of civilization, and you have survived up to this point by flouting the rules and regulations of finer society.",
+  "skillProficiencies": "Choose two from Athletics, Deception, Intimidation, and Piloting",
+  "toolProficiencies": "One type of gaming set, your choice of demolitions kit, security kit, or slicer's kit",
+  "languages": null,
+  "suggestedCharacteristics": "Despite the cutthroat nature of the business, pirates come in all shapes and personalities. Some are bloodthirsty brigands who leave no survivors, others are free spirits who believe in strength over weakness. The hardened warriors of deep space can be implacable foes who often form unshakable bonds with their crewmates. The same circumstances that give them their edge can also grind them down, leaving them vulnerable to greed, shame, and the scars of fear and horror left by battle.",
+  "featureName": "Galactic Scourge",
+  "featureText": "You've been from one end of the galaxy to the other. You know the most lucrative trade routes. You have expert knowledge of the various hyperlanes. In addition to this, you know a large number of the models and designs of common space ships that are found in the galaxy. Further, the bonds you formed with your crew are strong, and you can call on their aid even if you've been away from their side for some time. You can expect your former comrades to offer you passage aboard ship, reasonable aid, or shelter when you are in need. Keep in mind that this bond goes both ways, and they may come to you expecting the same.\r\n",
+  "featOptions": [
+   {
+    "name": "Brawny",
+    "roll": 1,
+    "description": null
+   },
+   {
+    "name": "Silver-Tongued",
+    "roll": 2,
+    "description": null
+   },
+   {
+    "name": "Threatening",
+    "roll": 3,
+    "description": null
+   },
+   {
+    "name": "Ace Pilot",
+    "roll": 4,
+    "description": null
+   },
+   {
+    "name": "Competitor",
+    "roll": 5,
+    "description": null
+   },
+   {
+    "name": "Specialist",
+    "roll": 6,
+    "description": null
+   },
+   {
+    "name": "Feigned Confidence",
+    "roll": 7,
+    "description": null
+   },
+   {
+    "name": "Force of Personality",
+    "roll": 8,
+    "description": null
+   }
+  ],
+  "personalityTraitOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I respect my captain and trust my crew. It may be all that saves my life one day."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "Whether the credits comes from the split of the spoils or from a side wager, I'll get my hands on it."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "When my blood gets up, my swearing could boil the icy tundra of Hoth."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I enjoy spreading the tales of my exploits, no matter who hears."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I never let witnesses escape from a raid."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I take what I need, but I don't kill without reason."
+   },
+   {
+    "name": null,
+    "roll": 7,
+    "description": "I always have an exit planned."
+   },
+   {
+    "name": null,
+    "roll": 8,
+    "description": "I assume everyone else wants to take what I have."
+   }
+  ],
+  "idealOptions": [
+   {
+    "name": "Equal Shares",
+    "roll": 1,
+    "description": "All hands who spend sweat and blood earn their share of the credits. (Lawful)"
+   },
+   {
+    "name": "Adventure",
+    "roll": 2,
+    "description": "I'm far from home, and everything is strange and wonderful! (Chaotic)"
+   },
+   {
+    "name": "Greater Good",
+    "roll": 3,
+    "description": "I raid to weaken the Empire that threatens my people, but I don't steal from civilians.  (Light)"
+   },
+   {
+    "name": "Strength",
+    "roll": 4,
+    "description": "The weak exist to feed the strong, and I am strong. (Dark)"
+   },
+   {
+    "name": "Crew",
+    "roll": 5,
+    "description": "A ship is nothing without her crew. Protect your mates. (Neutral)"
+   },
+   {
+    "name": "Ambition",
+    "roll": 6,
+    "description": "One day I will be so much more than a captain. (Any)"
+   }
+  ],
+  "flawOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I never back down from a fight."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "When faced with a choice between money and my friends, I usually choose the money."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I was drunk on watch when my ship was lost to an ambush. I can't set the shame aside."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I feel I'm entitled to a greater share of the spoils, no matter the circumstances."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I won't let myself be captured. If a raid goes sour, I'm the first to run for cover."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I get lost in the thrill of the raid and can't focus on the details of a plan."
+   }
+  ],
+  "bondOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "My band and I will be known across the world, and we'll never be forgotten."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "My ill-gotten gains go to support my family."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "Everything I do is for the good of my people."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "My ship and many of her crew were lost to treachery, and I won't rest until I discover who was behind it."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "My ship comes first, and all other loyalties simply pale in comparison."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "A crew member of a ship we raided saved my life, and I don't know how to resolve that debt."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Scientist",
+  "flavorText": "Nothing excites you more than pushing the boundaries of scientific knowledge. Most of your time is spent in a lab performing experiments to further your interests. Few people understand the work you do. You can solve complex problems most people can't begin to wrap their heads around, and can solve simple problems in unexpected ways that surprise most people. \r\n\r\nWhat is your scientific field of interest? Is it your insatiable curiousity, or a personal goal that drives you? Did you leave your lab voluntarily, or were you kicked out? One thing is for sure - there are too many interesting research ideas, and too little time.\r\n",
+  "skillProficiencies": "Choose two from Lore, Medicine, Nature, and Technology",
+  "toolProficiencies": "One of your choice",
+  "languages": "One of your choice",
+  "suggestedCharacteristics": "Scientist are interested in things most don't care about. Their research is their life, and drives their personality traits. Their flaws, ideals, and bond are a result of their hours spent researching.",
+  "featureName": "Scientific Method",
+  "featureText": "You are well acquainted with your field of research from having read numerous journals or having attended scientific conferences. Concepts that are complicated, involving technical jargon that usually goes over most people's heads, are simple to you. You fully understand concepts, can recall key information, and know how to use equipment related to your field, unless the research was hidden from the public, in which case you may only partially understand it. You also recognize well-known figures in your field.\r\n",
+  "featOptions": [
+   {
+    "name": "Loremaster",
+    "roll": 1,
+    "description": null
+   },
+   {
+    "name": "Medic",
+    "roll": 2,
+    "description": null
+   },
+   {
+    "name": "Naturalist",
+    "roll": 3,
+    "description": null
+   },
+   {
+    "name": "Techie",
+    "roll": 4,
+    "description": null
+   },
+   {
+    "name": "Crafter",
+    "roll": 5,
+    "description": null
+   },
+   {
+    "name": "Linguist",
+    "roll": 6,
+    "description": null
+   },
+   {
+    "name": "Tech Dabbler",
+    "roll": 7,
+    "description": null
+   },
+   {
+    "name": "Keen Mind",
+    "roll": 8,
+    "description": null
+   }
+  ],
+  "personalityTraitOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I look up to a renowned scientist in my field, and often talk about their work."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I constantly compare my current situation to my past experiments, many of which went terrifyingly wrong."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I believe scientific results always comes first."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I only speak in short incomplete and concise sentences, as they are optimized for efficient communication."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I often get lost in my own thoughts and contemplation, becoming oblivious to my surroundings."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I am unable to think logically under great stress, and begin to shout random scientific words."
+   },
+   {
+    "name": null,
+    "roll": 7,
+    "description": "I do not believe in etiquette and disregard social expectations."
+   },
+   {
+    "name": null,
+    "roll": 8,
+    "description": "I was, in fact, grown and raised in a laboratory."
+   }
+  ],
+  "idealOptions": [
+   {
+    "name": "Transparency",
+    "roll": 1,
+    "description": "All discoveries should be open to everyone. (Light)"
+   },
+   {
+    "name": "Logic",
+    "roll": 2,
+    "description": "Emotions must not cloud our sense of what is right and true, or our logical thinking. (Lawful)"
+   },
+   {
+    "name": "Greed",
+    "roll": 3,
+    "description": "I'm only in it for the money and fame. (Dark)"
+   },
+   {
+    "name": "Free Thinking",
+    "roll": 4,
+    "description": "Inquiry and curiosity are the pillars of progress. (Chaotic)"
+   },
+   {
+    "name": "Live and Let Live",
+    "roll": 5,
+    "description": "Meddling in the affairs of others only causes trouble. (Balanced)"
+   },
+   {
+    "name": "Aspiration",
+    "roll": 6,
+    "description": "I work hard to be the best there is at my craft. (Any)"
+   }
+  ],
+  "flawOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I believe only other scientists deserve my respect."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I fail to understand why people don't understand my technical jargon."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I experiment on myself without thinking about the long term consequences."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I am paranoid that people are out to steal my research."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I believe I work better when under the influence of intoxicants."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I work on my research to the point where I ignore my own bodily needs."
+   }
+  ],
+  "bondOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "My research is also my best companion."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I will get revenge on the criminals that stole my research."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "The school I studied at is the most important place in the world to me."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "One day I will return to my home planet and prove that I am the greatest scientist of them all."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I believe my research will be the key to saving the life of a loved one."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I owe my instructor a great debt for forging me into the person I am today."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Scoundrel",
+  "flavorText": "You have always had a way with people. You can tease out their heart's desires after a few minutes of conversation, and with a few leading questions you can read them like they were children's books. It's a useful talent, and one that you're perfectly willing to use for your advantage. You know what people want and you promise to deliver, coaxing people into otherwise foolish decisions. You make the improbable sound plausible, and come ahead on every deal.\r\n",
+  "skillProficiencies": "Choose two from Deception, Insight, Performance, and Sleight of Hand",
+  "toolProficiencies": "Disguise Kit, Forgery Kit",
+  "languages": null,
+  "suggestedCharacteristics": "Scoundrels are colorful characters who conceal their true selves behind the masks they construct. They reflect what people want to see, what they want to believe, and how they see the world. But their true selves are sometimes plagued by an uneasy conscience, an old enemy, or deep-seated trust issues.",
+  "featureName": "False Identity",
+  "featureText": "You have created a second identity that includes documentation, established acquaintances, and disguises that allow you to assume that persona.\r\n\r\nAdditionally, you can forge documents including official papers and personal letters, as long as you have seen an example of the kind of document or the handwriting you are trying to copy.\r\n",
+  "featOptions": [
+   {
+    "name": "Silver-Tongued",
+    "roll": 1,
+    "description": null
+   },
+   {
+    "name": "Empathic",
+    "roll": 2,
+    "description": null
+   },
+   {
+    "name": "Performer",
+    "roll": 3,
+    "description": null
+   },
+   {
+    "name": "Quick-Fingered",
+    "roll": 4,
+    "description": null
+   },
+   {
+    "name": "Specialist",
+    "roll": 5,
+    "description": null
+   },
+   {
+    "name": "Force of Personality",
+    "roll": 6,
+    "description": null
+   },
+   {
+    "name": "Snappy Interjection",
+    "roll": 7,
+    "description": null
+   },
+   {
+    "name": "Actor",
+    "roll": 8,
+    "description": null
+   }
+  ],
+  "personalityTraitOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I fall in and out of love easily, and am always pursuing someone."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I have a joke for every occasion, especially occasions where humor is inappropriate."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "Flattery is my preferred trick for getting what I want."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I'm a born gambler who can't resist taking a risk for a potential payoff."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I lie about almost everything, even when there's no good reason to."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "Sarcasm and insults are my weapons of choice."
+   },
+   {
+    "name": null,
+    "roll": 7,
+    "description": "I keep multiple symbols on me and invoke whatever power might come in useful at any given moment."
+   },
+   {
+    "name": null,
+    "roll": 8,
+    "description": "I pocket anything I see that might have some value."
+   }
+  ],
+  "idealOptions": [
+   {
+    "name": "Independence",
+    "roll": 1,
+    "description": "I am a free spirit� no one tells me what to do. (Chaotic)"
+   },
+   {
+    "name": "Fairness",
+    "roll": 2,
+    "description": "I never target people who can't afford to lose a few creds. (Lawful)"
+   },
+   {
+    "name": "Charity",
+    "roll": 3,
+    "description": "I distribute the money I acquire to the people who really need it. (Light)"
+   },
+   {
+    "name": "Creativity",
+    "roll": 4,
+    "description": "I never run the same con twice. (Any)"
+   },
+   {
+    "name": "Friendship",
+    "roll": 5,
+    "description": "Material goods come and go. Bonds of friendship last forever. (Light)"
+   },
+   {
+    "name": "Aspiration",
+    "roll": 6,
+    "description": "I'm determined to make something of myself. (Any)"
+   }
+  ],
+  "flawOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I can't resist a pretty face."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I'm always in debt. I spend my ill-gotten gains on decadent luxuries faster than I bring them in."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I'm convinced that no one could ever fool me the way I fool others."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I'm too greedy for my own good. I can't resist taking a risk if there's money involved."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I can't resist swindling people who are more powerful than me."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I hate to admit it and will hate myself for it, but I'll run and preserve my own hide if the going gets tough."
+   }
+  ],
+  "bondOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I fleeced the wrong person and must work to ensure that this individual never crosses paths with me or those I care about."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I owe everything to my mentor�a horrible person who's probably rotting in jail somewhere."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "Somewhere out there, I have a child who doesn't know me. I'm making the world better for him or her."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I come from a noble family, and one day I'll reclaim my lands and title from those who stole them from me."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "A powerful person killed someone I love. Some day soon, I'll have my revenge."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I swindled and ruined a person who didn't deserve it, and I seek to atone for my misdeeds."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Sith",
+  "flavorText": "You are an acolyte of the Sith Order: an ancient order of Force-wielders devoted to the dark side of the Force. Emerging as a divergent faction to the Jedi Order, the Sith are mortal enemies of the Jedi and fight against them. Driven by emotions such as hate, anger, and greed, the Sith are deceptive and ultimately obsessed with amassing power no matter the cost. You follow the Sith Code:\r\n\r\n*\"Peace is a lie. There is only passion.\r\nThrough passion I gain strength.\r\nThrough strength I gain power.\r\nThrough power I gain victory.\r\nThrough victory my chains are broken.\r\nThe Force shall free me.\"*\r\n",
+  "skillProficiencies": "Choose two from Deception, Insight, Intimidation, and Lore",
+  "toolProficiencies": "Artificer's tools",
+  "languages": "One of your choice",
+  "suggestedCharacteristics": "Sith are shaped by their training. They study the Sith code and use it to oppress the weak and quell resistance. Their study of the Sith code affects their mannerisms and ideals. Their flaws might be some hidden hypocrisy or heretical idea, or an ideal or bond taken to an extreme.",
+  "featureName": "Feared",
+  "featureText": "As a Sith, you instill fear in those who are aware of your standing. When you are in a civilized environment, you can get away with minor criminal offenses, such as refusing to pay for food at a cantina or cutting through doors at a local shop, since most people will not report your activity to the authorities.\r\n",
+  "featOptions": [
+   {
+    "name": "Silver-Tongued",
+    "roll": 1,
+    "description": null
+   },
+   {
+    "name": "Empathic",
+    "roll": 2,
+    "description": null
+   },
+   {
+    "name": "Threatening",
+    "roll": 3,
+    "description": null
+   },
+   {
+    "name": "Loremaster",
+    "roll": 4,
+    "description": null
+   },
+   {
+    "name": "Linguist",
+    "roll": 5,
+    "description": null
+   },
+   {
+    "name": "Crafter",
+    "roll": 6,
+    "description": null
+   },
+   {
+    "name": "Formfighting Dabbler",
+    "roll": 7,
+    "description": null
+   },
+   {
+    "name": "Force-Sensitive",
+    "roll": 8,
+    "description": null
+   }
+  ],
+  "personalityTraitOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I idolize a particular Sith, and constantly refer to that person's deeds and example."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I seek power above all else."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I prefer using a lightsaber to solve my problems."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I have a plan for any situation."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I believe everyone is beneath me."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I prefer to let someone else do my dirty work."
+   },
+   {
+    "name": null,
+    "roll": 7,
+    "description": "Hatred and anger drive every decision I make."
+   },
+   {
+    "name": null,
+    "roll": 8,
+    "description": "Lying and scheming are second nature to me."
+   }
+  ],
+  "idealOptions": [
+   {
+    "name": "Patience",
+    "roll": 1,
+    "description": "I will defeat my enemies in the end, I'm in no rush. (Lawful)"
+   },
+   {
+    "name": "Disdain",
+    "roll": 2,
+    "description": "I never try to help those in need, regardless of how simple it would be. (Dark)"
+   },
+   {
+    "name": "Knowledge",
+    "roll": 3,
+    "description": "The path to power and self-improvement is through knowledge. (Neutral)"
+   },
+   {
+    "name": "Power",
+    "roll": 4,
+    "description": "I hope to one day rise to the rank of Dark Lord of the Sith. (Dark)"
+   },
+   {
+    "name": "Might",
+    "roll": 5,
+    "description": "If I become strong, I can take what I want�what I deserve. (Dark)"
+   },
+   {
+    "name": "Aspiration",
+    "roll": 6,
+    "description": "I'll succeed in my goals at any cost. (Any)"
+   }
+  ],
+  "flawOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I am too merciful, and empathize with those I shouldn't."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I put too much trust in those who rule over me."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I will never fully trust anyone other than myself."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I am inflexible in my thinking."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "My pride will probably lead to my destruction."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "Failure frightens me, and I get desperate if I think I might fail."
+   }
+  ],
+  "bondOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I would die to recover an ancient Sith relic that was lost long ago."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I care only about myself."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I owe my life to the Sith who took me in when my parents died."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "My enemies will be defeated, even if it costs me my life."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "Someone I love was killed. Some day soon, I'll have my revenge."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "My loyalty to my master is unwavering."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Smuggler",
+  "flavorText": "You have spent your life hiding in the darkness, making shady deals behind closed doors. What led you to engage in a life of crime? Do you crave the thrill of lawbreaking, or did you enter the profession to pay off a debt, risking your hide on behalf of a less than honorable noble? A smuggler is an individual trained in the art of acquisition, a professional thug who can deliver anything... for a price. Smugglers tend to be bolder criminals than most, preferring bribery or distraction over subterfuge and stealth.",
+  "skillProficiencies": "Choose two from Deception, Piloting, Sleight of Hand, and Stealth",
+  "toolProficiencies": "One type of gaming set and your choice of demolitions kit, security kit, or slicer's kit",
+  "languages": null,
+  "suggestedCharacteristics": "Smugglers might seem like villains on the surface, and many of them are nefarious to the core. But some have an abundance of endearing, if not redeeming, characteristics. There might be honor among thieves, but spies rarely show any respect for law or authority. ",
+  "featureName": "Careful Selection",
+  "featureText": "Some close brushes with the law have taught you that not every city guard can be bribed, and some people are simply too keen to miss minute discrepancies. This feature allows you to study a person and gain insight into whether or not they would accept a bribe, or to pick up on whether they are exceptionally more perceptive than you. It does not reveal how expensive a bribe may be for a given situation, however.\r\n",
+  "featOptions": [
+   {
+    "name": "Silver-Tongued",
+    "roll": 1,
+    "description": null
+   },
+   {
+    "name": "Ace Pilot",
+    "roll": 2,
+    "description": null
+   },
+   {
+    "name": "Quick-Fingered",
+    "roll": 3,
+    "description": null
+   },
+   {
+    "name": "Stealthy",
+    "roll": 4,
+    "description": null
+   },
+   {
+    "name": "Competitor",
+    "roll": 5,
+    "description": null
+   },
+   {
+    "name": "Specialist",
+    "roll": 6,
+    "description": null
+   },
+   {
+    "name": "Feigned Confidence",
+    "roll": 7,
+    "description": null
+   },
+   {
+    "name": "Force of Personality",
+    "roll": 8,
+    "description": null
+   }
+  ],
+  "personalityTraitOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I am extremely sociable, especially over a mug of ale."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I always keep my wares close to me, you never know who might stumble across them otherwise."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "The best way to hide is out in the open."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I'm a terrible gossip."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "Being seen with any unsavory figures is a sure way to undermine my work, which is why I work out of sight."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "Deflecting questions has become second nature to me, so I rarely answer straight."
+   },
+   {
+    "name": null,
+    "roll": 7,
+    "description": "I have dozens of identities and live in constant fear of answering to the wrong name."
+   },
+   {
+    "name": null,
+    "roll": 8,
+    "description": "I act irrationally confident in the face of danger, nobody suspects anything when you seem like you're in charge."
+   }
+  ],
+  "idealOptions": [
+   {
+    "name": "Morals",
+    "roll": 1,
+    "description": "I only smuggle things to improve the lives of the common folk. (Light)"
+   },
+   {
+    "name": "Ruthless",
+    "roll": 2,
+    "description": "I will rise to the top of the heap by any means necessary. (Dark)"
+   },
+   {
+    "name": "Friendship",
+    "roll": 3,
+    "description": "My associates are dear to me, and I want them to rise with me when I hit it big. (Lawful)"
+   },
+   {
+    "name": "Dauntless",
+    "roll": 4,
+    "description": "No border crossing or bribe is too difficult- that's just the coward's way of saying exciting! (Chaotic)"
+   },
+   {
+    "name": "Greater Good",
+    "roll": 5,
+    "description": "I work for a greater cause, and ply my trade only in service to it. (Any)"
+   },
+   {
+    "name": "Unperturbed",
+    "roll": 6,
+    "description": "I only want to make a living for myself, and smuggling is just an edge I can use to do so. (Neutral)"
+   }
+  ],
+  "flawOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "\"Trust nobody, not even yourself.\" I am plagued by paranoia."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I'm so charismatic that sometimes I woo myself. Who am I, Narcissus?"
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "Money is my greatest motivator. I'll do almost anything given enough of it, even if I'll regret it later."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I would betray anyone to save my own skin."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I detach myself from the results of my actions in order to sleep better at night."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "Someone who knows me well might call me \"two-faced\" but those who don't have no idea what hit 'em."
+   }
+  ],
+  "bondOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "A corrupt official shut me down back in my honest days. I aim to show him a thing or two about recovery."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I never wanted to be a criminal, but it pays the bills."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "A bloodthirsty pirate stole a shipment from me and killed a dear friend of mine. I will have my vengeance."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "Someone I cared about discovered my profession and has publicly denounced me, and I am caught between protecting my reputation and restoring our relationship."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "My love interest is someone who once stole from right under my nose- but they have no idea who I am or how much I admire them for their accomplishment."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "My business partners are closer to me than my family."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Soldier",
+  "flavorText": "War has been your life for as long as you care to remember. You trained as a youth, studied the use of weapons and armor, learned basic survival techniques, including how to stay alive on the battlefield. You might have been part of a standing national army, a mercenary company, or perhaps a member of a local militia who rose to prominence during a recent war.\r\n\r\nWhen you choose this background, work with your GM to determine which military organization you were a part of, how far through its ranks you progressed, and what kind of experiences you had during your military career. Was it a standing army, a town guard, a village militia, or perhaps a private company.\r\n",
+  "skillProficiencies": "Choose two from Athletics, Intimidation, Persuasion, and Piloting",
+  "toolProficiencies": "One type of gaming set",
+  "languages": "One of your choice",
+  "suggestedCharacteristics": "The horrors of war combined with the rigid discipline of military service leave their mark on all soldiers, shaping their ideals, creating strong bonds, and often leaving them scarred and mentally vulnerable.",
+  "featureName": "Military Rank",
+  "featureText": "You have a military rank from your career as a soldier. Soldiers loyal to your former military organization still recognize your authority and influence, and they defer to you if they are of a lower rank. You can invoke your rank to exert influence over other soldiers and requisition simple equipment for temporary use. You can also usually gain access to friendly military encampments where your rank is recognized.\r\n",
+  "featOptions": [
+   {
+    "name": "Brawny",
+    "roll": 1,
+    "description": null
+   },
+   {
+    "name": "Threatening",
+    "roll": 2,
+    "description": null
+   },
+   {
+    "name": "Charmer",
+    "roll": 3,
+    "description": null
+   },
+   {
+    "name": "Ace Pilot",
+    "roll": 4,
+    "description": null
+   },
+   {
+    "name": "Competitor",
+    "roll": 5,
+    "description": null
+   },
+   {
+    "name": "Linguist",
+    "roll": 6,
+    "description": null
+   },
+   {
+    "name": "Weapon Expert",
+    "roll": 7,
+    "description": null
+   },
+   {
+    "name": "Healer",
+    "roll": 8,
+    "description": null
+   }
+  ],
+  "personalityTraitOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I'm always polite and respectful."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I'm haunted by memories of war. I can't get the images of violence out of my mind."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I've lost too many friends, and I'm slow to make new ones."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I'm full of inspiring and cautionary tales from my military experience relevant to almost every combat situation."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I can stare down a hell hound without flinching."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I enjoy being strong and like breaking things."
+   },
+   {
+    "name": null,
+    "roll": 7,
+    "description": "I have a crude sense of humor."
+   },
+   {
+    "name": null,
+    "roll": 8,
+    "description": "I face problems head-on. A simple, direct solution is the best path to success."
+   }
+  ],
+  "idealOptions": [
+   {
+    "name": "Greater Good",
+    "roll": 1,
+    "description": "Our lot is to lay down our lives in defense of others. (Light)"
+   },
+   {
+    "name": "Responsibility",
+    "roll": 2,
+    "description": "I do what I must and obey just authority. (Lawful)"
+   },
+   {
+    "name": "Independence",
+    "roll": 3,
+    "description": "When people follow orders blindly, they embrace a kind of tyranny. (Chaotic)"
+   },
+   {
+    "name": "Might",
+    "roll": 4,
+    "description": "In life as in war, the stronger force wins. (Dark)"
+   },
+   {
+    "name": "Live and Let Live",
+    "roll": 5,
+    "description": "Ideals aren't worth killing over or going to war for. (Neutral)"
+   },
+   {
+    "name": "Nation",
+    "roll": 6,
+    "description": "My city, nation, or people are all that matter. (Any)"
+   }
+  ],
+  "flawOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "The monstrous enemy we faced in battle still leaves me quivering with fear."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I have little respect for anyone who is not a proven warrior."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I made a terrible mistake in battle cost many lives� and I would do anything to keep that mistake secret."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "My hatred of my enemies is blind and unreasoning."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I obey the law, even if the law causes misery."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I'd rather eat my armor than admit when I'm wrong."
+   }
+  ],
+  "bondOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I would still lay down my life for the people I served with."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "Someone saved my life on the battlefield. To this day, I will never leave a friend behind."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "My honor is my life."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I'll never forget the crushing defeat my company suffered or the enemies who dealt it."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "Those who fight beside me are those worth dying for."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I fight for those who cannot fight for themselves."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Spacer",
+  "flavorText": "Aboard a star ship in the cold vacuum of space is where you feel most at home. You've spent the majority of your life travelling the stars. Life aboard ships has given you a good understanding of their inner workings. You might be especially skilled as a ship mechanic, a pilot, or support staff.",
+  "skillProficiencies": "Choose two from Insight, Investigation, Piloting, and Technology",
+  "toolProficiencies": "Your choice of chef's kit, mechanic's kit, or one type of gaming set",
+  "languages": "One of your choice",
+  "suggestedCharacteristics": "Spacers come from all walks of life, and the responsibilities of life aboard a ship make them generally reliable as well. Spending so much time on their ship shapes their outlook and forms their most important attachments.",
+  "featureName": "Well-Traveled",
+  "featureText": "As a spacer, you've been from one end of the galaxy to the other. You've traveled along many of the trade routes, and know the safest routes. You have expert knowledge of the various hyperlanes. In addition to this, you know a large number of the models and designs of common space ships that are found in the galaxy.\r\n",
+  "featOptions": [
+   {
+    "name": "Empathic",
+    "roll": 1,
+    "description": null
+   },
+   {
+    "name": "Investigator",
+    "roll": 2,
+    "description": null
+   },
+   {
+    "name": "Ace Pilot",
+    "roll": 3,
+    "description": null
+   },
+   {
+    "name": "Techie",
+    "roll": 4,
+    "description": null
+   },
+   {
+    "name": "Specialist",
+    "roll": 5,
+    "description": null
+   },
+   {
+    "name": "Competitor",
+    "roll": 6,
+    "description": null
+   },
+   {
+    "name": "Galvanizing Presence",
+    "roll": 7,
+    "description": null
+   },
+   {
+    "name": "Inspiring Leader",
+    "roll": 8,
+    "description": null
+   }
+  ],
+  "personalityTraitOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "My crewmates know they can rely on me, no matter what."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I work hard so that I can play hard when the work is done."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I enjoy traveling into new systems and making new friends over a drink."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I stretch the truth for the sake of a good story."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "To me, a bar brawl is a nice way to get to know a new city."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "I never pass up a friendly wager."
+   },
+   {
+    "name": null,
+    "roll": 7,
+    "description": "The best way to get me to do something is to tell me I can't do it."
+   },
+   {
+    "name": null,
+    "roll": 8,
+    "description": "I like a job well done, especially if I can convince someone else to do it."
+   }
+  ],
+  "idealOptions": [
+   {
+    "name": "Respect",
+    "roll": 1,
+    "description": "The thing that keeps a ship together is mutual respect between captain and crew. (Light)"
+   },
+   {
+    "name": "Fairness",
+    "roll": 2,
+    "description": "We all do the work, so we all share in the rewards. (Lawful)"
+   },
+   {
+    "name": "Freedom",
+    "roll": 3,
+    "description": "Space is freedom � the freedom to go anywhere and do anything. (Chaotic)"
+   },
+   {
+    "name": "Mastery",
+    "roll": 4,
+    "description": "I'm a predator, and the other ships we come across are my prey. (Dark)"
+   },
+   {
+    "name": "People",
+    "roll": 5,
+    "description": "I'm committed to my crewmates, not to ideals. (Neutral)"
+   },
+   {
+    "name": "Aspiration",
+    "roll": 6,
+    "description": "Someday, I'll own my own ship and chart my own destiny. (Any)"
+   }
+  ],
+  "flawOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I follow orders, even if I think they're wrong."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "I'll say anything to avoid having to do extra work."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "Once someone questions my courage, I never back down no matter how dangerous the situation."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "Once I start drinking, it's hard for me to stop."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I can't help but pocket loose coins and other trinkets I come across."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "My pride will probably lead to my destruction."
+   }
+  ],
+  "bondOptions": [
+   {
+    "name": null,
+    "roll": 1,
+    "description": "I'm loyal to my captain first, everything else second."
+   },
+   {
+    "name": null,
+    "roll": 2,
+    "description": "The ship is most important�crewmates and captains come and go."
+   },
+   {
+    "name": null,
+    "roll": 3,
+    "description": "I'll always remember my first ship."
+   },
+   {
+    "name": null,
+    "roll": 4,
+    "description": "I will become the greatest captain that ever lived."
+   },
+   {
+    "name": null,
+    "roll": 5,
+    "description": "I was cheated out of my fair share of the profits, and I want to get my due."
+   },
+   {
+    "name": null,
+    "roll": 6,
+    "description": "Ruthless space pirates murdered my captain and crewmates, stole all we owned, and left me to die. Vengeance will be mine."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ }
+]

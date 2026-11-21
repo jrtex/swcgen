@@ -1,0 +1,111 @@
+import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
+import { createCharacter, newId, parseCharacter, type Character } from '../model/character';
+
+export type Theme = 'dark' | 'light';
+
+interface Settings {
+  includeExpanded: boolean;
+  theme: Theme;
+}
+
+interface State {
+  characters: Record<string, Character>;
+  order: string[];
+  settings: Settings;
+  create: () => string;
+  duplicate: (id: string) => string | null;
+  remove: (id: string) => void;
+  update: (id: string, fn: (c: Character) => Character) => void;
+  importJson: (text: string) => string;
+  setSettings: (patch: Partial<Settings>) => void;
+}
+
+const safeStorage = createJSONStorage(() => {
+  try {
+    const k = '__swcgen_probe__';
+    localStorage.setItem(k, '1');
+    localStorage.removeItem(k);
+    return localStorage;
+  } catch {
+    // Private mode / blocked storage: fall back to in-memory.
+    const mem = new Map<string, string>();
+    return {
+      getItem: (k: string) => mem.get(k) ?? null,
+      setItem: (k: string, v: string) => void mem.set(k, v),
+      removeItem: (k: string) => void mem.delete(k),
+    };
+  }
+});
+
+export const useStore = create<State>()(
+  persist(
+    (set, get) => ({
+      characters: {},
+      order: [],
+      settings: { includeExpanded: false, theme: 'dark' },
+
+      create: () => {
+        const c = createCharacter();
+        set((s) => ({ characters: { ...s.characters, [c.id]: c }, order: [c.id, ...s.order] }));
+        return c.id;
+      },
+
+      duplicate: (id) => {
+        const src = get().characters[id];
+        if (!src) return null;
+        const now = new Date().toISOString();
+        const copy: Character = {
+          ...structuredClone(src),
+          id: newId(),
+          createdAt: now,
+          updatedAt: now,
+          details: { ...src.details, name: src.details.name ? `${src.details.name} (copy)` : '' },
+        };
+        set((s) => ({ characters: { ...s.characters, [copy.id]: copy }, order: [copy.id, ...s.order] }));
+        return copy.id;
+      },
+
+      remove: (id) =>
+        set((s) => {
+          const characters = { ...s.characters };
+          delete characters[id];
+          return { characters, order: s.order.filter((x) => x !== id) };
+        }),
+
+      update: (id, fn) =>
+        set((s) => {
+          const c = s.characters[id];
+          if (!c) return s;
+          return { characters: { ...s.characters, [id]: { ...fn(c), updatedAt: new Date().toISOString() } } };
+        }),
+
+      importJson: (text) => {
+        const parsed = parseCharacter(JSON.parse(text));
+        // Never overwrite an existing character on import.
+        const c = get().characters[parsed.id] ? { ...parsed, id: newId() } : parsed;
+        set((s) => ({ characters: { ...s.characters, [c.id]: c }, order: [c.id, ...s.order] }));
+        return c.id;
+      },
+
+      setSettings: (patch) => set((s) => ({ settings: { ...s.settings, ...patch } })),
+    }),
+    {
+      name: 'swcgen',
+      version: 1,
+      storage: safeStorage,
+      partialize: (s) => ({ characters: s.characters, order: s.order, settings: s.settings }),
+    },
+  ),
+);
+
+export function exportCharacter(c: Character) {
+  const blob = new Blob([JSON.stringify(c, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const slug = (c.details.name || 'character').replace(/[^\w-]+/g, '_').toLowerCase();
+  a.href = url;
+  a.download = `${slug}.swcgen.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

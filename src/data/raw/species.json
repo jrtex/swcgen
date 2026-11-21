@@ -1,0 +1,1912 @@
+[
+ {
+  "name": "Bith",
+  "skinColorOptions": "Green, pink, white, or yellow",
+  "hairColorOptions": "None",
+  "eyeColorOptions": "Black",
+  "distinctions": "Large cranium, acute senses of smell and hearing",
+  "heightAverage": "4'9\"",
+  "heightRollMod": "+2d6\"",
+  "weightAverage": "100 lb.",
+  "weightRollMod": "x(2d4) lb.",
+  "homeworld": "Clak'dor VII",
+  "language": "Bith",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Intelligence score increases by 2, and your Dexterity score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Bith reach adulthood in their late teens and live less than a century."
+   },
+   {
+    "name": "Alignment",
+    "description": "Biths' benevolent nature causes them to tend toward the light side, though there are exceptions."
+   },
+   {
+    "name": "Size",
+    "description": "Bith typically stand 5 to 6 feet tall and generally weigh about 120 lbs. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 30 feet."
+   },
+   {
+    "name": "Detail Oriented",
+    "description": "You are practiced at scouring for details. You have advantage on Intelligence (Investigation) checks within 5 feet."
+   },
+   {
+    "name": "Keen Hearing and Smell",
+    "description": "You have advantage on Wisdom (Perception) checks that involve hearing or smell."
+   },
+   {
+    "name": "Musician",
+    "description": "You are proficient in one musical instrument of your choice."
+   },
+   {
+    "name": "Programmer",
+    "description": "Whenever you make an Intelligence (Technology) check related to computers, you are considered to have expertise in the Technology skill."
+   },
+   {
+    "name": "Sonic Sensitivity",
+    "description": "Your powerful sense of hearing makes you especially vulnerable to deafening sounds. You have disadvantage on saving throws against effects that would deal sonic damage (explained in chapter 9)."
+   },
+   {
+    "name": "Trance",
+    "description": "You only need 3 hours of sleep during a long rest to gain its benefits, instead of 6. Additionally, if your long rest would be interrupted, you only need to complete the long rest instead of restarting it to gain its benefits."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Galactic Basic, Bith, and one more language of your choice."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Bothan",
+  "skinColorOptions": "Brown",
+  "hairColorOptions": "Black, brown, or gray (with age)",
+  "eyeColorOptions": "Brown or green",
+  "distinctions": "Diminutive stature, mood-sensitive fur",
+  "heightAverage": "4'3\"",
+  "heightRollMod": "+2d4\"",
+  "weightAverage": "60 lb.",
+  "weightRollMod": "x(2d4) lb.",
+  "homeworld": "Bothawui",
+  "language": "Bothese",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Intelligence score increases by 2, and your Dexterity score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Bothans reach adulthood in their late teens and live less than a century."
+   },
+   {
+    "name": "Alignment",
+    "description": "Bothans' duplicitous nature causes them to tend toward the dark side, though there are exceptions."
+   },
+   {
+    "name": "Size",
+    "description": "Bothans stand 4-5 feet tall and weigh under 100 pounds. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 30 feet."
+   },
+   {
+    "name": "Naturally Stealthy",
+    "description": "You can attempt to hide even when you are obscured only by a creature that is your size or larger than you."
+   },
+   {
+    "name": "Nimble Escape",
+    "description": "You can take the Disengage or Hide action as a bonus action on each of your turns."
+   },
+   {
+    "name": "Shrewd",
+    "description": "You are proficient in the Insight and Deception skills."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Galactic Basic and Bothese. Bothese had a great influence on the forming of Galactic Basic; the two languages share many cognates."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Cathar",
+  "skinColorOptions": "Gold to yellow-brown with dark stripes",
+  "hairColorOptions": "Brown, black, or grey",
+  "eyeColorOptions": "Yellow or brown",
+  "distinctions": "Lion-like features",
+  "heightAverage": "4'9\"",
+  "heightRollMod": "+2d12\"",
+  "weightAverage": "130 lb.",
+  "weightRollMod": "x(2d4) lb.",
+  "homeworld": "Cathar",
+  "language": "Catharese",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Dexterity score increases by 2, and your Charisma score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Cathar reach adulthood in their late teens and live less than a century."
+   },
+   {
+    "name": "Alignment",
+    "description": "Cathar tend toward no particular alignment. The best and worst are found among them."
+   },
+   {
+    "name": "Size",
+    "description": "Cathar range from 5 to 7 feet tall, and can weigh up to 300 lbs. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 30 feet."
+   },
+   {
+    "name": "Cat's Claws",
+    "description": "Your unarmed strikes deal 1d6 kinetic damage and have the finesse property."
+   },
+   {
+    "name": "Darkvision",
+    "description": "Your vision can easily cut through darkness. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can’t discern color in darkness, only shades of gray."
+   },
+   {
+    "name": "Leonine Agility",
+    "description": "Your reflexes and agility allow you to move with a burst of speed. When you move on your turn in combat, you can double your speed until the end of the turn. Once you use this trait, you can’t use it again until you move 0 feet on one of your turns."
+   },
+   {
+    "name": "Silent Step",
+    "description": "You have proficiency in the Stealth skill."
+   },
+   {
+    "name": "Treeclimber",
+    "description": "You have a climbing speed of 30 feet. You have advantage on Strength saving throws and Strength (Athletics) checks that involve climbing."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Galactic Basic and Catharese."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Cerean",
+  "skinColorOptions": "Light tones",
+  "hairColorOptions": "Blond, brown, or white (usually with age)",
+  "eyeColorOptions": "Yellow",
+  "distinctions": "Cone-like skull, binary brain",
+  "heightAverage": "5'8\"",
+  "heightRollMod": "+2d8\"",
+  "weightAverage": "120 lb.",
+  "weightRollMod": "x(2d4) lb.",
+  "homeworld": "Cerea",
+  "language": "Cerean",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Intelligence score increases by 2, and your Wisdom score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Cereans reach adulthood in their late teens and live less than a century."
+   },
+   {
+    "name": "Alignment",
+    "description": "Cereans' altruistic nature causes them to tend toward the light side, though there are exceptions."
+   },
+   {
+    "name": "Size",
+    "description": "Cereans typically stand between 6 and 7 feet tall and weigh about 150 lbs. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 30 feet."
+   },
+   {
+    "name": "Intuitive Initiative",
+    "description": "You can choose to reroll Initiative checks, but you must use the new roll."
+   },
+   {
+    "name": "Natural Instinct",
+    "description": "You have proficiency with Nature or Perception (your choice)."
+   },
+   {
+    "name": "Prediction",
+    "description": "You can embrace the Force and use your advanced insight to predict likely outcomes, allowing you to turn failures into successes. When you roll a 1 on an attack roll, ability check, or saving throw, you can reroll the die and must use the new roll."
+   },
+   {
+    "name": "Second Heart",
+    "description": "When you are reduced to 0 hit points but not killed outright, you can drop to 1 hit point instead. You can’t use this feature again until you finish a long rest."
+   },
+   {
+    "name": "Trance",
+    "description": "You only need 3 hours of sleep during a long rest to gain its benefits, instead of 6. Additionally, if your long rest would be interrupted, you only need to complete the long rest instead of restarting it to gain its benefits."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Galactic Basic and Cerean. Cerean is characterized by its gravelly sounds."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Chiss",
+  "skinColorOptions": "Blue or silver",
+  "hairColorOptions": "Black, blue, or silver",
+  "eyeColorOptions": "Red",
+  "distinctions": "Glowing red eyes, above-average night vision",
+  "heightAverage": "4'11\"",
+  "heightRollMod": "+2d10\"",
+  "weightAverage": "110 lb.",
+  "weightRollMod": "x(2d4) lb.",
+  "homeworld": "Csilla",
+  "language": "Cheunh",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Intelligence score increases by 2, and your Charisma score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Chiss reach adulthood in their late teens and live less than a century."
+   },
+   {
+    "name": "Alignment",
+    "description": "Chiss' tactical and selfish nature cause them to tend toward lawful dark side, though there are exceptions."
+   },
+   {
+    "name": "Size",
+    "description": "Chiss typically stand between 5 and 6 feet tall and weigh about 160 lbs. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 30 feet."
+   },
+   {
+    "name": "Martial Proficiency",
+    "description": "You have proficiency with light and medium armor as well as the heavy pistol and sniper rifle."
+   },
+   {
+    "name": "Politically Minded",
+    "description": "You have proficiency in the Insight skill."
+   },
+   {
+    "name": "Tech Resistance",
+    "description": "Growing up around technology leaves an impact on chiss. You have advantage on Dexterity and Intelligence saving throws against tech powers."
+   },
+   {
+    "name": "Superior Darkvision",
+    "description": "Your vision can easily cut through darkness. You can see in dim light within 120 feet of you as if it were bright light, and in darkness as if it were dim light. You can’t discern color in darkness, only shades of gray."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Galactic Basic, Cheunh, and your choice of Minnisiat or Sy Bisti. Cheunh is a complex language that is difficult for non-chiss to learn. Chiss take pride in this difficulty. Communications with outsiders are conducted through local trade-languages like Minnisiat or Sy Bisti."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Devaronian",
+  "skinColorOptions": "Red, pink, brown, or white",
+  "hairColorOptions": "Brown, black, or white",
+  "eyeColorOptions": "Black",
+  "distinctions": "Horns or horn spots, long pointed ears",
+  "heightAverage": "4'10\"",
+  "heightRollMod": "+2d8\"",
+  "weightAverage": "120 lb.",
+  "weightRollMod": "x(2d4) lb.",
+  "homeworld": "Devaron",
+  "language": "Devaronese",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Constitution score increases by 2, and your Charisma score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Devaronians reach adulthood in their late teens and live less than a century."
+   },
+   {
+    "name": "Alignment",
+    "description": "Devaronians' greediness causes them to tend toward chaotic balanced, though there are exceptions."
+   },
+   {
+    "name": "Size",
+    "description": "Devaronians typically stand between 5 and 6 feet tall and weigh about 160 lbs. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 30 feet."
+   },
+   {
+    "name": "Curiosity",
+    "description": "You have proficiency with Survival or Investigation (your choice)."
+   },
+   {
+    "name": "Heat Adaptation",
+    "description": "You have advantage on Constitution saving throws made to avoid exhaustion due to extreme heat."
+   },
+   {
+    "name": "Jungle Dweller",
+    "description": "Growing up in the jungles of Devaron has left an impact. You don’t treat jungle terrain as difficult terrain."
+   },
+   {
+    "name": "Silver Tongue",
+    "description": "You have proficiency with Deception or Persuasion (your choice)."
+   },
+   {
+    "name": "Tech Resistance",
+    "description": "Growing up around technology leaves an impact on devaronians. You have advantage on Dexterity and Intelligence saving throws against tech powers."
+   },
+   {
+    "name": "Two Livered",
+    "description": "Devaronians have two livers, which makes them adept at filtering toxins. You have advantage on saving throws against poison, and you have resistance against poison damage (explained in chapter 9)."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Galactic Basic and Devaronese. Devaronese is characterized by grunts and grumbles. It is rare to hear a Devaronian speak it anywhere other than their homeworld of Devaron."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Droid, Class I",
+  "skinColorOptions": null,
+  "hairColorOptions": null,
+  "eyeColorOptions": null,
+  "distinctions": "Human-like size, slow speed, specialized knowledge",
+  "heightAverage": "4'5",
+  "heightRollMod": "+2d10\"",
+  "weightAverage": "115 lb.",
+  "weightRollMod": "x(2d4) lb.",
+  "homeworld": null,
+  "language": "Varies based on location",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Intelligence score increases by 2, and your Wisdom or Charisma score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Droids don't age, though they require maintenance to retain functionality."
+   },
+   {
+    "name": "Alignment",
+    "description": "Droids tend toward no particular alignment. The best and worst are found among them."
+   },
+   {
+    "name": "Size",
+    "description": "Class I droids stand between 5 and 6 feet tall and weigh about 170 lbs. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 25 feet."
+   },
+   {
+    "name": "Type",
+    "description": "Your creature type is droid."
+   },
+   {
+    "name": "Armor Integration",
+    "description": "You can not wear armor, but you can have the armor professionally integrated into your chassis over the course of a long rest. This work must be done by someone proficient with astrotech's implements. You must be proficient in armor in order to have it integrated."
+   },
+   {
+    "name": "Droid Resistances",
+    "description": "You are resistant to necrotic, poison, and psychic damage, and are immune to poison and disease."
+   },
+   {
+    "name": "Droid Systems",
+    "description": "You do not need to eat, drink, or breathe. Additionally, you no longer require a tech focus to cast tech powers."
+   },
+   {
+    "name": "Droid Vulnerabilities",
+    "description": "You are vulnerable to ion damage. Additionally, you have disadvantage on saving throws against effects that would deal ion or lightning damage."
+   },
+   {
+    "name": "Force-Insensitive",
+    "description": "While droids can be manipulated by many force powers, they can not sense the Force. You can not use force powers or take levels in forcecasting classes."
+   },
+   {
+    "name": "Knowledge Protocol",
+    "description": "You have proficiency in two Intelligence, Wisdom, or Charisma skills of your choice."
+   },
+   {
+    "name": "Maintenance Mode",
+    "description": "Rather than sleep, you must spend 3 hours performing routine maintenance during a long rest to gain its benefits, during which you have disadvantage on Wisdom (Perception) checks. Additionally, if your long rest would be interrupted, you only need to complete the long rest instead of restarting it."
+   },
+   {
+    "name": "Rapid Reconstruction",
+    "description": "You are built with internal repair mechanisms. As a bonus action, you can choose to spend one of your Hit Dice to recover hit points."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Galactic Basic and one language of your choice. You can understand spoken and written Binary, but you can not speak it."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Droid, Class II",
+  "skinColorOptions": null,
+  "hairColorOptions": null,
+  "eyeColorOptions": null,
+  "distinctions": "Retractible arms, integrated tools, diminutive size",
+  "heightAverage": "2'5\"",
+  "heightRollMod": "+2d8\"",
+  "weightAverage": "60 lb.",
+  "weightRollMod": "x1 lb.",
+  "homeworld": null,
+  "language": "Binary",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Intelligence score increases by 2, and your Dexterity or Wisdom score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Droids don't age, though they require maintenance to retain functionality."
+   },
+   {
+    "name": "Alignment",
+    "description": "Droids tend toward no particular alignment. The best and worst are found among them."
+   },
+   {
+    "name": "Size",
+    "description": "Class II droids stand 2 to 4 feet tall and weigh about 70 lbs. Regardless of your position in that range, your size is Small."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 25 feet."
+   },
+   {
+    "name": "Type",
+    "description": "Your creature type is droid."
+   },
+   {
+    "name": "Armor Integration",
+    "description": "You can not wear armor, but you can have the armor professionally integrated into your chassis over the course of a long rest. This work must be done by someone proficient with astrotech's implements. You must be proficient in armor in order to have it integrated."
+   },
+   {
+    "name": "Droid Resistances",
+    "description": "You are resistant to necrotic, poison, and psychic damage, and are immune to poison and disease."
+   },
+   {
+    "name": "Droid Systems",
+    "description": "You do not need to eat, drink, or breathe. Additionally, you no longer require a tech focus to cast tech powers."
+   },
+   {
+    "name": "Droid Vulnerabilities",
+    "description": "You are vulnerable to ion damage. Additionally, you have disadvantage on saving throws against effects that would deal ion or lightning damage."
+   },
+   {
+    "name": "Force-Insensitive",
+    "description": "While droids can be manipulated by many force powers, they can not sense the Force. You can not use force powers or take levels in forcecasting classes."
+   },
+   {
+    "name": "Integrated Engineering",
+    "description": "You have proficiency in one specialist's kit of your choice. The chosen kit is integrated into your chassis, and can not be removed while you are conscious."
+   },
+   {
+    "name": "Maintenance Mode",
+    "description": "Rather than sleep, you must spend 3 hours performing routine maintenance during a long rest to gain its benefits, during which you have disadvantage on Wisdom (Perception) checks. Additionally, if your long rest would be interrupted, you only need to complete the long rest instead of restarting it."
+   },
+   {
+    "name": "Rapid Reconstruction",
+    "description": "You are built with internal repair mechanisms. As a bonus action, you can choose to spend one of your Hit Dice to recover hit points."
+   },
+   {
+    "name": "Skill Protocol",
+    "description": "You have proficiency in two skills of your choice."
+   },
+   {
+    "name": "Undersized",
+    "description": "Your small stature makes it hard for you to wield bigger weapons. You can't use heavy shields. Additionally, you can't use martial weapons with the two-handed property unless it also has the light property, and if a martial weapon has the versatile property, you can only wield it in two hands."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Binary. You can understand spoken and written Galactic Basic and one language of your choice, but you can not speak them."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Droid, Class III",
+  "skinColorOptions": null,
+  "hairColorOptions": null,
+  "eyeColorOptions": null,
+  "distinctions": "Human-like size, shuffling gait, typically talkative",
+  "heightAverage": "5'6\"",
+  "heightRollMod": "+2d4\"",
+  "weightAverage": "120 lb.",
+  "weightRollMod": "x(2d6) lb.",
+  "homeworld": null,
+  "language": "Varies based on location",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Charisma score increases by 2, and your Intelligence or Wisdom score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Droids don't age, though they require maintenance to retain functionality."
+   },
+   {
+    "name": "Alignment",
+    "description": "Droids tend toward no particular alignment. The best and worst are found among them."
+   },
+   {
+    "name": "Size",
+    "description": "Class III droids stand around the height of humans and weigh about 150 lbs. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 25 feet."
+   },
+   {
+    "name": "Type",
+    "description": "Your creature type is droid."
+   },
+   {
+    "name": "Armor Integration",
+    "description": "You can not wear armor, but you can have the armor professionally integrated into your chassis over the course of a long rest. This work must be done by someone proficient with astrotech's implements. You must be proficient in armor in order to have it integrated."
+   },
+   {
+    "name": "Droid Resistances",
+    "description": "You are resistant to necrotic, poison, and psychic damage, and are immune to poison and disease."
+   },
+   {
+    "name": "Droid Systems",
+    "description": "You do not need to eat, drink, or breathe. Additionally, you no longer require a tech focus to cast tech powers."
+   },
+   {
+    "name": "Droid Vulnerabilities",
+    "description": "You are vulnerable to ion damage. Additionally, you have disadvantage on saving throws against effects that would deal ion or lightning damage."
+   },
+   {
+    "name": "Force-Insensitive",
+    "description": "While droids can be manipulated by many force powers, they can not sense the Force. You can not use force powers or take levels in forcecasting classes."
+   },
+   {
+    "name": "Knowledge Protocol",
+    "description": "You have proficiency in the Lore skill."
+   },
+   {
+    "name": "Maintenance Mode",
+    "description": "Rather than sleep, you must spend 3 hours performing routine maintenance during a long rest to gain its benefits, during which you have disadvantage on Wisdom (Perception) checks. Additionally, if your long rest would be interrupted, you only need to complete the long rest instead of restarting it."
+   },
+   {
+    "name": "Rapid Reconstruction",
+    "description": "You are built with internal repair mechanisms. As a bonus action, you can choose to spend one of your Hit Dice to recover hit points."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write all registered languages."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Droid, Class IV",
+  "skinColorOptions": null,
+  "hairColorOptions": null,
+  "eyeColorOptions": null,
+  "distinctions": "Variable size, combat-designed nature, often humanoid",
+  "heightAverage": "5'2\"",
+  "heightRollMod": "+2d8\"",
+  "weightAverage": "110 lb.",
+  "weightRollMod": "x(2d4) lb.",
+  "homeworld": null,
+  "language": "Galactic Basic",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Constitution score increases by 2, and your Strength or Dexterity score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Droids don't age, though they require maintenance to retain functionality."
+   },
+   {
+    "name": "Alignment",
+    "description": "Droids tend toward no particular alignment. The best and worst are found among them."
+   },
+   {
+    "name": "Size",
+    "description": "Class IV droids typically stand between 5 and 7 feet and weigh about 150 lbs. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 30 feet."
+   },
+   {
+    "name": "Type",
+    "description": "Your creature type is droid."
+   },
+   {
+    "name": "Armor Integration",
+    "description": "You can not wear armor, but you can have the armor professionally integrated into your chassis over the course of a long rest. This work must be done by someone proficient with astrotech's implements. You must be proficient in armor in order to have it integrated."
+   },
+   {
+    "name": "Droid Resistances",
+    "description": "You are resistant to necrotic, poison, and psychic damage, and are immune to poison and disease."
+   },
+   {
+    "name": "Droid Systems",
+    "description": "You do not need to eat, drink, or breathe. Additionally, you no longer require a tech focus to cast tech powers."
+   },
+   {
+    "name": "Droid Vulnerabilities",
+    "description": "You are vulnerable to ion damage. Additionally, you have disadvantage on saving throws against effects that would deal ion or lightning damage."
+   },
+   {
+    "name": "Force-Insensitive",
+    "description": "While droids can be manipulated by many force powers, they can not sense the Force. You can not use force powers or take levels in forcecasting classes."
+   },
+   {
+    "name": "Maintenance Mode",
+    "description": "Rather than sleep, you must spend 3 hours performing routine maintenance during a long rest to gain its benefits, during which you have disadvantage on Wisdom (Perception) checks. Additionally, if your long rest would be interrupted, you only need to complete the long rest instead of restarting it."
+   },
+   {
+    "name": "Martial Protocol",
+    "description": "You have proficiency with light and medium armor as well as two simple or martial blasters or vibroweapons of your choice."
+   },
+   {
+    "name": "Rapid Reconstruction",
+    "description": "You are built with internal repair mechanisms. As a bonus action, you can choose to spend one of your Hit Dice to recover hit points."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Galactic Basic and one language of your choice. You can understand spoken and written Binary, but you can not speak it."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Droid, Class V",
+  "skinColorOptions": null,
+  "hairColorOptions": null,
+  "eyeColorOptions": null,
+  "distinctions": "Vaguely human-like size and shape, typically quiet",
+  "heightAverage": "5'2\"",
+  "heightRollMod": "+2d12\"",
+  "weightAverage": "140 lb.",
+  "weightRollMod": "x(2d8) lb.",
+  "homeworld": null,
+  "language": "Binary",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Strength score increases by 2, and your Dexterity or Constitution score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Droids don't age, though they require maintenance to retain functionality."
+   },
+   {
+    "name": "Alignment",
+    "description": "Droids tend toward no particular alignment. The best and worst are found among them."
+   },
+   {
+    "name": "Size",
+    "description": "Class V droids typically stand between 5 and 7 feet and weigh around 260 lbs. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 30 feet."
+   },
+   {
+    "name": "Type",
+    "description": "Your creature type is droid."
+   },
+   {
+    "name": "Armor Integration",
+    "description": "You can not wear armor, but you can have the armor professionally integrated into your chassis over the course of a long rest. This work must be done by someone proficient with astrotech's implements. You must be proficient in armor in order to have it integrated."
+   },
+   {
+    "name": "Droid Resistances",
+    "description": "You are resistant to necrotic, poison, and psychic damage, and are immune to poison and disease."
+   },
+   {
+    "name": "Droid Systems",
+    "description": "You do not need to eat, drink, or breathe. Additionally, you no longer require a tech focus to cast tech powers."
+   },
+   {
+    "name": "Droid Vulnerabilities",
+    "description": "You are vulnerable to ion damage. Additionally, you have disadvantage on saving throws against effects that would deal ion or lightning damage."
+   },
+   {
+    "name": "Force-Insensitive",
+    "description": "While droids can be manipulated by many force powers, they can not sense the Force. You can not use force powers or take levels in forcecasting classes."
+   },
+   {
+    "name": "Maintenance Mode",
+    "description": "Rather than sleep, you must spend 3 hours performing routine maintenance during a long rest to gain its benefits, during which you have disadvantage on Wisdom (Perception) checks. Additionally, if your long rest would be interrupted, you only need to complete the long rest instead of restarting it."
+   },
+   {
+    "name": "Manual Laborer",
+    "description": "You have proficiency in Athletics and one set of artisan's implements of your choice."
+   },
+   {
+    "name": "Powerful Build",
+    "description": "Your carrying capacity and the weight you can push, drag, or lift doubles. If it would already double, it instead triples."
+   },
+   {
+    "name": "Rapid Reconstruction",
+    "description": "You are built with internal repair mechanisms. As a bonus action, you can choose to spend one of your Hit Dice to recover hit points."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Binary. You can understand spoken and written Galactic Basic and one language of your choice, but you can not speak it."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Duros",
+  "skinColorOptions": "Blue, green",
+  "hairColorOptions": "None",
+  "eyeColorOptions": "Red",
+  "distinctions": "Noseless, large red eyes, affinity for space travel",
+  "heightAverage": "5'5\"",
+  "heightRollMod": "+2d10\"",
+  "weightAverage": "115 lb.",
+  "weightRollMod": "x(2d4) lb.",
+  "homeworld": "Duro",
+  "language": "Durese",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Dexterity score increases by 2, and your Intelligence score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Duros reach adulthood in their 20s and live an average of 150 years."
+   },
+   {
+    "name": "Alignment",
+    "description": "Duros tend toward no particular alignment. The best and worst are found among them."
+   },
+   {
+    "name": "Size",
+    "description": "Duros stand around 6 feet tall and weigh around 160 lbs. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 30 feet."
+   },
+   {
+    "name": "Darkvision",
+    "description": "You have a keen eyesight, especially in the dark. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can’t discern color in darkness, only shades of gray."
+   },
+   {
+    "name": "Galactic Traveler",
+    "description": "You have proficiency in the Piloting and Lore skills."
+   },
+   {
+    "name": "Navigators",
+    "description": "You have proficiency in surveyor's implements."
+   },
+   {
+    "name": "Superior Memory",
+    "description": "You can double your proficiency bonus for it when you make an Intelligence (Lore) check to recall information you have learned, or to recall the details of your experiences."
+   },
+   {
+    "name": "Tech Resistance",
+    "description": "Growing up around technology leaves an impact on duros. You have advantage on Dexterity and Intelligence saving throws against tech powers."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Galactic Basic and Durese. Durese is a common interstellar tongue used by prominent spacers and traders."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Ewok",
+  "skinColorOptions": "Brown",
+  "hairColorOptions": "Shades of white, brown, red, and black",
+  "eyeColorOptions": "Black",
+  "distinctions": "Furry, short stature, acute sense of smell",
+  "heightAverage": "2'9\"",
+  "heightRollMod": "+2d6\"",
+  "weightAverage": "40 lb.",
+  "weightRollMod": "x1 lb.",
+  "homeworld": "Forest Moon of Endor",
+  "language": "Ewokese",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Dexterity score increases by 2, and your Constitution score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Ewoks reach adulthood in their early teens and live about 50 years."
+   },
+   {
+    "name": "Alignment",
+    "description": "Ewoks are inherently accepting, albeit naive, and tend toward the light side, though there are exceptions."
+   },
+   {
+    "name": "Size",
+    "description": "Ewoks stand between 3 and 4 feet tall and weigh about 50 lbs. Regardless of your position in that range, your size is Small."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 25 feet."
+   },
+   {
+    "name": "Crude Weapon Specialists",
+    "description": "Ewoks are used to making do with less. You can spend 1 hour, which you can do over the course of a short rest, crafting a weapon out of loose materials. You can craft any simple kinetic weapon, but the weapon's damage suffers a -1 penalty."
+   },
+   {
+    "name": "Keen Smell",
+    "description": "You have advantage on Wisdom (Perception) checks that rely on smell."
+   },
+   {
+    "name": "Mask of the Wild",
+    "description": "You can attempt to hide even when you are only lightly obscured by foliage, heavy rain, falling snow, mist, and other natural phenomena."
+   },
+   {
+    "name": "Musical Culture",
+    "description": "Ewoks incorporate music in their celebrations and rituals. You have proficiency in an instrument of your choice."
+   },
+   {
+    "name": "Natural Survivalist",
+    "description": "You have proficiency in Nature and Survival."
+   },
+   {
+    "name": "Treeclimber",
+    "description": "You have a climbing speed of 25 feet. You have advantage on Strength saving throws and Strength (Athletics) checks that involve climbing."
+   },
+   {
+    "name": "Undersized",
+    "description": "Your small stature makes it hard for you to wield bigger weapons. You can't use heavy shields. Additionally, you can't use martial weapons with the two-handed property unless it also has the light property, and if a martial weapon has the versatile property, you can only wield it in two hands."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Ewokese. You can understand spoken and written Galactic Basic, but your vocal cords do not allow you to speak it."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Gamorrean",
+  "skinColorOptions": "Black, brown, green, pink, or yellow",
+  "hairColorOptions": "None",
+  "eyeColorOptions": "Blue, black, brown, or gold",
+  "distinctions": "Porcine humanoids with tusks and horns",
+  "heightAverage": "4'10\"",
+  "heightRollMod": "+2d8\"",
+  "weightAverage": "150 lb.",
+  "weightRollMod": "x(2d6) lb.",
+  "homeworld": "Gamorr",
+  "language": "Gamorrese",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Strength score increases by 2, and your Constitution score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Gamorreans reach adulthood in their early teens and live no more than 70 years."
+   },
+   {
+    "name": "Alignment",
+    "description": "Gamorrean culture causes them to tend toward chaos, though there are exceptions."
+   },
+   {
+    "name": "Size",
+    "description": "Gamorreans typically stand between 5 and 6 feet tall and weigh up to 200 lbs. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 30 feet."
+   },
+   {
+    "name": "Gamorrean Toughness",
+    "description": "Your hit point maximum increases by 1, and it increases by 1 every time you gain a level. Additionally, you have advantage on Constitution saving throws."
+   },
+   {
+    "name": "Gamorrean Weaponry",
+    "description": "You have proficiency with the vibroaxe, vibromace, and vibrosword."
+   },
+   {
+    "name": "Savage Attacks",
+    "description": "When you score a critical hit with a melee weapon attack, you can roll one of the weapon's damage dice one additional time and add it to the extra damage of the critical hit."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Gamorrese. You can understand spoken and written Galactic Basic, but your vocal cords do not allow you to speak it. Gamorrese is characterized by its grunts and squeals, and its writing is a crude, pictographic style."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Gungan",
+  "skinColorOptions": "Blue, brown, or green",
+  "hairColorOptions": "None",
+  "eyeColorOptions": "Light colors",
+  "distinctions": "Extendable tongues, long ears, eye stalks, three toes, aquatic species",
+  "heightAverage": "5'5\"",
+  "heightRollMod": "+2d10\"",
+  "weightAverage": "115 lb.",
+  "weightRollMod": "x(2d4) lb.",
+  "homeworld": "Naboo",
+  "language": "Gungan",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Dexterity score increases by 2, and your Strength score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Gungans reach adulthood in their early teens and live about 70 years."
+   },
+   {
+    "name": "Alignment",
+    "description": "Gungans tend toward the light side, though there are exceptions."
+   },
+   {
+    "name": "Size",
+    "description": "Gungans typically stand 6 to 7 feet tall and weigh about 170 lbs. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 30 feet."
+   },
+   {
+    "name": "Amphibious",
+    "description": "You can breathe air and water."
+   },
+   {
+    "name": "Darkvision",
+    "description": "Accustomed to life underwater, you have superior vision in low light conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can’t discern color in darkness, only shades of gray."
+   },
+   {
+    "name": "Flexible",
+    "description": "You have advantage on Dexterity (Acrobatics) checks that involve flexibility."
+   },
+   {
+    "name": "Heat Sensitivity",
+    "description": "You have disadvantage on Constitution saving throws made to avoid exhaustion due to extreme heat."
+   },
+   {
+    "name": "Martial Proficiency",
+    "description": "You have proficiency with light and medium armor as well as the techstaff and vibropike."
+   },
+   {
+    "name": "Strong-Legged",
+    "description": "When you make a long jump, you can cover a number of feet up to twice your Strength score. When you make a high jump, you can leap a number of feet up into the air equal to 3 + twice your Strength modifier."
+   },
+   {
+    "name": "Swim",
+    "description": "You have a swimming speed of 30 feet."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Galactic Basic and Gungan. When speaking Galactic Basic, you often have trouble with word tenses and infinitives; this usually has a comical effect."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Human",
+  "skinColorOptions": "Light to dark tones",
+  "hairColorOptions": "Black, blond, orange, brown, gray to white (usually with age)",
+  "eyeColorOptions": "Amber, blue, brown, gray, green, hazel, purple, or red",
+  "distinctions": "Biped with bilateral symmetry, opposable thumbs",
+  "heightAverage": "4'8\"",
+  "heightRollMod": "+2d10\"",
+  "weightAverage": "110 lb.",
+  "weightRollMod": "x(2d4) lb.",
+  "homeworld": "Coruscant",
+  "language": "Galactic Basic",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "One ability score of your choice increases by 2, and two other ability scores of your choice increase by 1. Alternatively, four ability scores of your choice each increase by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Humans reach adulthood in their late teens and live less than a century."
+   },
+   {
+    "name": "Alignment",
+    "description": "Humans tend toward no particular alignment. The best and worst are found among them."
+   },
+   {
+    "name": "Size",
+    "description": "Humans vary widely in height and build, from barely 5 feet to well over 6 feet tall. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 30 feet."
+   },
+   {
+    "name": "Defiant",
+    "description": "Humans are known to be stubborn and often refuse to give up, even against the worst odds. When you or a creature you can see that can see and understand you makes an ability check, attack roll, or saving throw, you can roll a d4 and add it to their roll (no action required). Once you've used this feature, you must complete a short or long rest before you can use it again."
+   },
+   {
+    "name": "Human Versatility",
+    "description": "You gain proficiency in one skill, one tool, and one weapon of your choice."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Galactic Basic and one extra language of your choice. Humans typically learn the languages of other peoples they deal with, including obscure dialects. They are fond of sprinkling their speech with words borrowed from other tongues: trandoshan curses, twi'lek musical expressions, chiss military phrases, and so on."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Ithorian",
+  "skinColorOptions": "Brown, dark red or green",
+  "hairColorOptions": "Brown, gray, or white",
+  "eyeColorOptions": "Black or blue",
+  "distinctions": "Curved neck, two mouths, aural flaps, locomotion tubes, throat sack",
+  "heightAverage": "5'9\"",
+  "heightRollMod": "+2d12\"",
+  "weightAverage": "135 lb.",
+  "weightRollMod": "x(2d4) lb.",
+  "homeworld": "Ithor",
+  "language": "Ithorese",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Charisma score increases by 2, and your Wisdom score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Ithorians reach adulthood in their late teens and live an average of 85 years."
+   },
+   {
+    "name": "Alignment",
+    "description": "Ithorians tend toward the light side, though there are exceptions."
+   },
+   {
+    "name": "Size",
+    "description": "Shorter Ithorians stand around 6 feet while taller reach over 7 and a half. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 30 feet."
+   },
+   {
+    "name": "Call for Peace",
+    "description": "As an action on your turn, you can emphatically demand that your foes embrace peace, thereby distracting them. Until the end of your next turn, enemies within 10 feet of you that can see you gain disadvantage on attack rolls against your allies. Once you use this trait, you can't use it again until you finish a short or long rest."
+   },
+   {
+    "name": "Hold Breath",
+    "description": "Ithorians have a great lung capacity and can hold their breath for up to 15 minutes at a time."
+   },
+   {
+    "name": "Law of Life",
+    "description": "Ithorians have a sacred respect for the natural world, taking great care to preserve and study it. You have proficiency in the Nature skill and the bioanalysis kit."
+   },
+   {
+    "name": "Sonic Scream",
+    "description": "As an action, you can violently expel air in a 15-foot cone. When you do so, each creature in the area of the exhalation must make a Wisdom saving throw (DC = 8 + your proficiency bonus + your Constitution modifier). A creature takes 2d6 sonic damage on a failed save, and half as much damage on a successful one. The damage increases to 4d6 at 5th level, 6d6 at 11th level, and 8d6 at 17th level. This ability has no effect on constructs. You can use this feature a number of times equal to your proficiency bonus. You regain all expended uses when you complete a long rest."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Ithorese. You can understand spoken and written Galactic Basic, but your vocal cords do not allow you to speak it."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Jawa",
+  "skinColorOptions": "Black",
+  "hairColorOptions": "Black",
+  "eyeColorOptions": "Yellow",
+  "distinctions": "Diminutive stature, mechanical aptitude, thieving nature",
+  "heightAverage": "2'9\"",
+  "heightRollMod": "+2d4\"",
+  "weightAverage": "35 lb.",
+  "weightRollMod": "x1 lb.",
+  "homeworld": "Tatooine",
+  "language": "Jawaese",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Dexterity score increases by 2, and your Intelligence score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Jawas are considered adults when they make their first sale and live less than a century."
+   },
+   {
+    "name": "Alignment",
+    "description": "Jawas tendency to steal and swindle causes them to tend towards the dark side, though there are exceptions."
+   },
+   {
+    "name": "Size",
+    "description": "Jawas stand around 3 to 4 feet tall and weigh about 40 lbs. Regardless of your position in that range, your size is Small."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 25 feet."
+   },
+   {
+    "name": "Darkvision",
+    "description": "You have a keen eyesight, especially in the dark. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can’t discern color in darkness, only shades of gray."
+   },
+   {
+    "name": "Grovel, Cower, and Beg",
+    "description": "As an action on your turn, you can cower pathetically to distract nearby foes. Until the end of your next turn, your allies gain advantage on attack rolls against enemies within 10 feet of you that can see you. Once you use this trait, you can’t use it again until you finish a short or long rest."
+   },
+   {
+    "name": "Heat Adaptation",
+    "description": "You have advantage on Constitution saving throws made to avoid exhaustion due to extreme heat."
+   },
+   {
+    "name": "Tech Dabbler",
+    "description": "You know the *ion blast* at-will tech power. When you reach 3rd level, you learn and can cast the *repair droid* tech power once per long rest. When you reach 5th level, you learn and can cast the *hold droid* tech power once per long rest. Your techcasting ability is Intelligence. You do not require use of a wristpad for these powers."
+   },
+   {
+    "name": "Thieving",
+    "description": "You have proficiency in the Sleight of Hand skill."
+   },
+   {
+    "name": "Tinker",
+    "description": "You have proficiency with tinker’s implements. You can use these and spend 1 hour and 100 cr worth of materials to construct a Tiny Device (AC 5, 1 hp). You can take the Use an Object action to have your device cause one of the following effects: create a small explosion, create a repeating loud noise for 1 minute, create smoke for 1 minute, cause a small electrical fire. You can maintain a number of these devices up to your proficiency bonus at once, and a device stops functioning after 24 hours away from you. You can dismantle the device to reclaim the materials used to create it."
+   },
+   {
+    "name": "Undersized",
+    "description": "Your small stature makes it hard for you to wield bigger weapons. You can’t use heavy shields. Additionally, you can’t use martial weapons with the two-handed property unless it also has the light property, and if a martial weapon has the versatile property, you can only wield it in two hands."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Jawaese (and the Jawa Trade Language). You can understand spoken and written Galactic Basic, but your vocal cords do not allow you to speak it. Jawaese blends quickly spoken, semi-meaningless syllables with scents to be understood. To more easily bargain and trade with other species, they rely on a simplified variant called the Jawa Trade language which removes the use of scent."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Kel Dor",
+  "skinColorOptions": "Orange, red",
+  "hairColorOptions": "None",
+  "eyeColorOptions": "Black, silver",
+  "distinctions": "Rebreathers to survive in oxygen environments",
+  "heightAverage": "4'6\"",
+  "heightRollMod": "+2d12\"",
+  "weightAverage": "80 lb.",
+  "weightRollMod": "x(2d4) lb.",
+  "homeworld": "Dorin",
+  "language": "Kel Dor",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Wisdom score increases by 2, and your Dexterity score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Kel dor reach adulthood in their late teens and live less than a century."
+   },
+   {
+    "name": "Alignment",
+    "description": "Kel dors' structured nature causes them to tend toward lawful balanced, though there are exceptions."
+   },
+   {
+    "name": "Size",
+    "description": "Kel dor typically stand around 6 feet tall and weigh about 160 lbs. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 30 feet."
+   },
+   {
+    "name": "Darkvision",
+    "description": "Your natural evolution allows you to see what others do not in dim and dark conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray."
+   },
+   {
+    "name": "Foreign Biology",
+    "description": "You cannot breathe oxygen. The kel dors have created a breathing apparatus to negate the negative effects of living in an oxygen rich environment, but if your mask is removed while you are in such an environment, you lose consciousness."
+   },
+   {
+    "name": "Life in the Void",
+    "description": "You have resistance to necrotic damage, and while exposed to the vacuum of space, you can survive for a number of hours equal to your Constitution modifier (minimum 1 hour), instead of a number of rounds."
+   },
+   {
+    "name": "Telepathy",
+    "description": "You can communicate telepathically with creatures within 30 feet of you. You must share a language with the target in order to communicate in this way."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Galactic Basic and Kel Dor."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Mon Calamari",
+  "skinColorOptions": "Reddish brown, brown, red, cyan, mottle, salmon, gold, blue, grey, or white",
+  "hairColorOptions": "None",
+  "eyeColorOptions": "Yellow, orange, blue, or gray",
+  "distinctions": "Large, goggle-like eyes, high-domed heads, webbed hands",
+  "heightAverage": "4'9\"",
+  "heightRollMod": "+2d8\"",
+  "weightAverage": "100 lb.",
+  "weightRollMod": "x(2d4) lb.",
+  "homeworld": "Mon Cala",
+  "language": "Mon Cal",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Charisma score increases by 2, and your Intelligence or Wisdom score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Mon calamari reach adulthood in their late teens and live less than a century."
+   },
+   {
+    "name": "Alignment",
+    "description": "Mon calamaris' love of the arts cause them to tend toward the light side, though there are exceptions."
+   },
+   {
+    "name": "Size",
+    "description": "Mon calamari stand between 5 and 6 feet tall and rarely weigh more than 150 lbs. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 30 feet."
+   },
+   {
+    "name": "Amphibious",
+    "description": "You can breathe air and water."
+   },
+   {
+    "name": "Darkvision",
+    "description": "Accustomed to life underwater, you have superior vision in low light conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray."
+   },
+   {
+    "name": "Mon Calamari Resistance",
+    "description": "You have advantage on saving throws against effects that grant the slowed condition and you have resistance against cold damage (explained in chapter 9)."
+   },
+   {
+    "name": "Musical",
+    "description": "You have proficiency in one musical instrument of your choice."
+   },
+   {
+    "name": "Swim",
+    "description": "You have a swimming speed of 30 feet."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Galactic Basic, Mon Cal, and one language of your choice."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Nautolan",
+  "skinColorOptions": "Blue, brown, green, purple, or grey",
+  "hairColorOptions": "None",
+  "eyeColorOptions": "Black, brown, or red",
+  "distinctions": "Extrasensory head tentacles capable of detecting chemicals",
+  "heightAverage": "5'1\"",
+  "heightRollMod": "+2d8\"",
+  "weightAverage": "120 lb.",
+  "weightRollMod": "x(2d4) lb.",
+  "homeworld": "Glee Anselm",
+  "language": "Nautila",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Dexterity score increases by 2, and your Wisdom score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Nautolans reach adulthood in their early teens and live about 70 years on average."
+   },
+   {
+    "name": "Alignment",
+    "description": "Nautolans' benevolence cause them to tend toward the light side, though there are exceptions."
+   },
+   {
+    "name": "Size",
+    "description": "Nautolans typically stand 5 to 6 feet tall and rarely weigh more than 160 lbs. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 30 feet."
+   },
+   {
+    "name": "Acute Smell",
+    "description": "Whenever you make a Wisdom (Perception) check involving smell, you are considered to have expertise in the Perception skill."
+   },
+   {
+    "name": "Amphibious",
+    "description": "You can breathe air and water."
+   },
+   {
+    "name": "Darkvision",
+    "description": "Accustomed to life underwater, you have superior vision in low light conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can’t discern color in darkness, only shades of gray."
+   },
+   {
+    "name": "Hide",
+    "description": "You have a thick hide. While you are unarmored or wearing light armor, your AC is 12 + your Dexterity modifier."
+   },
+   {
+    "name": "Natural Empathy",
+    "description": "Nautolan head tentacles are adept at determining moods. You have advantage on Wisdom (Insight) checks to determine emotions against humanoids and beasts within 10 feet of you."
+   },
+   {
+    "name": "Swim",
+    "description": "You have a swimming speed of 30 feet."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Galactic Basic and Nautila. Nautila is unique in that it can only be properly pronounced underwater due to its use of pheromones in addition to spoken sounds. In any other environment, the language loses a great amount of detail; that nautolans find this annoying."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Rodian",
+  "skinColorOptions": "Blue, green, purple, turquoise, or yellow",
+  "hairColorOptions": "None",
+  "eyeColorOptions": "Blue, black, green, purple, or red",
+  "distinctions": "Large and round pupil-less eyes, snouts, pointed ears, antennae, scaled and usually green skin",
+  "heightAverage": "4'9\"",
+  "heightRollMod": "+2d10\"",
+  "weightAverage": "115 lb.",
+  "weightRollMod": "x(2d4) lb.",
+  "homeworld": "Rodia",
+  "language": "Rodese",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Dexterity score increases by 2, and your Constitution score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Rodians reach adulthood in their late teens and live less than a century."
+   },
+   {
+    "name": "Alignment",
+    "description": "Rodian culture's violent focus causes them to tend toward the dark side, though there are exceptions."
+   },
+   {
+    "name": "Size",
+    "description": "Rodians typically stand 5 to 6 feet tall and weigh 160 lbs. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 30 feet."
+   },
+   {
+    "name": "Adept Climbers",
+    "description": "You have a climbing speed of 30 feet."
+   },
+   {
+    "name": "Darkvision",
+    "description": "Your vision can easily cut through darkness. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can’t discern color in darkness, only shades of gray."
+   },
+   {
+    "name": "Keen Hearing and Smell",
+    "description": "You have advantage on Wisdom (Perception) checks that involve hearing or smell."
+   },
+   {
+    "name": "Stalking Hunter",
+    "description": "You have proficiency in the Survival and Stealth skills."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Galactic Basic and Rodese. Rodians can communicate with each other using pheromones. Force-sensitives can detect this communication, though they can’t understand it."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Sith Pureblood",
+  "skinColorOptions": "Black or red",
+  "hairColorOptions": "Black, brown, gray, red, or white",
+  "eyeColorOptions": "Orange, red, or yellow",
+  "distinctions": "Tentacle facial appendages, often wear jewelry or have tattoos, bone spurs",
+  "heightAverage": "4'8\"",
+  "heightRollMod": "+2d10\"",
+  "weightAverage": "110 lb.",
+  "weightRollMod": "x(2d4) lb.",
+  "homeworld": "Korriban",
+  "language": "Sith",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Charisma score increases by 2, and your Strength or Dexterity score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Sith reach adulthood in their late teens and live less than a century."
+   },
+   {
+    "name": "Alignment",
+    "description": "The cruelty of the Sith causes them to tend toward chaotic dark side, though there are exceptions."
+   },
+   {
+    "name": "Size",
+    "description": "Sith generally stand between 5 and 6 feet tall and weigh less than 200 lbs. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 30 feet."
+   },
+   {
+    "name": "Darkvision",
+    "description": "Your vision can easily cut through darkness. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can’t discern color in darkness, only shades of gray."
+   },
+   {
+    "name": "Force-Sensitive",
+    "description": "You know the *denounce* at-will force power. When you reach 3rd level, you learn and can cast the *curse* force power once per long rest. When you reach 5th level, you learn and can cast the *bestow curse* force power once per long rest. Your forcecasting ability is Charisma for these powers."
+   },
+   {
+    "name": "Keen Senses",
+    "description": "You have proficiency in the Perception skill."
+   },
+   {
+    "name": "Menacing",
+    "description": "You have proficiency in the Intimidation skill."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Galactic Basic and Sith. Sith is an agglutinative language, in which words or even phrases were made up of linears sequences of distinct meaningful units."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Togruta",
+  "skinColorOptions": "Blue, green, orange, purple, red, white, or yellow",
+  "hairColorOptions": "None",
+  "eyeColorOptions": "Black, blue, green, orange, purple, yellow, or red",
+  "distinctions": "Sharp canine teeth, two montrals, three or four head-tails",
+  "heightAverage": "4'9\"",
+  "heightRollMod": "+2d8\"",
+  "weightAverage": "115 lb.",
+  "weightRollMod": "x(2d4) lb.",
+  "homeworld": "Shili",
+  "language": "Togruti",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Wisdom score increases by 2, and your Strength or Dexterity score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Togruta reach adulthood in their late teens and live less than a century."
+   },
+   {
+    "name": "Alignment",
+    "description": "Togruta culture focuses on unity which causes them to tend toward the light side, though there are exceptions."
+   },
+   {
+    "name": "Size",
+    "description": "Togruta typically stand between 5 and 6 feet tall and weigh 150 lbs. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 30 feet."
+   },
+   {
+    "name": "Mask of the Wild",
+    "description": "You can attempt to hide even when you are only lightly obscured by foliage, heavy rain, falling snow, mist, and other natural phenomena."
+   },
+   {
+    "name": "Montral Reception",
+    "description": "You have tremorsense out to 30 feet. You can detect and pinpoint the origin of vibrations within a specific radius, provided that you and the source of the vibrations are in contact with the same ground or substance. Tremorsense can’t be used to detect flying or incorporeal creatures."
+   },
+   {
+    "name": "Wild Hunters",
+    "description": "You have proficiency in the Survival skill."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Galactic Basic and Togruti. Togruti is an ornate language characterized by trills and long vowel sounds which are modified by subtle tremors in the togruta’s head-tails. This language is heavily influenced by Basic, but also incorporates some native idioms, which cause Basic-speaking togruta to use seemingly strange expressions."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Trandoshan",
+  "skinColorOptions": "Green, yellow, brown, orange, red",
+  "hairColorOptions": "None",
+  "eyeColorOptions": "Yellow, orange",
+  "distinctions": "Reptilian, scaly skin, regenerative properties",
+  "heightAverage": "5'5\"",
+  "heightRollMod": "+2d12\"",
+  "weightAverage": "130 lb.",
+  "weightRollMod": "x(2d6) lb.",
+  "homeworld": "Trandosha",
+  "language": "Dosh",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Strength score increases by 2, and your Wisdom score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Trandoshans reach adulthood in their early teens and rarely live to be older than 70."
+   },
+   {
+    "name": "Alignment",
+    "description": "Trandoshans tend toward the dark side, though there are exceptions."
+   },
+   {
+    "name": "Size",
+    "description": "Trandoshans stand as tall as 7 and a half feet and can weigh over 300 lbs. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 30 feet."
+   },
+   {
+    "name": "Claws",
+    "description": "Your claws are natural weapons, which you can use to make unarmed strikes. Additionally, your unarmed strikes deal 1d4 kinetic damage."
+   },
+   {
+    "name": "Darkvision",
+    "description": "Your vision can easily cut through darkness. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can’t discern color in darkness, only shades of gray."
+   },
+   {
+    "name": "Hide",
+    "description": "You have a thick hide. While you are unarmored or wearing light armor, your AC is 12 + your Dexterity modifier."
+   },
+   {
+    "name": "Regenerative",
+    "description": "When you take damage, you can use your reaction and expend a Hit Die to regain hit points as long as the damage would not reduce your hit points to 0."
+   },
+   {
+    "name": "Saving Face",
+    "description": "Trandoshans are careful not to show weakness in front of their allies, for fear of losing status. If you miss with an attack roll or fail an ability check or a saving throw, you can gain a bonus to the roll equal to the number of allies you can see within 30 feet of you (maximum bonus of +5). Once you use this trait, you can’t use it again until you finish a short or long rest."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Galactic Basic and Dosh. Dosh is characterized by its harsh grunts, hisses and growls, and its written form that used alphabetic glyphs."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Tusken",
+  "skinColorOptions": "Brown, gray, or tan",
+  "hairColorOptions": "Black",
+  "eyeColorOptions": "Pale gray or black",
+  "distinctions": "Full-body wrappings, goggles, mouth filter",
+  "heightAverage": "4'9\"",
+  "heightRollMod": "+2d8\"",
+  "weightAverage": "110 lb.",
+  "weightRollMod": "x(2d4) lb.",
+  "homeworld": "Tatooine",
+  "language": "Tusken",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Constitution score increases by 2, and your Strength or Charisma score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Tuskens are considered adults when they turn 15. Because of the harsh and unforgiving climate of their home world, they rarely live longer than half a century."
+   },
+   {
+    "name": "Alignment",
+    "description": "Tusken culture's violent focus and disregard of those outside the tribe causes them to tend towards chaotic dark side, though there are exceptions."
+   },
+   {
+    "name": "Size",
+    "description": "Tusken stand between 5 and 6 feet tall and weigh around 155 lbs. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 30 feet."
+   },
+   {
+    "name": "Aggressive",
+    "description": "As a bonus action, you can move up to your speed toward an enemy of your choice that you can see or hear. You must end this move closer to the enemy than you started."
+   },
+   {
+    "name": "Animal Handler",
+    "description": "You have proficiency in the Animal Handling skill."
+   },
+   {
+    "name": "Desert Protection",
+    "description": "You have advantage on saving throws against being blinded."
+   },
+   {
+    "name": "Fearsome Roar",
+    "description": "Once per day, you can cast the *fear* force power. Charisma is your forcecasting ability for this power."
+   },
+   {
+    "name": "Survivors of the Sands",
+    "description": "You have proficiency in the Survival skill. Additionally, you don’t treat desert terrain as difficult terrain. Lastly, you have advantage on Constitution saving throws made to avoid exhaustion due to extreme heat."
+   },
+   {
+    "name": "Tech-Impaired",
+    "description": "While tuskens can figure out basic technology, they experience difficulty using more complex equipment like wristpads. You can not use tech powers or take levels in techcasting classes."
+   },
+   {
+    "name": "Tusken Weaponry",
+    "description": "You have proficiency with the cycler rifle and vibroaxe."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak Tusken, and speak, read, and write Galactic Basic. Tusken is a guttural language characterized by its barks, growls, and roars. While Tuskens typically understand Galactic Basic, it is rare to hear them speak anything but Tusken. Tusken has no written form. Tuskens also know a complex sign language used to communicate with other tuskens silently."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Twi'lek",
+  "skinColorOptions": "Blue, brown, dark grey, green, orange, pink, purple, red, tan, teal, white, yellow, or striped",
+  "hairColorOptions": "None",
+  "eyeColorOptions": "Black, blue, brown, green, hazel, orange, pink, purple, or yellow",
+  "distinctions": "Lekku, sharp claw-like nails, males often file their teeth to points",
+  "heightAverage": "5'3\"",
+  "heightRollMod": "+2d12\"",
+  "weightAverage": "125 lb.",
+  "weightRollMod": "x(2d4) lb.",
+  "homeworld": "Ryloth",
+  "language": "Twi'leki",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Charisma score increases by 2, and your Dexterity score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Twi'leks reach adulthood in their late teens and live less than a century."
+   },
+   {
+    "name": "Alignment",
+    "description": "Twi'leks harsh upbringing cause them to tend toward the dark side, though there are exceptions."
+   },
+   {
+    "name": "Size",
+    "description": "Twi'leks stand between 5 and 7 feet tall and weigh up to 200 lbs. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 30 feet."
+   },
+   {
+    "name": "Charismatic",
+    "description": "You have proficiency with Deception or Persuasion (your choice)."
+   },
+   {
+    "name": "Darkvision",
+    "description": "Your vision can easily cut through darkness. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can’t discern color in darkness, only shades of gray."
+   },
+   {
+    "name": "Elegant Dancers",
+    "description": "You have proficiency in the Performance skill."
+   },
+   {
+    "name": "Natural Antitoxins",
+    "description": "You have advantage on saving throws against poison and disease, and you have resistance against poison damage (explained in Chapter 9)."
+   },
+   {
+    "name": "Unarmed Combatant",
+    "description": "Your unarmed strikes deal 1d4 kinetic damage and have the finesse property."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Galactic Basic and Twi’leki. You can communicate non-verbally with other twi’leks through a complex language of subtle head-tail motions."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Weequay",
+  "skinColorOptions": "Brown, gray, red, or yellow",
+  "hairColorOptions": "Black or blond",
+  "eyeColorOptions": "Black, gold, or gray",
+  "distinctions": "Tough, leathery skin that provided resistance to blasterfire",
+  "heightAverage": "5'5\"",
+  "heightRollMod": "+2d8\"",
+  "weightAverage": "120 lb.",
+  "weightRollMod": "x(2d4) lb.",
+  "homeworld": "Sriluur",
+  "language": "Sriluurian",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Constitution score increases by 2, and your Wisdom or Charisma score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Weequay reach adulthood in their late teens and live less than a century."
+   },
+   {
+    "name": "Alignment",
+    "description": "Weequay ruthlessness and greed cause them to tend toward chaotic dark side, though there are exceptions."
+   },
+   {
+    "name": "Size",
+    "description": "Weequay typically stand about 6 feet tall and weigh 150 lbs. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 30 feet."
+   },
+   {
+    "name": "Keen Smell",
+    "description": "You have advantage on Wisdom (Perception) checks that rely on smell."
+   },
+   {
+    "name": "Savage Attacks",
+    "description": "When you score a critical hit with a melee weapon attack, you can roll one of the weapon’s damage dice one additional time and add it to the extra damage of the critical hit."
+   },
+   {
+    "name": "Tanned",
+    "description": "You have tough, leathery skin. While you are unarmored or wearing light armor, your AC is 13 + your Dexterity modifier. Additionally, You have advantage on Constitution saving throws made to avoid exhaustion due to extreme heat."
+   },
+   {
+    "name": "Weapon Training",
+    "description": "You have proficiency in two vibroweapons or blasters of your choice."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Galactic Basic and Sriluurian. You can communicate with other Weequay within 30 feet without speaking through use of pheromones. Force attuned individuals can detect the communication but can’t understand it."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Wookiee",
+  "skinColorOptions": "Gray",
+  "hairColorOptions": "Different shades of black, brown, and white in varying combinations",
+  "eyeColorOptions": "Blue, green, yellow, golden, brown, or red",
+  "distinctions": "Tall, hair covered, retractable climbing claws, long life spans",
+  "heightAverage": "6'3\"",
+  "heightRollMod": "+2d12\"",
+  "weightAverage": "190 lb.",
+  "weightRollMod": "x(2d6) lb.",
+  "homeworld": "Kashyyyk",
+  "language": "Shyriiwook",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Strength score increases by 2, and your Constitution score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Wookiees reach adulthood at about 40 and can live to be 400."
+   },
+   {
+    "name": "Alignment",
+    "description": "Wookiees tend toward the light side, though there are exceptions."
+   },
+   {
+    "name": "Size",
+    "description": "Wookiees tend to tower over other species, reaching heights over 8 feet and weighing 300 pounds. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 30 feet."
+   },
+   {
+    "name": "Claws",
+    "description": "Your claws are natural weapons, which you can use to make unarmed strikes. Additionally, your unarmed strikes deal 1d4 kinetic damage."
+   },
+   {
+    "name": "Darkvision",
+    "description": "Your vision can easily cut through darkness. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can’t discern color in darkness, only shades of gray."
+   },
+   {
+    "name": "Hide",
+    "description": "You have a thick hide. While you are unarmored or wearing light armor, your AC is 13 + your Dexterity modifier. Additionally, you have advantage on Constitution saving throws made to avoid exhaustion due to extreme cold."
+   },
+   {
+    "name": "Menacing",
+    "description": "You have proficiency in the Intimidation skill."
+   },
+   {
+    "name": "Powerful Build",
+    "description": "Your carrying capacity and the weight you can push, drag, or lift doubles. If it would already double, it instead triples."
+   },
+   {
+    "name": "Treeclimber",
+    "description": "You have a climbing speed of 30 feet. You have advantage on Strength saving throws and Strength (Athletics) checks that involve climbing."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Shyriiwook. You can understand spoken and written Galactic Basic, but your vocal cords do not allow you to speak it."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ },
+ {
+  "name": "Zabrak",
+  "skinColorOptions": "Pale to dark brown, red, orange and yellow",
+  "hairColorOptions": "Black, blonde, brown, red, or purple",
+  "eyeColorOptions": "Yellow, green, orange, brown, blue, red, or purple",
+  "distinctions": "Horns, two hearts, facial tattoos",
+  "heightAverage": "5'1\"",
+  "heightRollMod": "+2d12\"",
+  "weightAverage": "120 lb.",
+  "weightRollMod": "x(2d4) lb.",
+  "homeworld": null,
+  "language": "Zabraki",
+  "traits": [
+   {
+    "name": "Ability Score Increase",
+    "description": "Your Constitution score increases by 2, and your Strength or Dexterity score increases by 1."
+   },
+   {
+    "name": "Age",
+    "description": "Zabraks reach adulthood in their late teens and live less than a century."
+   },
+   {
+    "name": "Alignment",
+    "description": "Zabraks tend toward no particular alignment. The best and worst are found among them."
+   },
+   {
+    "name": "Size",
+    "description": "Zabraks stand anywhere from 5 to 7 feet tall and weigh up to 300 lbs. Regardless of your position in that range, your size is Medium."
+   },
+   {
+    "name": "Speed",
+    "description": "Your base walking speed is 30 feet."
+   },
+   {
+    "name": "Coercive",
+    "description": "You have proficiency with Persuasion or Intimidation (your choice)."
+   },
+   {
+    "name": "Crafters",
+    "description": "You have proficiency with one set of artisan’s implements of your choice."
+   },
+   {
+    "name": "Second Heart",
+    "description": "When you are reduced to 0 hit points but not killed outright, you can drop to 1 hit point instead. You can’t use this feature again until you finish a long rest."
+   },
+   {
+    "name": "Toughness",
+    "description": "Your hit point maximum increases by 1, and it increases by 1 every time you gain a level."
+   },
+   {
+    "name": "Unarmed Combatant",
+    "description": "Your unarmed strikes deal 1d4 kinetic damage and have the finesse property."
+   },
+   {
+    "name": "Languages",
+    "description": "You can speak, read, and write Galactic Basic and Zabraki."
+   }
+  ],
+  "contentType": "Core",
+  "contentSource": "PHB"
+ }
+]

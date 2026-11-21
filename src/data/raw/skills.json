@@ -1,0 +1,74 @@
+[
+ {
+  "name": "Acrobatics",
+  "baseAttribute": "Dexterity"
+ },
+ {
+  "name": "Animal Handling",
+  "baseAttribute": "Wisdom"
+ },
+ {
+  "name": "Athletics",
+  "baseAttribute": "Strength"
+ },
+ {
+  "name": "Deception",
+  "baseAttribute": "Charisma"
+ },
+ {
+  "name": "Insight",
+  "baseAttribute": "Wisdom"
+ },
+ {
+  "name": "Intimidation",
+  "baseAttribute": "Charisma"
+ },
+ {
+  "name": "Investigation",
+  "baseAttribute": "Intelligence"
+ },
+ {
+  "name": "Lore",
+  "baseAttribute": "Intelligence"
+ },
+ {
+  "name": "Medicine",
+  "baseAttribute": "Wisdom"
+ },
+ {
+  "name": "Nature",
+  "baseAttribute": "Intelligence"
+ },
+ {
+  "name": "Perception",
+  "baseAttribute": "Wisdom"
+ },
+ {
+  "name": "Performance",
+  "baseAttribute": "Charisma"
+ },
+ {
+  "name": "Persuasion",
+  "baseAttribute": "Charisma"
+ },
+ {
+  "name": "Piloting",
+  "baseAttribute": "Intelligence"
+ },
+ {
+  "name": "Sleight of Hand",
+  "baseAttribute": "Dexterity"
+ },
+ {
+  "name": "Stealth",
+  "baseAttribute": "Dexterity"
+ },
+ {
+  "name": "Survival",
+  "baseAttribute": "Wisdom"
+ },
+ {
+  "name": "Technology",
+  "baseAttribute": "Intelligence"
+ }
+]
