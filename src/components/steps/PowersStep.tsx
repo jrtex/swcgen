@@ -21,6 +21,20 @@ export default function PowersStep() {
   const [level, setLevel] = useState<'all' | '0' | '1'>('all');
   const [align, setAlign] = useState<'all' | ForceAlignment>('all');
   const slot = d.slots.find((s) => s.id === SLOT.powers);
+  const innate = new Set(d.speciesPowers.map((sp) => sp.power.name));
+  const speciesNote = d.speciesPowers.length > 0 && (
+    <div className="panel p-4 text-sm">
+      <div className="label mb-1">Known from your species</div>
+      {d.speciesPowers.map((sp) => (
+        <div key={sp.power.name}>
+          <span className="font-medium text-accent">{sp.power.name}</span>{' '}
+          <span className="text-muted">
+            ({sp.power.powerType}, {sp.usage}, uses {sp.ability}). Doesn't count toward powers known.
+          </span>
+        </div>
+      ))}
+    </div>
+  );
 
   if (!d.cls) {
     return (
@@ -37,6 +51,7 @@ export default function PowersStep() {
         <div className="panel p-4 text-sm text-muted">
           {d.cls.id}s don't learn force or tech powers at level 1. Nothing to choose here.
         </div>
+        {speciesNote}
       </div>
     );
   }
@@ -47,13 +62,14 @@ export default function PowersStep() {
   const options = POWERS.filter(
     (p) =>
       slot.options!.includes(p.name) &&
+      (!innate.has(p.name) || chosen.has(p.name)) &&
       (includeExpanded || p.contentType === 'Core' || chosen.has(p.name)) &&
       (level === 'all' || String(p.level) === level) &&
       (align === 'all' || p.forceAlignment === align),
   )
     .sort((a, b) => a.level - b.level || a.name.localeCompare(b.name))
     .map((p) => {
-      const missingPrereq = p.prerequisite && !chosen.has(p.prerequisite);
+      const missingPrereq = p.prerequisite && !chosen.has(p.prerequisite) && !innate.has(p.prerequisite);
       return {
         id: p.name,
         title: p.name,
@@ -81,6 +97,7 @@ export default function PowersStep() {
         {type === 'Force' && ' Light powers use Wisdom, dark powers use Charisma, and universal powers use either.'}
       </StepIntro>
       <StepIssues step="powers" />
+      {speciesNote}
       <Section
         title={`Powers known ${selected.length}/${slot.count}`}
         right={<ExpandedToggle />}

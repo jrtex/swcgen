@@ -202,7 +202,7 @@ export function slotToggle(values: string[], id: string, max: number) {
 
 /** Renders the right editor for a slot (except powers, handled by PowersStep). */
 export default function SlotEditor({ slot }: { slot: ChoiceSlot }) {
-  if (slot.kind === 'tool' || slot.kind === 'weapon' || slot.kind === 'language') return <TextSlot slot={slot} />;
+  if ((slot.kind === 'tool' || slot.kind === 'weapon' || slot.kind === 'language') && !slot.options) return <TextSlot slot={slot} />;
   if (slot.kind === 'fightingStyle' || slot.kind === 'maneuver') return <DescribedSlot slot={slot} />;
   return <ChipSlot slot={slot} />;
 }

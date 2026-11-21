@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { createCharacter, parseCharacter, type Character } from '../model/character';
-import { BACKGROUNDS, CLASSES, FEATS, SPECIES, parseSkillChoice } from '../data';
+import { BACKGROUNDS, CLASSES, FEATS, SPECIES, getPower, parseSkillChoice } from '../data';
 import { SPECIES_MECHANICS } from '../data/overlay/species';
 import { BACKGROUND_MECHANICS } from '../data/overlay/backgrounds';
 import { CLASS_MECHANICS } from '../data/overlay/classes';
-import { SLOT, derive, validate } from '.';
+import { SLOT, derive, featPrereqProblem, validate } from '.';
 
 function build(patch: Partial<Character> & { scores?: number[] }): Character {
   const c = createCharacter();
@@ -21,7 +21,45 @@ describe('overlay integrity', () => {
       expect(s, name).toBeDefined();
       expect(s!.enabled).toBe(true);
     }
-    expect(SPECIES.filter((s) => s.enabled).map((s) => s.id).sort()).toEqual(["Human", "Twi'lek", 'Wookiee', 'Zabrak']);
+    expect(SPECIES.length).toBe(30);
+    expect(SPECIES.filter((s) => !s.enabled).map((s) => s.id)).toEqual([]);
+  });
+
+  it('every innate species power exists in the power catalog', () => {
+    for (const [name, m] of Object.entries(SPECIES_MECHANICS)) {
+      for (const ip of m.innatePowers) expect(getPower(ip.name), `${name}: ${ip.name}`).not.toBeNull();
+    }
+  });
+
+  // Cross-check the hand-written overlay against the API prose to catch transcription typos.
+  describe.each(SPECIES.filter((s) => s.id !== 'Human').map((s) => [s.id, s] as const))('%s matches its trait text', (_, sp) => {
+    const trait = (n: string) => sp.raw.traits.find((t) => t.name === n)?.description ?? '';
+    const m = sp.mechanics!;
+
+    it('ability score increases', () => {
+      const text = trait('Ability Score Increase');
+      const fixed: Record<string, number> = {};
+      for (const [, a, n] of text.matchAll(/your (\w+) score increases by (\d)/gi)) fixed[a] = Number(n);
+      const choice = [...text.matchAll(/your (\w+) or (\w+) score increases by (\d)/gi)].map(([, a, b, n]) => ({
+        amount: Number(n),
+        from: [a, b],
+      }));
+      expect(m.asiFixed).toEqual(fixed);
+      expect(m.asiVariants.flatMap((v) => v.picks).map((pk) => ({ amount: pk.amount, from: [...pk.from] }))).toEqual(choice);
+    });
+
+    it('speed and size', () => {
+      expect(trait('Speed')).toContain(`walking speed is ${m.speed} feet`);
+      expect(trait('Size')).toMatch(new RegExp(`your size is ${m.size}`, 'i'));
+    });
+
+    it('darkvision and natural armor', () => {
+      const all = sp.raw.traits.map((t) => t.description).join('\n');
+      const dv = all.match(/dim light within (\d+) feet of you as if it were bright light/);
+      expect(m.darkvision ?? null).toBe(dv ? Number(dv[1]) : null);
+      const na = all.match(/your AC is (\d+) \+ your Dexterity modifier/);
+      expect(m.naturalArmor?.base ?? null).toBe(na ? Number(na[1]) : null);
+    });
   });
 
   it('every core background has mechanics and a parseable skill choice', () => {
@@ -217,5 +255,80 @@ describe('other mechanics', () => {
     const c = build({ speciesId: 'Human', choices: { a: ['b'] } });
     expect(parseCharacter(JSON.parse(JSON.stringify(c)))).toEqual(c);
     expect(() => parseCharacter({ schemaVersion: 99 })).toThrow();
+  });
+});
+
+describe('core species mechanics', () => {
+  it('Droid Class II Engineer: small, slow, skill protocol, tech allowed', () => {
+    const c = build({
+      speciesId: 'Droid, Class II',
+      classId: 'Engineer',
+      scores: [8, 14, 12, 15, 13, 10],
+      choices: {
+        [SLOT.speciesAsi(0)]: ['Dexterity'],
+        [SLOT.speciesSkill(0)]: ['Stealth', 'Acrobatics'],
+      },
+    });
+    const d = derive(c);
+    expect(d.size).toBe('Small');
+    expect(d.speed).toBe(25);
+    expect(d.creatureType).toBe('droid');
+    expect(d.abilities.Intelligence.total).toBe(17);
+    expect(d.abilities.Dexterity.total).toBe(15);
+    expect(d.skills.find((s) => s.name === 'Stealth')!.proficient).toBe(true);
+    expect(validate(c, d).some((i) => i.step === 'class' && i.message.includes("can't take"))).toBe(false);
+  });
+
+  it('Droid + Consular is a class-step error; Tusken + Scout too', () => {
+    for (const [speciesId, classId] of [
+      ['Droid, Class I', 'Consular'],
+      ['Tusken', 'Scout'],
+    ]) {
+      const c = build({ speciesId, classId });
+      expect(validate(c, derive(c)).some((i) => i.step === 'class' && i.message.includes("can't take")), speciesId).toBe(true);
+    }
+  });
+
+  it('Sith Pureblood Consular: innate Denounce satisfies Curse, uses CHA', () => {
+    const c = build({
+      speciesId: 'Sith Pureblood',
+      classId: 'Consular',
+      scores: [10, 12, 12, 10, 14, 15],
+      choices: { [SLOT.powers]: ['Curse'] },
+    });
+    const d = derive(c);
+    expect(d.speciesPowers.map((p) => p.power.name)).toEqual(['Denounce']);
+    expect(d.speciesPowers[0].dc).toBe(8 + 2 + 3); // CHA 17
+    const issues = validate(c, d);
+    expect(issues.some((i) => i.message.includes('requires Denounce'))).toBe(false);
+
+    const dup = { ...c, choices: { [SLOT.powers]: ['Denounce'] } };
+    expect(validate(dup, derive(dup)).some((i) => i.message.includes('already known from your species'))).toBe(true);
+  });
+
+  it('Nautolan hide AC 12 + DEX, swim 30', () => {
+    const d = derive(build({ speciesId: 'Nautolan', scores: [10, 14, 10, 10, 10, 10] }));
+    expect(d.abilities.Dexterity.total).toBe(16);
+    expect(d.ac).toMatchObject({ value: 15, label: 'Hide (12 + DEX)' });
+    expect(d.swimSpeed).toBe(30);
+  });
+
+  it('Gamorrean toughness +1 HP; Chiss armor and language choice', () => {
+    const g = derive(build({ speciesId: 'Gamorrean', classId: 'Fighter', scores: [15, 10, 14, 8, 10, 8] }));
+    expect(g.hp).toBe(10 + 2 + 1);
+    const c = build({ speciesId: 'Chiss', choices: { [SLOT.speciesLanguageChoice(0)]: ['Sy Bisti'] } });
+    const d = derive(c);
+    expect(d.armor).toEqual(['Light armor', 'Medium armor']);
+    expect(d.languages).toContain('Sy Bisti');
+    expect(d.darkvision).toBe(120);
+  });
+
+  it('creature-type feat prerequisites', () => {
+    const droid = derive(build({ speciesId: 'Droid, Class III' }));
+    const human = derive(build({ speciesId: 'Human' }));
+    expect(featPrereqProblem('Type droid', droid)).toBeNull();
+    expect(featPrereqProblem('Type droid', human)).toMatch(/creature type droid/);
+    expect(featPrereqProblem('Type beast or humanoid', human)).toBeNull();
+    expect(featPrereqProblem('Type humanoid', droid)).toMatch(/humanoid/);
   });
 });

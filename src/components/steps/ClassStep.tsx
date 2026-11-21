@@ -1,4 +1,5 @@
 import { CLASSES } from '../../data';
+import { speciesClassConflict } from '../../rules';
 import { useCharacter } from '../../store/useCharacter';
 import { Badge } from '../shared/Badges';
 import CardGrid from '../shared/CardGrid';
@@ -19,11 +20,15 @@ export default function ClassStep() {
       <Section title="Class">
         <CardGrid
           label="Class"
-          items={CLASSES.map((c) => ({
+          items={CLASSES.map((c) => {
+            const conflict = speciesClassConflict(d.species, c);
+            return {
             id: c.id,
             title: c.id,
+            disabled: conflict !== null && c.id !== cls?.id,
             subtitle: (
               <>
+                {conflict && <div className="mb-1 text-warn">{conflict}</div>}
                 {c.raw.summary}
                 <div className="mt-1 font-mono">
                   d{c.raw.hitDiceDieType} · {c.raw.primaryAbility}
@@ -31,7 +36,8 @@ export default function ClassStep() {
               </>
             ),
             badge: c.caster ? <Badge tone="accent">{c.caster.type}</Badge> : undefined,
-          }))}
+            };
+          })}
           selected={cls?.id ?? null}
           onSelect={setClass}
         />

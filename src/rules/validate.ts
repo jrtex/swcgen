@@ -1,6 +1,6 @@
 import type { Character } from '../model/character';
 import { ABILITIES, type Ability } from '../model/types';
-import { getManeuver, getPower } from '../data';
+import { getManeuver, getPower, type ClassDef, type Species } from '../data';
 import type { Derived } from './derive';
 import { SLOT, STEPS, picks, type StepId } from './slots';
 
@@ -12,6 +12,18 @@ export interface Issue {
   severity: 'error' | 'warning';
   message: string;
   slotId?: string;
+}
+
+/**
+ * Why `species` can't take `cls` (e.g. droids can't take forcecasting
+ * classes), or null if allowed.
+ */
+export function speciesClassConflict(species: Species | null, cls: ClassDef | null): string | null {
+  const forbidden = species?.mechanics?.forbiddenCasters ?? [];
+  // Use the class's caster type, not level-1 casting: Scouts are techcasters but learn powers later.
+  const type = cls?.raw.casterType;
+  if (!species || !cls || (type !== 'Force' && type !== 'Tech') || !forbidden.includes(type)) return null;
+  return `${species.id} can't take ${type.toLowerCase()}casting classes`;
 }
 
 /**
@@ -32,6 +44,11 @@ export function featPrereqProblem(prereq: string | null, d: Derived): string | n
   if (/ability to cast tech powers/i.test(p) && d.casting?.type !== 'Tech') return 'Requires techcasting';
   if (/ability to cast force or tech powers/i.test(p) && !d.casting) return 'Requires force or tech casting';
   if (/\d(?:st|nd|rd|th)-level (force|tech) powers/i.test(p)) return `Requires: ${p}`;
+  const type = p.match(/^Type (.+)$/i);
+  if (type) {
+    const allowed = type[1].toLowerCase().split(/\s+or\s+|,\s*/).map((t) => t.trim());
+    return allowed.includes(d.creatureType) ? null : `Requires creature type ${type[1]}`;
+  }
   if (lvl || ab.length) return null;
   // Species/type or other free-form prerequisites — can't verify automatically.
   return `Check prerequisite: ${p}`;
@@ -58,6 +75,8 @@ export function validate(c: Character, d: Derived): Issue[] {
   if (!d.species) err('species', 'Choose a species.');
   else if (!d.species.enabled) err('species', `${d.species.id} is not supported yet.`);
   if (!d.cls) err('class', 'Choose a class.');
+  const conflict = speciesClassConflict(d.species, d.cls);
+  if (conflict) err('class', `${conflict}. Choose a different class or species.`);
   if (!d.background) err('background', 'Choose a background.');
   else if (!d.background.enabled) err('background', `${d.background.id} is not supported yet.`);
   if (!d.feat) err('feat', 'Choose a feat.');
@@ -129,9 +148,11 @@ export function validate(c: Character, d: Derived): Issue[] {
 
   // ---- Power prerequisites ----
   const chosenPowers = new Set(picks(c, SLOT.powers));
+  const innate = new Set(d.speciesPowers.map((sp) => sp.power.name));
   for (const name of chosenPowers) {
     const p = getPower(name);
-    if (p?.prerequisite && !chosenPowers.has(p.prerequisite)) {
+    if (innate.has(name)) err('powers', `${name} is already known from your species. Pick another power.`, SLOT.powers);
+    if (p?.prerequisite && !chosenPowers.has(p.prerequisite) && !innate.has(p.prerequisite)) {
       err('powers', `${name} requires ${p.prerequisite}. Learn it too or pick another power.`, SLOT.powers);
     }
   }

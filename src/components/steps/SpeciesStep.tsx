@@ -1,6 +1,7 @@
 import { SPECIES } from '../../data';
 import { hiddenTraits } from '../../data/overlay/species';
 import { ABILITY_ABBR, type Ability } from '../../model/types';
+import { speciesClassConflict } from '../../rules';
 import { useCharacter } from '../../store/useCharacter';
 import { Badge } from '../shared/Badges';
 import CardGrid from '../shared/CardGrid';
@@ -23,15 +24,27 @@ export default function SpeciesStep() {
       <Section title="Species">
         <CardGrid
           label="Species"
-          items={sorted.map((sp) => ({
-            id: sp.id,
-            title: sp.id,
-            disabled: !sp.enabled,
-            subtitle: sp.enabled
-              ? asiSummary(sp.mechanics!.asiFixed, sp.mechanics!.asiVariants.length > 0)
-              : sp.raw.homeworld ?? undefined,
-            badge: sp.enabled ? undefined : <Badge>Coming soon</Badge>,
-          }))}
+          items={sorted.map((sp) => {
+            const conflict = speciesClassConflict(sp, d.cls);
+            return {
+              id: sp.id,
+              title: sp.id,
+              disabled: !sp.enabled || (conflict !== null && sp.id !== s?.id),
+              subtitle: (
+                <>
+                  {conflict && <div className="mb-1 text-warn">{conflict}</div>}
+                  {sp.enabled
+                    ? asiSummary(sp.mechanics!.asiFixed, sp.mechanics!.asiVariants.length > 0)
+                    : sp.raw.homeworld}
+                </>
+              ),
+              badge: !sp.enabled ? (
+                <Badge>Coming soon</Badge>
+              ) : sp.mechanics!.creatureType === 'droid' ? (
+                <Badge tone="accent">Droid</Badge>
+              ) : undefined,
+            };
+          })}
           selected={s?.id ?? null}
           onSelect={setSpecies}
         />
@@ -41,8 +54,23 @@ export default function SpeciesStep() {
           <Section title={s.id}>
             <div className="mb-3 grid gap-1">
               <KV k="Size" v={m.size} />
-              <KV k="Speed" v={`${m.speed} ft.${m.climbSpeed ? `, climb ${m.climbSpeed} ft.` : ''}`} />
+              <KV k="Type" v={m.creatureType === 'droid' ? 'Droid' : 'Humanoid'} />
+              <KV
+                k="Speed"
+                v={[`${m.speed} ft.`, m.climbSpeed && `climb ${m.climbSpeed} ft.`, m.swimSpeed && `swim ${m.swimSpeed} ft.`]
+                  .filter(Boolean)
+                  .join(', ')}
+              />
               {m.darkvision && <KV k="Darkvision" v={`${m.darkvision} ft.`} />}
+              {m.tremorsense && <KV k="Tremorsense" v={`${m.tremorsense} ft.`} />}
+              {m.armor.length > 0 && <KV k="Armor" v={m.armor.join(', ')} />}
+              {m.weapons.length > 0 && <KV k="Weapons" v={m.weapons.join(', ')} />}
+              {m.innatePowers.length > 0 && (
+                <KV k="Powers" v={m.innatePowers.map((p) => `${p.name} (${p.usage}, ${p.ability.slice(0, 3).toUpperCase()})`).join(', ')} />
+              )}
+              {m.forbiddenCasters.length > 0 && (
+                <KV k="Restriction" v={`Can't take ${m.forbiddenCasters.map((t) => t.toLowerCase()).join('/')}casting classes`} />
+              )}
               <KV k="Languages" v={[...m.languages, ...(m.extraLanguages ? [`+${m.extraLanguages} of your choice`] : [])].join(', ')} />
               {s.raw.homeworld && <KV k="Homeworld" v={s.raw.homeworld} />}
             </div>

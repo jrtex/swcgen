@@ -61,6 +61,7 @@ export const SLOT = {
   speciesTool: (i: number) => `species.tool.${i}`,
   speciesWeapon: (i: number) => `species.weapon.${i}`,
   speciesLanguages: 'species.languages',
+  speciesLanguageChoice: (i: number) => `species.languageChoice.${i}`,
   classSkills: 'class.skills',
   classTool: (i: number) => `class.tool.${i}`,
   fightingStyle: 'class.fightingStyle',
@@ -139,12 +140,23 @@ export function baseSlots(c: Character): ChoiceSlot[] {
     sm.weaponChoices.forEach((label, i) =>
       slots.push({ id: SLOT.speciesWeapon(i), step: 'species', kind: 'weapon', label, count: 1 }),
     );
+    sm.languageChoices.forEach((lc, i) =>
+      slots.push({
+        id: SLOT.speciesLanguageChoice(i),
+        step: 'species',
+        kind: 'language',
+        label: lc.label,
+        count: 1,
+        options: lc.options,
+        distinctGroup: 'languages',
+      }),
+    );
     if (sm.extraLanguages > 0) {
       slots.push({
         id: SLOT.speciesLanguages,
         step: 'species',
         kind: 'language',
-        label: 'Extra language',
+        label: sm.extraLanguagesLabel ?? 'Extra language',
         count: sm.extraLanguages,
         distinctGroup: 'languages',
       });

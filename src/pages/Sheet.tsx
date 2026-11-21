@@ -109,7 +109,16 @@ export default function Sheet({ id }: { id: string }) {
               <Big
                 label="Speed"
                 value={d.speed ? `${d.speed}` : '—'}
-                sub={[d.climbSpeed && `climb ${d.climbSpeed}`, d.darkvision && `darkvision ${d.darkvision}`].filter(Boolean).join(', ') || 'ft.'}
+                sub={
+                  [
+                    d.climbSpeed && `climb ${d.climbSpeed}`,
+                    d.swimSpeed && `swim ${d.swimSpeed}`,
+                    d.darkvision && `darkvision ${d.darkvision}`,
+                    d.tremorsense && `tremorsense ${d.tremorsense}`,
+                  ]
+                    .filter(Boolean)
+                    .join(', ') || 'ft.'
+                }
               />
               <Big label="Proficiency" value={fmtMod(d.proficiencyBonus)} />
               <Big label="Passive Perc." value={dash(ok, d.passivePerception)} />
@@ -213,6 +222,27 @@ export default function Sheet({ id }: { id: string }) {
                     </li>
                   ))}
                   {d.powers.length === 0 && <li className="py-1.5 text-muted">No powers chosen.</li>}
+                </ul>
+              </Box>
+            )}
+
+            {d.speciesPowers.length > 0 && (
+              <Box title="Species powers">
+                <ul className="divide-y divide-line text-sm">
+                  {d.speciesPowers.map(({ power: p, ability, usage, dc, attack }) => (
+                    <li key={p.name} className="py-1.5">
+                      <details>
+                        <summary className="cursor-pointer">
+                          <span className="font-medium">{p.name}</span>{' '}
+                          <span className="text-xs text-muted">
+                            {usage} · {p.powerType} · {p.castingPeriodText} · {p.range} · {ability.slice(0, 3).toUpperCase()} DC{' '}
+                            {dash(ok, dc)}, attack {dash(ok, fmtMod(attack))}
+                          </span>
+                        </summary>
+                        <RichText text={p.description} className="mt-1" />
+                      </details>
+                    </li>
+                  ))}
                 </ul>
               </Box>
             )}

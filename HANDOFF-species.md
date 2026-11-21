@@ -58,3 +58,12 @@ Then add the 26 entries, transcribed from `src/data/raw/species.json` traits (al
   - Screenshot the species grid (no "Coming soon") and check `console --errors`.
 - Commit the species work as a second commit after verification (only if the user asks).
 - Update the `HANDOFF.md` status section.
+
+## Status (2026-11-21): implemented
+- All 30 core species are enabled (`src/data/overlay/species.ts`, now using a `define()` helper with defaults).
+- New mechanics: swim speed, tremorsense, creature type, species armor, innate powers (with DC/attack per species ability), pick-one language choices, and `forbiddenCasters`.
+- Hard block works both ways (disabled cards with a reason) plus a class-step validation error. The check uses the class's `casterType`, so Scout (no level-1 powers, but a techcaster) is blocked for Tuskens.
+- Innate powers count as known for power prerequisites, are hidden from the picker, and are flagged if picked again.
+- "Type droid/humanoid/beast" feat prerequisites are now evaluated.
+- Tests: 115 pass, including a per-species prose cross-check (ASI, speed, size, darkvision, natural armor) against the API trait text.
+- Verified in headless Chrome: no "Coming soon" cards; Droid blocks Consular/Guardian/Sentinel; Scout blocks Tusken; Chiss language chips; Jawa sheet shows Ion Blast (INT DC); no console errors.

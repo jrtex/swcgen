@@ -85,7 +85,7 @@ swcgen/
 - Verified in headless Chrome: full Human Consular build → sheet; reload persistence; roster; class change clears powers; JSON export → delete → import; bad import error; print media; light theme; 390px mobile (no horizontal scroll); no console errors.
 - Commands: `npm run dev`, `npm test`, `npm run build`, `npm run fetch-data` (refresh API snapshot).
 - Architecture note: every pick is a **choice slot** (`src/rules/slots.ts`) keyed by id in `character.choices`; `derive.ts` computes the sheet and `validate.ts` produces the per-step issues.
-- To enable another species: add an entry to `src/data/overlay/species.ts` (overlay integrity test enforces the enabled list, so update it too).
+- All 30 core species are enabled (see `HANDOFF-species.md`). To add an Expanded Content species: allow it in `scripts/fetch-data.ts` (CORE_ONLY) and add a `define({...})` entry in `src/data/overlay/species.ts`; the prose cross-check test will verify it.
 
 ### Known gaps / next ideas
 - Feat side-effects beyond +1 ASI and a single "gain proficiency in X skill" are shown as text only (e.g. Linguist languages, tool proficiencies from feats).

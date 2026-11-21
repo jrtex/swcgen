@@ -55,6 +55,14 @@ export interface Casting {
   dcs: { label: string; dc: number; attack: number }[];
 }
 
+export interface SpeciesPower {
+  power: RawPower;
+  ability: Ability;
+  usage: string;
+  dc: number;
+  attack: number;
+}
+
 export interface Derived {
   species: Species | null;
   cls: ClassDef | null;
@@ -75,7 +83,10 @@ export interface Derived {
   initiative: number;
   speed: number | null;
   climbSpeed: number | null;
+  swimSpeed: number | null;
   darkvision: number | null;
+  tremorsense: number | null;
+  creatureType: 'humanoid' | 'droid';
   size: string | null;
   passivePerception: number;
   armor: string[];
@@ -87,6 +98,8 @@ export interface Derived {
   fightingStyle: RawFightingStyle | null;
   maneuvers: RawManeuver[];
   powers: RawPower[];
+  /** Powers granted by species traits (don't count toward powers known). */
+  speciesPowers: SpeciesPower[];
   features: Feature[];
 }
 
@@ -174,7 +187,7 @@ export function derive(c: Character): Derived {
     ...(sm?.weapons ?? []),
     ...slots.filter((s) => s.kind === 'weapon').flatMap((s) => filled(c, s.id)),
   ]);
-  const armor = uniq((cls?.raw.armorProficiencies ?? []).filter((a) => a.toLowerCase() !== 'none'));
+  const armor = uniq([...(cls?.raw.armorProficiencies ?? []), ...(sm?.armor ?? [])].filter((a) => a.toLowerCase() !== 'none'));
   const languages = uniq([
     ...(sm?.languages ?? []),
     ...(background?.mechanics?.languages ?? []),
@@ -282,6 +295,12 @@ export function derive(c: Character): Derived {
     .filter((x): x is RawPower => !!x)
     .sort((a, b) => a.level - b.level || a.name.localeCompare(b.name));
 
+  const speciesPowers: SpeciesPower[] = (sm?.innatePowers ?? []).flatMap((ip) => {
+    const power = getPower(ip.name);
+    if (!power) return [];
+    return [{ power, ability: ip.ability, usage: ip.usage, dc: 8 + pb + m(ip.ability), attack: pb + m(ip.ability) }];
+  });
+
   // ---- Features ----
   const features: Feature[] = [];
   if (species && sm) {
@@ -315,7 +334,10 @@ export function derive(c: Character): Derived {
     initiative: m('Dexterity'),
     speed: sm?.speed ?? null,
     climbSpeed: sm?.climbSpeed ?? null,
+    swimSpeed: sm?.swimSpeed ?? null,
     darkvision: sm?.darkvision ?? null,
+    tremorsense: sm?.tremorsense ?? null,
+    creatureType: sm?.creatureType ?? 'humanoid',
     size: sm?.size ?? null,
     passivePerception: 10 + (perception?.bonus ?? m('Wisdom')),
     armor,
@@ -327,6 +349,7 @@ export function derive(c: Character): Derived {
     fightingStyle,
     maneuvers,
     powers,
+    speciesPowers,
     features,
   };
 }
