@@ -1,6 +1,6 @@
 # SW5e Character Builder
 
-A web app for creating level-1 characters for [Star Wars 5e (SW5e)](https://sw5e.com), the Star Wars adaptation of D&D 5th edition.
+A web app for creating and leveling characters (levels 1–20) for [Star Wars 5e (SW5e)](https://sw5e.com), the Star Wars adaptation of D&D 5th edition.
 
 It walks you through each step of building a character:
 
@@ -9,8 +9,11 @@ It walks you through each step of building a character:
 - **Ability scores**: entered by hand, with species and feat bonuses applied automatically
 - **Background**: the 20 core backgrounds
 - **Feat**: any feat, with the background's suggestions highlighted and prerequisites flagged
-- **Powers**: Force and tech power picker for casting classes
+- **Levels**: level up to 20, with hit points (average or your roll), ability score improvements or feats, your class's options (Fighter Strategies, Operative Exploits, ...), and an archetype at level 3 with its features and choices
+- **Powers**: Force and tech power picker for casting classes and archetypes, sized to your level
 - **Details**: name, personality, appearance and backstory
+
+Single-class characters only; multiclassing isn't supported.
 
 The finished character is shown as a character sheet that you can print or save as a PDF. Characters are saved in your browser, and you can export or import them as JSON files.
 
