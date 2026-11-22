@@ -20,6 +20,8 @@ const ENDPOINTS: Record<string, string[] | undefined> = {
   power: ['name', 'powerType', 'prerequisite', 'level', 'castingPeriodText', 'range', 'duration', 'concentration', 'forceAlignment', 'description', 'contentType', 'contentSource'],
   maneuvers: undefined,
   fightingStyle: undefined,
+  fightingMastery: ['name', 'text', 'contentType', 'contentSource'],
+  lightsaberForm: ['name', 'description', 'contentType', 'contentSource'],
   skills: ['name', 'baseAttribute'],
 };
 

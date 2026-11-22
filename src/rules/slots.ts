@@ -2,7 +2,9 @@ import type { Character } from '../model/character';
 import { ABILITIES } from '../model/types';
 import {
   FEATS,
+  FIGHTING_MASTERIES,
   FIGHTING_STYLES,
+  LIGHTSABER_FORMS,
   MANEUVERS,
   POWERS,
   SKILL_NAMES,
@@ -13,8 +15,11 @@ import {
   getPower,
   getSpecies,
   levelColumn,
+  parseSkillExploits,
   subsections,
+  type ClassDef,
 } from '../data';
+import { OPTION_MECHANICS, devotedProgression, type OptionChoice } from '../data/overlay/classOptions';
 
 export type StepId = 'species' | 'class' | 'abilities' | 'background' | 'feat' | 'levels' | 'powers' | 'details';
 
@@ -44,7 +49,11 @@ export type SlotKind =
   | 'asiChoice'
   | 'feat'
   /** A pick from a named list with descriptions (e.g. Force Affinity). */
-  | 'option';
+  | 'option'
+  /** A pick from a short list without descriptions (chips). */
+  | 'pick'
+  /** The class option pool (Fighter Strategies, Operative Exploits, ...). */
+  | 'classOption';
 
 export interface ChoiceSlot {
   id: string;
@@ -69,6 +78,16 @@ export interface ChoiceSlot {
   level?: number;
   /** For ability slots: the increase also raises the score's maximum (capstones). */
   raisesMax?: boolean;
+  /** Values that may be picked more than once (repeatable class options). */
+  repeatable?: string[];
+  /** What grants this slot, for attributing proficiencies (defaults to the step's source). */
+  source?: string;
+  /** Class-option instance this sub-choice belongs to (e.g. "Learner's Exploit#2"). */
+  parent?: string;
+  /** Options are the character's skill/tool proficiencies (filled in by derive). */
+  proficiencyOptions?: boolean;
+  /** Option -> skill the character must be proficient in (filtered by derive). */
+  optionSkills?: Record<string, string>;
 }
 
 export const ASI_MODES = { plus2: '+2 to one ability', plus1x2: '+1 to two abilities', feat: 'A feat' } as const;
@@ -100,6 +119,9 @@ export const SLOT = {
   levelFeat: (n: number) => `class.level.${n}.asi.feat`,
   levelFeatAbility: (n: number) => `class.level.${n}.asi.feat.ability`,
   levelGrant: (n: number, key: string) => `class.level.${n}.${key}`,
+  classOptions: 'class.options',
+  /** Sub-choice `key` of the k-th instance of a class option. Not nested under classOptions, so editing the pool keeps them. */
+  classOption: (name: string, k: number, key: string) => `class.option.${slugify(name)}.${k}.${key}`,
 } as const;
 
 /** Proficiency bonus by character level. */
@@ -229,7 +251,12 @@ export function baseSlots(c: Character): ChoiceSlot[] {
         options: FIGHTING_STYLES.map((f) => f.name),
       });
     }
-    const maneuversKnown = levelColumn(cls.raw, c.level, 'Maneuvers Known');
+    const optionSlots = classOptionSlots(c, cls);
+    const extraManeuvers = classOptionInstances(c, cls).reduce(
+      (n, { name }) => n + (OPTION_MECHANICS[cls.id]?.[name]?.extraManeuvers ?? 0),
+      0,
+    );
+    const maneuversKnown = levelColumn(cls.raw, c.level, 'Maneuvers Known') + extraManeuvers;
     if (maneuversKnown > 0) {
       slots.push({
         id: SLOT.maneuvers,
@@ -252,7 +279,7 @@ export function baseSlots(c: Character): ChoiceSlot[] {
         options: POWERS.filter((p) => p.powerType === type && p.level <= maxPowerLevel).map((p) => p.name),
       });
     }
-    slots.push(...levelSlots(c));
+    slots.push(...levelSlots(c), ...optionSlots);
   }
 
   // ---- Background ----
@@ -430,3 +457,184 @@ function levelSlots(c: Character): ChoiceSlot[] {
 }
 
 export const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/** Taken class options (valid names only, up to the known count), with their instance index. */
+export function classOptionInstances(c: Character, cls: ClassDef): { name: string; k: number; key: string }[] {
+  const list = cls.mechanics.optionList;
+  if (!list) return [];
+  const count = levelColumn(cls.raw, c.level, list.column);
+  const names = new Set(cls.options.map((o) => o.name));
+  const seen = new Map<string, number>();
+  return picks(c, SLOT.classOptions)
+    .filter((n) => names.has(n))
+    .slice(0, count)
+    .map((name) => {
+      const k = seen.get(name) ?? 0;
+      seen.set(name, k + 1);
+      return { name, k, key: `${name}#${k + 1}` };
+    });
+}
+
+function classOptionSlots(c: Character, cls: ClassDef): ChoiceSlot[] {
+  const list = cls.mechanics.optionList;
+  if (!list) return [];
+  const count = levelColumn(cls.raw, c.level, list.column);
+  if (count <= 0) return [];
+  const mech = OPTION_MECHANICS[cls.id] ?? {};
+  const slots: ChoiceSlot[] = [
+    {
+      id: SLOT.classOptions,
+      step: 'levels',
+      kind: 'classOption',
+      label: list.heading,
+      count,
+      options: cls.options.map((o) => o.name),
+      descriptions: Object.fromEntries(cls.options.map((o) => [o.name, o.text])),
+      repeatable: cls.options.filter((o) => mech[o.name]?.repeatable).map((o) => o.name),
+    },
+  ];
+  for (const inst of classOptionInstances(c, cls)) {
+    const opt = cls.options.find((o) => o.name === inst.name)!;
+    for (const choice of mech[inst.name]?.choices ?? []) {
+      slots.push(...optionChoiceSlots(c, inst, opt.text, choice));
+    }
+  }
+  return slots;
+}
+
+function optionChoiceSlots(
+  c: Character,
+  inst: { name: string; k: number; key: string },
+  text: string,
+  choice: OptionChoice,
+): ChoiceSlot[] {
+  const base = { step: 'levels' as const, parent: inst.key, source: inst.name };
+  const id = (key: string) => SLOT.classOption(inst.name, inst.k, key);
+  switch (choice.kind) {
+    case 'fightingStyle':
+      return [{ ...base, id: id('style'), kind: 'fightingStyle', label: 'Fighting Style', count: 1, options: FIGHTING_STYLES.map((f) => f.name) }];
+    case 'fightingMastery':
+      return [
+        {
+          ...base,
+          id: id('mastery'),
+          kind: 'option',
+          label: 'Fighting Mastery',
+          count: 1,
+          options: FIGHTING_MASTERIES.map((f) => f.name),
+          descriptions: Object.fromEntries(FIGHTING_MASTERIES.map((f) => [f.name, f.text])),
+        },
+      ];
+    case 'lightsaberForm':
+      return [
+        {
+          ...base,
+          id: id('form'),
+          kind: 'option',
+          label: 'Lightsaber form',
+          count: 1,
+          options: LIGHTSABER_FORMS.map((f) => f.name),
+          descriptions: Object.fromEntries(LIGHTSABER_FORMS.map((f) => [f.name, f.description])),
+        },
+      ];
+    case 'skill':
+      return [
+        { ...base, id: id('skill'), kind: 'skill', label: 'Skill proficiency', count: choice.count, options: SKILL_NAMES, distinctGroup: 'skills' },
+      ];
+    case 'skillAndToolOrTwoTools': {
+      const modeId = id('mode');
+      const out: ChoiceSlot[] = [
+        {
+          ...base,
+          id: modeId,
+          kind: 'pick',
+          label: 'Proficiencies',
+          count: 1,
+          options: ['skillTool', 'twoTools'],
+          optionLabels: { skillTool: 'A skill and a tool', twoTools: 'Two tools' },
+        },
+      ];
+      const mode = picks(c, modeId)[0];
+      if (mode === 'skillTool') {
+        out.push(
+          { ...base, id: `${modeId}.skill`, kind: 'skill', label: 'Skill proficiency', count: 1, options: SKILL_NAMES, distinctGroup: 'skills' },
+          { ...base, id: `${modeId}.tool`, kind: 'tool', label: 'Tool proficiency', count: 1 },
+        );
+      } else if (mode === 'twoTools') {
+        out.push({ ...base, id: `${modeId}.tool`, kind: 'tool', label: 'Tool proficiencies', count: 2 });
+      }
+      return out;
+    }
+    case 'language':
+      return [{ ...base, id: id('languages'), kind: 'language', label: 'Languages', count: choice.count, distinctGroup: 'languages' }];
+    case 'weapon':
+      return [{ ...base, id: id('weapons'), kind: 'weapon', label: choice.label, count: choice.count }];
+    case 'list':
+      return [{ ...base, id: id('list'), kind: 'pick', label: choice.label, count: choice.count, options: choice.options }];
+    case 'ability':
+      return [{ ...base, id: id('ability'), kind: 'pick', label: choice.label, count: 1, options: choice.from }];
+    case 'techPower': {
+      const powers = POWERS.filter((p) => p.powerType === 'Tech' && p.level === choice.level);
+      return [
+        {
+          ...base,
+          id: id('power'),
+          kind: 'option',
+          label: `Level-${choice.level} tech power`,
+          count: 1,
+          options: powers.map((p) => p.name),
+          descriptions: Object.fromEntries(powers.map((p) => [p.name, p.description])),
+          distinctGroup: `power.${slugify(inst.name)}`,
+        },
+      ];
+    }
+    case 'skillExploit': {
+      const exploits = parseSkillExploits(text);
+      return [
+        {
+          ...base,
+          id: id('exploit'),
+          kind: 'option',
+          label: 'Skill exploit (requires proficiency in its skill)',
+          count: 1,
+          options: exploits.map((e) => e.name),
+          optionLabels: Object.fromEntries(exploits.map((e) => [e.name, `${e.name} (${e.skill})`])),
+          descriptions: Object.fromEntries(exploits.map((e) => [e.name, e.text])),
+          optionSkills: Object.fromEntries(exploits.map((e) => [e.name, e.skill])),
+          distinctGroup: 'skillExploit',
+        },
+      ];
+    }
+    case 'knownManeuvers': {
+      const known = picks(c, SLOT.maneuvers);
+      return [
+        {
+          ...base,
+          id: id('maneuvers'),
+          kind: 'option',
+          label: 'Maneuvers that count as general maneuvers',
+          count: choice.base + choice.extraAt.filter((l) => l <= c.level).length,
+          options: known,
+          descriptions: Object.fromEntries(known.map((m) => [m, MANEUVERS.find((x) => x.name === m)?.description ?? ''])),
+        },
+      ];
+    }
+    case 'proficiency':
+      return [{ ...base, id: id('proficiency'), kind: 'pick', label: choice.label, count: 1, options: [], proficiencyOptions: true }];
+    case 'devotedPowers': {
+      const { known, maxPowerLevel } = devotedProgression(c.level);
+      const powers = POWERS.filter((p) => p.powerType === 'Force' && p.forceAlignment === 'Universal' && p.level <= maxPowerLevel);
+      return [
+        {
+          ...base,
+          id: id('powers'),
+          kind: 'option',
+          label: `Universal force powers (max level ${maxPowerLevel})`,
+          count: known,
+          options: powers.map((p) => p.name),
+          descriptions: Object.fromEntries(powers.map((p) => [p.name, p.description])),
+        },
+      ];
+    }
+  }
+}

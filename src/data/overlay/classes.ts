@@ -39,6 +39,11 @@ export interface ClassMechanics {
   expertise?: number;
   /** Mechanics gained at specific class levels (including level-1 choices not covered above). */
   levels?: LevelGrant[];
+  /**
+   * The class's option list: the `### heading` section at the end of the class
+   * text, and the class-table column giving how many are known.
+   */
+  optionList?: { heading: string; column: string };
 }
 
 const STR_OR_DEX: Ability[] = ['Strength', 'Dexterity'];
@@ -46,6 +51,7 @@ const WIS_OR_CHA: Ability[] = ['Wisdom', 'Charisma'];
 
 export const CLASS_MECHANICS: Record<string, ClassMechanics> = {
   Berserker: {
+    optionList: { heading: 'Berserker Instincts', column: 'Berserker Instincts' },
     tools: [],
     toolChoices: [],
     unarmoredDefense: { abilities: ['Constitution'] },
@@ -60,6 +66,7 @@ export const CLASS_MECHANICS: Record<string, ClassMechanics> = {
     ],
   },
   Consular: {
+    optionList: { heading: 'Force-Empowered Castings', column: 'Force-Empowered Casting Options' },
     tools: [],
     toolChoices: [],
     levels: [
@@ -87,6 +94,7 @@ export const CLASS_MECHANICS: Record<string, ClassMechanics> = {
     ],
   },
   Fighter: {
+    optionList: { heading: 'Fighter Strategies', column: 'Strategies Known' },
     tools: [],
     toolChoices: [],
     fightingStyle: true,
@@ -101,6 +109,7 @@ export const CLASS_MECHANICS: Record<string, ClassMechanics> = {
     ],
   },
   Guardian: {
+    optionList: { heading: 'Guardian Auras', column: 'Auras Known' },
     tools: [],
     toolChoices: [],
     levels: [
@@ -109,6 +118,7 @@ export const CLASS_MECHANICS: Record<string, ClassMechanics> = {
     ],
   },
   Monk: {
+    optionList: { heading: 'Monastic Vows', column: 'Monastic Vows' },
     tools: [],
     toolChoices: [],
     unarmoredDefense: { abilities: ['Wisdom', 'Charisma'] },
@@ -124,6 +134,7 @@ export const CLASS_MECHANICS: Record<string, ClassMechanics> = {
     ],
   },
   Operative: {
+    optionList: { heading: 'Operative Exploits', column: 'Operative Exploits' },
     tools: [],
     toolChoices: ["Operative: specialist's kit"],
     expertise: 2,
@@ -133,6 +144,7 @@ export const CLASS_MECHANICS: Record<string, ClassMechanics> = {
     ],
   },
   Scholar: {
+    optionList: { heading: 'Discoveries', column: 'Discoveries' },
     tools: [],
     toolChoices: ['Scholar: tool of your choice'],
     levels: [
@@ -142,6 +154,7 @@ export const CLASS_MECHANICS: Record<string, ClassMechanics> = {
     ],
   },
   Scout: {
+    optionList: { heading: 'Scout Routines', column: 'Routines Known' },
     tools: [],
     toolChoices: [],
     levels: [
@@ -158,6 +171,7 @@ export const CLASS_MECHANICS: Record<string, ClassMechanics> = {
     ],
   },
   Sentinel: {
+    optionList: { heading: 'Sentinel Ideals', column: 'Ideals Known' },
     tools: [],
     toolChoices: [],
     levels: [

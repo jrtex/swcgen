@@ -116,6 +116,18 @@ export interface RawFightingStyle {
   contentType: ContentType;
 }
 
+export interface RawFightingMastery {
+  name: string;
+  text: string;
+  contentType: ContentType;
+}
+
+export interface RawLightsaberForm {
+  name: string;
+  description: string;
+  contentType: ContentType;
+}
+
 export interface RawSkill {
   name: string;
   baseAttribute: Ability;

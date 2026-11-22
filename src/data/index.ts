@@ -5,6 +5,8 @@ import featRaw from './raw/feat.json';
 import powerRaw from './raw/power.json';
 import maneuverRaw from './raw/maneuvers.json';
 import fightingStyleRaw from './raw/fightingStyle.json';
+import fightingMasteryRaw from './raw/fightingMastery.json';
+import lightsaberFormRaw from './raw/lightsaberForm.json';
 import skillRaw from './raw/skills.json';
 import {
   ABILITIES,
@@ -12,7 +14,9 @@ import {
   type RawBackground,
   type RawClass,
   type RawFeat,
+  type RawFightingMastery,
   type RawFightingStyle,
+  type RawLightsaberForm,
   type RawManeuver,
   type RawPower,
   type RawSkill,
@@ -67,6 +71,19 @@ export interface ClassDef {
   level1Features: { name: string; text: string }[];
   /** Levels at which the class gains an Ability Score Improvement. */
   asiLevels: number[];
+  /** The class's option list (Fighter Strategies, Operative Exploits, ...), if any. */
+  options: ClassOptionDef[];
+}
+
+export interface ClassOptionDef {
+  name: string;
+  /** Markdown body, without the prerequisite line. */
+  text: string;
+  prerequisite: string | null;
+  /** Minimum class level from the prerequisite (1 if none). */
+  minLevel: number;
+  /** Other options of the same list required by the prerequisite. */
+  requires: string[];
 }
 
 function int(v: string | undefined): number {
@@ -101,7 +118,9 @@ export function casterAt(raw: RawClass, level: number): CasterInfo | null {
   return null;
 }
 
-const LEVEL_LINE = /^_\*\*[^*]+:\*\*\s*(.+?)_\s*$/m;
+/** "_**Fighter:** 3rd, 7th, and 10th level_" as the first line of a section body. */
+const LEVEL_LINE = /^\s*_\*\*([^*]+):\*\*\s*(.+?)_[ \t]*\r?(?:\n|$)/;
+const PREREQ_LINE = /^\s*_\*\*Prerequisite:\*\*\s*(.+?)_[ \t]*\r?(?:\n|$)/;
 
 /**
  * Splits classFeatureText into `### Heading` sections and keeps those with a
@@ -116,8 +135,8 @@ export function parseFeatures(raw: RawClass): ClassFeatureDef[] {
     if (!m) continue;
     const [, name, body] = m;
     const lvl = body.match(LEVEL_LINE);
-    if (!lvl) continue;
-    const levels = [...lvl[1].matchAll(/(\d+)(?:st|nd|rd|th)/g)].map((x) => Number(x[1]));
+    if (!lvl || lvl[1].trim() === 'Prerequisite') continue;
+    const levels = [...lvl[2].matchAll(/(\d+)(?:st|nd|rd|th)/g)].map((x) => Number(x[1]));
     if (!levels.length) continue;
     out.push({ name: name.trim(), text: body.replace(LEVEL_LINE, '').trim(), levels });
   }
@@ -129,6 +148,41 @@ export function parseLevel1Features(raw: RawClass): { name: string; text: string
   return parseFeatures(raw)
     .filter((f) => f.levels.includes(1))
     .map(({ name, text }) => ({ name, text }));
+}
+
+/**
+ * The option list for a class: the `### <heading>` section *without* a level
+ * line, whose `####` subsections are the options.
+ */
+export function parseOptionList(raw: RawClass, heading: string): ClassOptionDef[] {
+  const sections = raw.classFeatureText.split(/\r?\n(?=### )/);
+  const sec = sections.find((s) => {
+    const m = s.match(/^### (.+?)\r?\n([\s\S]*)$/);
+    return m && m[1].trim() === heading && !LEVEL_LINE.test(m[2]);
+  });
+  if (!sec) return [];
+  return Object.entries(subsections(sec)).map(([name, body]) => {
+    const pre = body.match(PREREQ_LINE);
+    const prerequisite = pre ? pre[1].trim() : null;
+    const parts = (prerequisite ?? '').split(/,\s*/).filter(Boolean);
+    const lvl = parts.map((p) => p.match(/^(\d+)(?:st|nd|rd|th) level$/i)).find(Boolean);
+    return {
+      name,
+      text: pre ? body.replace(PREREQ_LINE, '').trim() : body,
+      prerequisite,
+      minLevel: lvl ? Number(lvl[1]) : 1,
+      requires: parts.filter((p) => !/^\d+(?:st|nd|rd|th) level$/i.test(p)),
+    };
+  });
+}
+
+/** `***Name (Skill).*** text` paragraphs, e.g. the Operative's skill exploits. */
+export function parseSkillExploits(text: string): { name: string; skill: string; text: string }[] {
+  return [...text.matchAll(/\*\*\*(.+?) \((.+?)\)\.\*\*\*\s*([\s\S]*?)(?=\r?\n\s*\*\*\*|$)/g)].map(([, name, skill, body]) => ({
+    name,
+    skill,
+    text: body.trim(),
+  }));
 }
 
 /** `#### Heading` subsections of a markdown body, as name -> text. */
@@ -151,6 +205,7 @@ export const CLASSES: ClassDef[] = (classRaw as unknown as RawClass[]).map((raw)
     features,
     level1Features: features.filter((f) => f.levels.includes(1)).map(({ name, text }) => ({ name, text })),
     asiLevels: features.find((f) => f.name === 'Ability Score Improvement')?.levels ?? [],
+    options: CLASS_MECHANICS[raw.name]?.optionList ? parseOptionList(raw, CLASS_MECHANICS[raw.name].optionList!.heading) : [],
   };
 });
 
@@ -228,6 +283,8 @@ export const FEATS: FeatDef[] = (featRaw as RawFeat[]).map((raw) => ({
 export const POWERS = powerRaw as RawPower[];
 export const MANEUVERS = maneuverRaw as RawManeuver[];
 export const FIGHTING_STYLES = fightingStyleRaw as RawFightingStyle[];
+export const FIGHTING_MASTERIES = fightingMasteryRaw as RawFightingMastery[];
+export const LIGHTSABER_FORMS = lightsaberFormRaw as RawLightsaberForm[];
 
 // ---------- Lookups ----------
 const byId = <T extends { id: string }>(list: T[]) => new Map(list.map((x) => [x.id, x]));

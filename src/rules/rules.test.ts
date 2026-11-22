@@ -4,6 +4,7 @@ import { BACKGROUNDS, CLASSES, FEATS, SPECIES, getPower, parseSkillChoice } from
 import { SPECIES_MECHANICS } from '../data/overlay/species';
 import { BACKGROUND_MECHANICS } from '../data/overlay/backgrounds';
 import { CLASS_MECHANICS } from '../data/overlay/classes';
+import { OPTION_MECHANICS } from '../data/overlay/classOptions';
 import { SLOT, checkFeatPrereq, derive, featPrereqProblem, proficiencyBonus, slugify, validate } from '.';
 
 function build(patch: Partial<Character> & { scores?: number[] }): Character {
@@ -415,7 +416,7 @@ describe('leveling', () => {
     expect(derive(plus2).abilities.Strength.total).toBe(18); // 15 + 1 (Brawny) + 2
     const plus1 = fighter(4, { [SLOT.levelAsi(4)]: ['plus1x2'], [SLOT.levelAsiAbility(4)]: ['Dexterity', 'Wisdom'] });
     expect(derive(plus1).abilities.Dexterity.bonus).toBe(derive(fighter(4)).abilities.Dexterity.bonus + 1);
-    expect(errors(plus1).filter((i) => i.step === 'levels')).toEqual([]);
+    expect(errors(plus1).filter((i) => i.slotId?.startsWith('class.level.'))).toEqual([]);
     const feat = fighter(4, { [SLOT.levelAsi(4)]: ['feat'], [SLOT.levelFeat(4)]: ['Alert'] });
     const fd = derive(feat);
     expect(fd.feats.map((f) => f.feat.id)).toEqual(['Brawny', 'Alert']);
@@ -465,7 +466,7 @@ describe('leveling', () => {
     const d3 = derive(c3);
     expect(d3.slots.some((s) => s.id === SLOT.levelAsi(4))).toBe(false);
     expect(d3.abilities.Dexterity.total).toBe(derive(fighter(3)).abilities.Dexterity.total);
-    expect(errors(c3).some((i) => i.step === 'levels')).toBe(false);
+    expect(errors(c3).some((i) => i.slotId?.startsWith('class.level.'))).toBe(false);
     expect(derive({ ...c3, level: 4 }).abilities.Dexterity.total).toBe(derive(c4).abilities.Dexterity.total);
   });
 
@@ -527,5 +528,120 @@ describe('leveling', () => {
     const d = derive(build({ classId: 'Operative', level: 5 }));
     expect(d.classResources).toContainEqual({ label: 'Sneak Attack', value: '3d6' });
     expect(derive(build({ classId: 'Consular', level: 5 })).classResources.some((r) => r.label === 'Force Points')).toBe(false);
+  });
+});
+
+describe('class options', () => {
+  const at = (classId: string, level: number, choices: Record<string, string[]> = {}, scores?: number[]) =>
+    build({ speciesId: 'Human', classId, level, choices, scores });
+  const errors = (c: Character) => validate(c, derive(c)).filter((i) => i.severity === 'error');
+  const pool = (c: Character) => derive(c).slots.find((s) => s.id === SLOT.classOptions);
+
+  it('every class except Engineer has a parsed option list', () => {
+    for (const cls of CLASSES) {
+      if (cls.id === 'Engineer') expect(cls.options).toEqual([]);
+      else expect(cls.options.length, cls.id).toBeGreaterThanOrEqual(7);
+    }
+  });
+
+  it('option lists are not mistaken for leveled features', () => {
+    for (const cls of CLASSES) {
+      const heading = cls.mechanics.optionList?.heading;
+      const asFeature = cls.features.filter((f) => f.name === heading);
+      // Some classes have a same-named feature (Fighter Strategies at 3rd); never a second, prerequisite-derived copy.
+      expect(asFeature.length, cls.id).toBeLessThanOrEqual(1);
+    }
+    expect(CLASSES.find((c) => c.id === 'Scholar')!.features.some((f) => f.name === 'Discoveries')).toBe(false);
+  });
+
+  it('overlay option names, prerequisites and repeatable flags match the text', () => {
+    for (const cls of CLASSES) {
+      const names = cls.options.map((o) => o.name);
+      for (const name of Object.keys(OPTION_MECHANICS[cls.id] ?? {})) expect(names, `${cls.id}: ${name}`).toContain(name);
+      for (const o of cls.options) {
+        for (const r of o.requires) expect(names, `${o.name} requires ${r}`).toContain(r);
+        const saysRepeatable = /multiple times|more than once/i.test(o.text);
+        expect(!!OPTION_MECHANICS[cls.id]?.[o.name]?.repeatable, `${cls.id}: ${o.name}`).toBe(saysRepeatable);
+      }
+    }
+    const bantha = CLASSES.find((c) => c.id === 'Berserker')!.options.find((o) => o.name === "Bantha's Instinct")!;
+    expect(bantha).toMatchObject({ minLevel: 7, prerequisite: '7th level' });
+    expect(bantha.text).not.toMatch(/Prerequisite/);
+  });
+
+  it('pool size follows the class table', () => {
+    expect(pool(at('Fighter', 2))).toBeUndefined();
+    expect(pool(at('Fighter', 3))!.count).toBe(1);
+    expect(pool(at('Fighter', 7))!.count).toBe(2);
+    expect(pool(at('Scholar', 2))!.count).toBe(2);
+    expect(pool(at('Engineer', 20))).toBeUndefined();
+  });
+
+  it('enforces level and option prerequisites', () => {
+    expect(errors(at('Berserker', 2, { [SLOT.classOptions]: ["Bantha's Instinct"] })).some((i) => i.message === "Bantha's Instinct requires level 7.")).toBe(true);
+    const ok = at('Berserker', 7, { [SLOT.classOptions]: ["Bantha's Instinct", "Acklay's Instinct", "Katarn's Instinct"] });
+    expect(errors(ok).filter((i) => i.slotId === SLOT.classOptions)).toEqual([]);
+    const scholar = at('Scholar', 11, { [SLOT.classOptions]: ["Master's Advice", 'Resolute'] });
+    expect(errors(scholar).some((i) => i.message.startsWith("Master's Advice requires Expert's Advice"))).toBe(true);
+  });
+
+  it('only repeatable options can be taken twice', () => {
+    const ok = at('Operative', 9, { [SLOT.classOptions]: ["Learner's Exploit", "Learner's Exploit"] });
+    expect(errors(ok).some((i) => i.message.includes('duplicate'))).toBe(false);
+    const bad = at('Operative', 9, { [SLOT.classOptions]: ["Commander's Exploit", "Commander's Exploit"] });
+    expect(errors(bad).some((i) => i.message.includes('duplicate'))).toBe(true);
+  });
+
+  it('sub-choices grant proficiencies per instance', () => {
+    const c = at('Operative', 9, {
+      [SLOT.classOptions]: ["Learner's Exploit", "Learner's Exploit"],
+      [SLOT.classOption("Learner's Exploit", 0, 'mode')]: ['skillTool'],
+      [`${SLOT.classOption("Learner's Exploit", 0, 'mode')}.skill`]: ['Nature'],
+      [`${SLOT.classOption("Learner's Exploit", 0, 'mode')}.tool`]: ['Slicer kit'],
+      [SLOT.classOption("Learner's Exploit", 1, 'mode')]: ['twoTools'],
+      [`${SLOT.classOption("Learner's Exploit", 1, 'mode')}.tool`]: ['Demolitions kit', 'Disguise kit'],
+    });
+    const d = derive(c);
+    expect(d.skills.find((s) => s.name === 'Nature')).toMatchObject({ proficient: true, sources: ["Learner's Exploit"] });
+    expect(d.tools).toEqual(expect.arrayContaining(['Slicer kit', 'Demolitions kit', 'Disguise kit']));
+    expect(d.features.filter((f) => f.name.startsWith("Learner's Exploit")).map((f) => f.name)).toEqual(["Learner's Exploit", "Learner's Exploit (2)"]);
+  });
+
+  it('static option effects: armor, speed, maneuvers, fighting style', () => {
+    expect(derive(at('Operative', 2, { [SLOT.classOptions]: ["Commander's Exploit"] })).armor).toContain('Medium armor');
+    expect(derive(at('Berserker', 2, { [SLOT.classOptions]: ["Predator's Instinct"] })).speed).toBe(40);
+    expect(derive(at('Sentinel', 2, { [SLOT.classOptions]: ['Ideal of the Agile'] })).swimSpeed).toBe(30);
+    expect(derive(at('Sentinel', 2, { [SLOT.classOptions]: ['Ideal of the Hunter'] })).darkvision).toBe(60);
+    const strategist = at('Fighter', 3, { [SLOT.classOptions]: ['Maneuver Strategist'] });
+    expect(derive(strategist).slots.find((s) => s.id === SLOT.maneuvers)!.count).toBe(2 + 2);
+    const style = at('Fighter', 3, {
+      [SLOT.fightingStyle]: ['Defense Style'],
+      [SLOT.classOptions]: ['Style Strategist'],
+      [SLOT.classOption('Style Strategist', 0, 'style')]: ['Dual Wield Style'],
+    });
+    expect(derive(style).features.filter((f) => f.source === 'Fighting Style').map((f) => f.name)).toEqual(['Defense Style', 'Dual Wield Style']);
+  });
+
+  it('skill exploits require proficiency; Artisan picks from proficiencies', () => {
+    const op = at('Operative', 2, { [SLOT.classSkills]: ['Stealth', 'Deception', 'Insight', 'Acrobatics'], [SLOT.classOptions]: ["Skill's Exploit"] });
+    const slot = derive(op).slots.find((s) => s.id === SLOT.classOption("Skill's Exploit", 0, 'exploit'))!;
+    expect(slot.options).toEqual(expect.arrayContaining(['Aim', 'Feint']));
+    expect(slot.options).not.toContain('Battle Cry');
+    const bad = { ...op, choices: { ...op.choices, [slot.id]: ['Battle Cry'] } };
+    expect(errors(bad).some((i) => i.slotId === slot.id)).toBe(true);
+    const sentinel = at('Sentinel', 2, { [SLOT.classSkills]: ['Stealth', 'Insight'], [SLOT.classOptions]: ['Ideal of the Artisan'] });
+    expect(derive(sentinel).slots.find((s) => s.id === SLOT.classOption('Ideal of the Artisan', 0, 'proficiency'))!.options).toEqual(
+      expect.arrayContaining(['Stealth', 'Insight']),
+    );
+  });
+
+  it('Vow of the Devoted: universal powers by monk level', () => {
+    const slot = (level: number) =>
+      derive(at('Monk', level, { [SLOT.classOptions]: ['Vow of the Devoted'] })).slots.find(
+        (s) => s.id === SLOT.classOption('Vow of the Devoted', 0, 'powers'),
+      )!;
+    expect(slot(2).count).toBe(2);
+    expect(slot(7).count).toBe(5);
+    expect(slot(7).options!.every((n) => getPower(n)!.forceAlignment === 'Universal' && getPower(n)!.level <= 2)).toBe(true);
   });
 });

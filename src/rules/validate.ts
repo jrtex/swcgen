@@ -150,8 +150,8 @@ export function validate(c: Character, d: Derived): Issue[] {
       const bad = vals.filter((v) => !s.options!.includes(v));
       for (const v of bad) err(s.step, `${s.label}: "${s.optionLabels?.[v] ?? v}" is no longer a valid choice.`, s.id);
     }
-    const unique = new Set(vals.map((v) => v.toLowerCase()));
-    if (unique.size !== vals.length) err(s.step, `${s.label}: duplicate selections.`, s.id);
+    const once = vals.filter((v) => !s.repeatable?.includes(v));
+    if (new Set(once.map((v) => v.toLowerCase())).size !== once.length) err(s.step, `${s.label}: duplicate selections.`, s.id);
     if (vals.length < s.count) err(s.step, `${s.label}: choose ${s.count - vals.length} more.`, s.id);
     if (vals.length > s.count) err(s.step, `${s.label}: too many selected (max ${s.count}).`, s.id);
     if (s.distinctGroup) {
@@ -222,6 +222,19 @@ export function validate(c: Character, d: Derived): Issue[] {
     const { problem, hard } = checkFeatPrereq(f.raw.prerequisite, d, f.id);
     if (problem && hard) err('levels', `Level ${s.level}: ${f.id}: ${problem}.`, s.id);
     else if (problem) warn('levels', `Level ${s.level}: ${f.id}: ${problem} (GM approval).`, s.id);
+  }
+
+  // ---- Class option prerequisites (level and other options) ----
+  if (d.cls) {
+    const taken = picks(c, SLOT.classOptions);
+    for (const name of new Set(taken)) {
+      const opt = d.cls.options.find((o) => o.name === name);
+      if (!opt) continue;
+      if (opt.minLevel > c.level) err('levels', `${name} requires level ${opt.minLevel}.`, SLOT.classOptions);
+      for (const r of opt.requires) {
+        if (!taken.includes(r)) err('levels', `${name} requires ${r}. Take it too or pick another.`, SLOT.classOptions);
+      }
+    }
   }
 
   // ---- Maneuver prerequisites ----

@@ -257,7 +257,12 @@ function DescribedSlot({ slot }: { slot: ChoiceSlot }) {
   const values = picks(c, slot.id);
   const source =
     slot.kind === 'option'
-      ? (slot.options ?? []).map((o) => ({ id: o, title: o, body: slot.descriptions?.[o] ?? '', expandedContent: false }))
+      ? (slot.options ?? []).map((o) => ({
+          id: o,
+          title: slot.optionLabels?.[o] ?? o,
+          body: slot.descriptions?.[o] ?? '',
+          expandedContent: false,
+        }))
       : slot.kind === 'fightingStyle'
         ? fightingStyleOptions()
         : maneuverOptions();

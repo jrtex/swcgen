@@ -19,7 +19,8 @@ import {
   type Species,
 } from '../data';
 import { hiddenTraits } from '../data/overlay/species';
-import { SLOT, baseSlots, hpChoice, picks, proficiencyBonus, slugify, type ChoiceSlot } from './slots';
+import { SLOT, baseSlots, classOptionInstances, hpChoice, picks, proficiencyBonus, slugify, type ChoiceSlot } from './slots';
+import { OPTION_MECHANICS, type OptionMechanics } from '../data/overlay/classOptions';
 
 export const ABILITY_MAX = 20;
 
@@ -166,6 +167,10 @@ export function derive(c: Character): Derived {
   const level = c.level;
   const grants = (cls?.mechanics.levels ?? []).filter((g) => g.level <= level);
 
+  // Class options taken (Fighter Strategies, ...) and their static effects.
+  const optionInstances = cls ? classOptionInstances(c, cls) : [];
+  const optionMechs: OptionMechanics[] = optionInstances.map((o) => OPTION_MECHANICS[cls!.id]?.[o.name] ?? {});
+
   const feats: Derived['feats'] = feat ? [{ feat, level: 1 }] : [];
   for (const s of slots) {
     if (s.kind !== 'feat') continue;
@@ -226,7 +231,7 @@ export function derive(c: Character): Derived {
   background?.fixedSkills.forEach((s) => grant(s, background.id));
   for (const s of slots) {
     if (s.kind !== 'skill') continue;
-    const src = s.step === 'species' ? species?.id : s.step === 'class' ? cls?.id : background?.id;
+    const src = s.source ?? (s.step === 'species' ? species?.id : s.step === 'class' || s.step === 'levels' ? cls?.id : background?.id);
     for (const v of picks(c, s.id)) if (s.options?.includes(v)) grant(v, src ?? s.step);
   }
   const duplicateSkills = [...skillSources.entries()].filter(([, src]) => src.length > 1).map(([k]) => k);
@@ -249,9 +254,14 @@ export function derive(c: Character): Derived {
   const weapons = uniq([
     ...(cls?.raw.weaponProficiencies ?? []),
     ...(sm?.weapons ?? []),
+    ...optionMechs.flatMap((o) => o.weapons ?? []),
     ...slots.filter((s) => s.kind === 'weapon').flatMap((s) => filled(c, s.id)),
   ]);
-  const armor = uniq([...(cls?.raw.armorProficiencies ?? []), ...(sm?.armor ?? [])].filter((a) => a.toLowerCase() !== 'none'));
+  const armor = uniq(
+    [...(cls?.raw.armorProficiencies ?? []), ...(sm?.armor ?? []), ...optionMechs.flatMap((o) => o.armor ?? [])].filter(
+      (a) => a.toLowerCase() !== 'none',
+    ),
+  );
   const languages = uniq([
     ...(sm?.languages ?? []),
     ...(background?.mechanics?.languages ?? []),
@@ -288,6 +298,11 @@ export function derive(c: Character): Derived {
   for (const s of expertiseSlots) {
     slots.push(s);
     for (const v of picks(c, s.id)) if (expertiseOptions.includes(v)) expertise.add(v);
+  }
+  // Option sub-choices whose options depend on proficiencies.
+  for (const s of slots) {
+    if (s.proficiencyOptions) s.options = expertiseOptions;
+    if (s.optionSkills) s.options = Object.keys(s.optionSkills).filter((o) => skillSources.has(s.optionSkills![o]));
   }
 
   const skills: SkillLine[] = SKILLS.map((s) => {
@@ -419,13 +434,33 @@ export function derive(c: Character): Derived {
   for (const f of feats) {
     features.push({ source: f.level === 1 ? 'Feat' : `Feat (level ${f.level})`, name: f.feat.id, text: f.feat.raw.text });
   }
+  // Class options, with a summary of the choices made for each.
+  for (const inst of optionInstances) {
+    const opt = cls!.options.find((o) => o.name === inst.name)!;
+    const chosen = slots
+      .filter((s) => s.parent === inst.key)
+      .map((s) => {
+        const vals = filled(c, s.id).map((v) => s.optionLabels?.[v] ?? v);
+        return vals.length ? `**${s.label}:** ${vals.join(', ')}` : null;
+      })
+      .filter(Boolean);
+    features.push({
+      source: cls!.mechanics.optionList!.heading,
+      name: inst.k > 0 ? `${inst.name} (${inst.k + 1})` : inst.name,
+      text: [opt.text, ...chosen].join('\n\n'),
+    });
+  }
   for (const s of slots) {
     if (s.kind !== 'option') continue;
     for (const v of picks(c, s.id)) {
-      if (s.descriptions?.[v]) features.push({ source: s.label, name: v, text: s.descriptions[v] });
+      if (s.options?.includes(v) && s.descriptions?.[v]) features.push({ source: s.label, name: v, text: s.descriptions[v] });
     }
   }
-  if (fightingStyle) features.push({ source: 'Fighting Style', name: fightingStyle.name, text: fightingStyle.description });
+  for (const s of slots) {
+    if (s.kind !== 'fightingStyle') continue;
+    const style = getFightingStyle(picks(c, s.id)[0] ?? '');
+    if (style) features.push({ source: 'Fighting Style', name: style.name, text: style.description });
+  }
 
   // ---- Class resources and speed ----
   const row = cls ? levelRow(cls.raw, level) : {};
@@ -433,7 +468,15 @@ export function derive(c: Character): Derived {
     .filter(([k, v]) => !NON_RESOURCE_COLUMNS.has(k) && v && !/^[\s\u2014\ufffd-]*$/.test(v))
     .map(([label, value]) => ({ label, value }));
   const unarmoredMovement = cls ? levelColumn(cls.raw, level, 'Unarmored Movement') : 0;
-  const speed = sm?.speed != null ? sm.speed + unarmoredMovement : null;
+  const optionSpeed = optionMechs.reduce((n, o) => n + (o.speed ?? 0), 0);
+  const speed = sm?.speed != null ? sm.speed + unarmoredMovement + optionSpeed : null;
+  const climbSpeed = optionMechs.some((o) => o.climbSpeed) ? speed : (sm?.climbSpeed ?? null);
+  const swimSpeed = optionMechs.some((o) => o.swimSpeed) ? speed : (sm?.swimSpeed ?? null);
+  const darkvision = optionMechs.some((o) => o.darkvision) ? (sm?.darkvision ? sm.darkvision + 30 : 60) : (sm?.darkvision ?? null);
+  const speedNotes = [
+    unarmoredMovement && `+${unarmoredMovement} ft. Unarmored Movement`,
+    optionSpeed && `+${optionSpeed} ft. from ${cls!.mechanics.optionList!.heading.toLowerCase()}`,
+  ].filter(Boolean);
 
   return {
     level,
@@ -455,10 +498,10 @@ export function derive(c: Character): Derived {
     ac,
     initiative: m('Dexterity'),
     speed,
-    speedNote: unarmoredMovement ? `incl. +${unarmoredMovement} ft. Unarmored Movement` : null,
-    climbSpeed: sm?.climbSpeed ?? null,
-    swimSpeed: sm?.swimSpeed ?? null,
-    darkvision: sm?.darkvision ?? null,
+    speedNote: speedNotes.length ? `incl. ${speedNotes.join(', ')}` : null,
+    climbSpeed,
+    swimSpeed,
+    darkvision,
     tremorsense: sm?.tremorsense ?? null,
     creatureType: sm?.creatureType ?? 'humanoid',
     size: sm?.size ?? null,
