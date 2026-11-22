@@ -18,7 +18,7 @@ const ALIGN_TONE: Record<ForceAlignment, 'accent' | 'warn' | 'muted' | 'ok'> = {
 export default function PowersStep() {
   const { c, d, setChoice } = useCharacter();
   const includeExpanded = useIncludeExpanded();
-  const [level, setLevel] = useState<'all' | '0' | '1'>('all');
+  const [level, setLevel] = useState<string>('all');
   const [align, setAlign] = useState<'all' | ForceAlignment>('all');
   const slot = d.slots.find((s) => s.id === SLOT.powers);
   const innate = new Set(d.speciesPowers.map((sp) => sp.power.name));
@@ -49,7 +49,7 @@ export default function PowersStep() {
       <div className="space-y-4">
         <StepIntro title="Powers" />
         <div className="panel p-4 text-sm text-muted">
-          {d.cls.id}s don't learn force or tech powers at level 1. Nothing to choose here.
+          {d.cls.id}s don't learn force or tech powers at level {c.level}. Nothing to choose here.
         </div>
         {speciesNote}
       </div>
@@ -92,8 +92,9 @@ export default function PowersStep() {
   return (
     <div className="space-y-4">
       <StepIntro title={`${type} powers`}>
-        As a level-1 {d.cls.id} you learn {slot.count} {type.toLowerCase()} powers of level {d.casting.maxPowerLevel} or
-        lower (at-will powers count). You may learn a power at the same time as its prerequisite.
+        As a level-{c.level} {d.cls.id} you know {slot.count} {type.toLowerCase()} powers of level{' '}
+        {d.casting.maxPowerLevel} or lower (at-will powers count). You may learn a power at the same time as its
+        prerequisite. When you level up you can also swap powers you know.
         {type === 'Force' && ' Light powers use Wisdom, dark powers use Charisma, and universal powers use either.'}
       </StepIntro>
       <StepIssues step="powers" />
@@ -125,10 +126,14 @@ export default function PowersStep() {
           searchPlaceholder="Search powers…"
           extraFilters={
             <>
-              <select className="input w-auto" value={level} onChange={(e) => setLevel(e.target.value as typeof level)} aria-label="Power level">
+              <select className="input w-auto" value={level} onChange={(e) => setLevel(e.target.value)} aria-label="Power level">
                 <option value="all">All levels</option>
                 <option value="0">At-will</option>
-                <option value="1">Level 1</option>
+                {Array.from({ length: d.casting.maxPowerLevel }, (_, i) => i + 1).map((n) => (
+                  <option key={n} value={String(n)}>
+                    Level {n}
+                  </option>
+                ))}
               </select>
               {type === 'Force' && (
                 <select className="input w-auto" value={align} onChange={(e) => setAlign(e.target.value as typeof align)} aria-label="Alignment">

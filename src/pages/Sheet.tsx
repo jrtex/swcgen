@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 import { ABILITIES, ABILITY_ABBR } from '../model/types';
 import { fmtMod } from '../rules';
-import { href } from '../router';
+import { href, navigate } from '../router';
 import { exportCharacter } from '../store';
+import { MAX_LEVEL } from '../model/character';
 import { CharacterContext, useCharacterState } from '../store/useCharacter';
 import { Badge, IssueList } from '../components/shared/Badges';
 import RichText from '../components/shared/RichText';
@@ -32,7 +33,7 @@ const dash = (ok: boolean, v: ReactNode) => (ok ? v : '—');
 export default function Sheet({ id }: { id: string }) {
   const ctx = useCharacterState(id);
   if (!ctx) return <NotFound />;
-  const { c, d, issues } = ctx;
+  const { c, d, issues, setLevel } = ctx;
   const ok = d.abilitiesComplete;
   const errors = issues.filter((i) => i.severity === 'error');
   const warnings = issues.filter((i) => i.severity === 'warning');
@@ -48,6 +49,17 @@ export default function Sheet({ id }: { id: string }) {
             <a className="btn" href={href.build(id)}>
               Edit
             </a>
+            {d.cls && c.level < MAX_LEVEL && (
+              <button
+                className="btn"
+                onClick={() => {
+                  setLevel(c.level + 1);
+                  navigate(href.build(id, 'levels'));
+                }}
+              >
+                Level up → {c.level + 1}
+              </button>
+            )}
             <button className="btn" onClick={() => exportCharacter(c)}>
               Export JSON
             </button>
@@ -71,7 +83,7 @@ export default function Sheet({ id }: { id: string }) {
           </div>
           <dl className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm sm:grid-cols-4">
             {[
-              ['Class & level', d.cls ? `${d.cls.id} 1` : '—'],
+              ['Class & level', d.cls ? `${d.cls.id} ${c.level}` : '—'],
               ['Species', d.species?.id ?? '—'],
               ['Background', d.background?.id ?? '—'],
               ['Alignment', c.details.alignment || '—'],
@@ -104,13 +116,14 @@ export default function Sheet({ id }: { id: string }) {
             {/* Combat strip */}
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
               <Big label="Armor Class" value={dash(ok, d.ac.value)} sub={d.ac.label} />
-              <Big label="Hit Points" value={d.hp ?? '—'} sub={d.hitDie ? `Hit die 1d${d.hitDie}` : ''} />
+              <Big label="Hit Points" value={d.hp ?? '—'} sub={d.hitDie ? `Hit dice ${c.level}d${d.hitDie}` : ''} />
               <Big label="Initiative" value={dash(ok, fmtMod(d.initiative))} />
               <Big
                 label="Speed"
                 value={d.speed ? `${d.speed}` : '—'}
                 sub={
                   [
+                    d.speedNote,
                     d.climbSpeed && `climb ${d.climbSpeed}`,
                     d.swimSpeed && `swim ${d.swimSpeed}`,
                     d.darkvision && `darkvision ${d.darkvision}`,
@@ -127,6 +140,19 @@ export default function Sheet({ id }: { id: string }) {
               AC assumes no armor (starting equipment isn't tracked).
               {d.ac.alternatives.length > 0 && ` Also: ${d.ac.alternatives.map((a) => `${a.value} ${a.label}`).join('; ')}.`}
             </p>
+
+            {d.classResources.length > 0 && (
+              <Box title={`${d.cls!.id} resources (level ${c.level})`}>
+                <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
+                  {d.classResources.map((r) => (
+                    <div key={r.label}>
+                      <dt className="label text-[10px]">{r.label}</dt>
+                      <dd className="font-mono">{r.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </Box>
+            )}
 
             <div className="grid gap-4 lg:grid-cols-2">
               <Box title="Saving throws">

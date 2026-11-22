@@ -8,6 +8,7 @@ import ClassStep from '../components/steps/ClassStep';
 import AbilitiesStep from '../components/steps/AbilitiesStep';
 import BackgroundStep from '../components/steps/BackgroundStep';
 import FeatStep from '../components/steps/FeatStep';
+import LevelsStep from '../components/steps/LevelsStep';
 import PowersStep from '../components/steps/PowersStep';
 import DetailsStep from '../components/steps/DetailsStep';
 import NotFound from './NotFound';
@@ -18,6 +19,7 @@ const VIEWS: Record<StepId, () => JSX.Element> = {
   abilities: AbilitiesStep,
   background: BackgroundStep,
   feat: FeatStep,
+  levels: LevelsStep,
   powers: PowersStep,
   details: DetailsStep,
 };

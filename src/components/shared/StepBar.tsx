@@ -9,7 +9,7 @@ export default function StepBar({ current }: { current: StepId }) {
       <ol className="flex min-w-max gap-1">
         {STEPS.map((s, i) => {
           const errors = byStep[s.id].filter((x) => x.severity === 'error').length;
-          const na = s.id === 'powers' && d.cls && !d.cls.caster;
+          const na = s.id === 'powers' && d.cls && !d.casting;
           const active = s.id === current;
           return (
             <li key={s.id}>

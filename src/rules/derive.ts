@@ -2,6 +2,8 @@ import type { Character } from '../model/character';
 import { ABILITIES, type Ability, type RawManeuver, type RawPower, type RawFightingStyle } from '../model/types';
 import {
   SKILLS,
+  averageHp,
+  casterAt,
   getBackground,
   getClass,
   getFeat,
@@ -9,16 +11,33 @@ import {
   getManeuver,
   getPower,
   getSpecies,
+  levelColumn,
+  levelRow,
   type BackgroundDef,
   type ClassDef,
   type FeatDef,
   type Species,
 } from '../data';
 import { hiddenTraits } from '../data/overlay/species';
-import { SLOT, baseSlots, picks, type ChoiceSlot } from './slots';
+import { SLOT, baseSlots, hpChoice, picks, proficiencyBonus, slugify, type ChoiceSlot } from './slots';
 
-export const PROFICIENCY_BONUS = 2;
 export const ABILITY_MAX = 20;
+
+/** Class-table columns that aren't resources (shown elsewhere or not numbers). */
+const NON_RESOURCE_COLUMNS = new Set([
+  'Level',
+  'Proficiency Bonus',
+  'Features',
+  // Shown in the casting and maneuver boxes instead.
+  'Force Powers Known',
+  'Force Points',
+  'Tech Powers Known',
+  'Tech Points',
+  'Max Power Level',
+  'Maneuvers Known',
+  'Superiority Dice Quantity',
+  'Superiority Dice Size',
+]);
 
 export const mod = (score: number) => Math.floor((score - 10) / 2);
 export const fmtMod = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
@@ -28,6 +47,17 @@ export interface AbilityLine {
   bonus: number;
   total: number | null;
   mod: number;
+  /** Maximum score (20, or higher after a capstone). */
+  max: number;
+  /** Points of increase lost to the maximum. */
+  overflow: number;
+}
+
+export interface HpLevel {
+  level: number;
+  mode: 'average' | 'rolled';
+  /** Hit-die result for this level (null = roll not entered yet). */
+  die: number | null;
 }
 
 export interface SkillLine {
@@ -64,10 +94,13 @@ export interface SpeciesPower {
 }
 
 export interface Derived {
+  level: number;
   species: Species | null;
   cls: ClassDef | null;
   background: BackgroundDef | null;
   feat: FeatDef | null;
+  /** All feats: the level-1 feat plus any taken at ASI levels. */
+  feats: { feat: FeatDef; level: number }[];
   slots: ChoiceSlot[];
   abilities: Record<Ability, AbilityLine>;
   /** True when every base score is entered. */
@@ -79,9 +112,13 @@ export interface Derived {
   duplicateSkills: string[];
   hp: number | null;
   hitDie: number | null;
+  /** Per-level hit points after 1st. */
+  hpLevels: HpLevel[];
   ac: { value: number; label: string; alternatives: { value: number; label: string }[] };
   initiative: number;
   speed: number | null;
+  /** Speed bonus already included in `speed` (e.g. Unarmored Movement). */
+  speedNote: string | null;
   climbSpeed: number | null;
   swimSpeed: number | null;
   darkvision: number | null;
@@ -98,6 +135,8 @@ export interface Derived {
   fightingStyle: RawFightingStyle | null;
   maneuvers: RawManeuver[];
   powers: RawPower[];
+  /** Current row of the class table: resource columns only (e.g. Rages, Sneak Attack). */
+  classResources: { label: string; value: string }[];
   /** Powers granted by species traits (don't count toward powers known). */
   speciesPowers: SpeciesPower[];
   features: Feature[];
@@ -124,32 +163,56 @@ export function derive(c: Character): Derived {
   const background = getBackground(c.backgroundId);
   const feat = getFeat(c.featId);
   const slots = baseSlots(c);
+  const level = c.level;
+  const grants = (cls?.mechanics.levels ?? []).filter((g) => g.level <= level);
+
+  const feats: Derived['feats'] = feat ? [{ feat, level: 1 }] : [];
+  for (const s of slots) {
+    if (s.kind !== 'feat') continue;
+    const f = getFeat(picks(c, s.id)[0] ?? null);
+    if (f) feats.push({ feat: f, level: s.level ?? 1 });
+  }
 
   // ---- Ability scores ----
   const bonus: Record<Ability, number> = Object.fromEntries(ABILITIES.map((a) => [a, 0])) as Record<Ability, number>;
+  const max: Record<Ability, number> = Object.fromEntries(ABILITIES.map((a) => [a, ABILITY_MAX])) as Record<Ability, number>;
   if (sm) {
     for (const [a, n] of Object.entries(sm.asiFixed)) bonus[a as Ability] += n ?? 0;
+  }
+  for (const g of grants) {
+    if (g.kind !== 'abilityIncrease') continue;
+    for (const [a, n] of Object.entries(g.fixed)) {
+      bonus[a as Ability] += n ?? 0;
+      max[a as Ability] += n ?? 0;
+    }
   }
   for (const s of slots) {
     if (s.kind !== 'ability' || !s.amount) continue;
     for (const v of picks(c, s.id)) {
-      if ((ABILITIES as readonly string[]).includes(v) && s.options?.includes(v)) bonus[v as Ability] += s.amount;
+      if ((ABILITIES as readonly string[]).includes(v) && s.options?.includes(v)) {
+        bonus[v as Ability] += s.amount;
+        if (s.raisesMax) max[v as Ability] += s.amount;
+      }
     }
   }
   const abilities = Object.fromEntries(
     ABILITIES.map((a) => {
       const base = c.baseScores[a];
-      // Feat increases cap at 20; species increases at level 1 never exceed it with valid base scores.
-      const total = base === null ? null : Math.min(base + bonus[a], Math.max(ABILITY_MAX, base));
-      return [a, { base, bonus: bonus[a], total, mod: total === null ? 0 : mod(total) }];
+      // Increases can't take a score above its maximum (20 unless a capstone raised it).
+      const cap = Math.max(max[a], base ?? 0);
+      const raw = base === null ? null : base + bonus[a];
+      const total = raw === null ? null : Math.min(raw, cap);
+      const overflow = raw === null || total === null ? 0 : raw - total;
+      return [a, { base, bonus: bonus[a], total, mod: total === null ? 0 : mod(total), max: max[a], overflow }];
     }),
   ) as Record<Ability, AbilityLine>;
   const abilitiesComplete = ABILITIES.every((a) => c.baseScores[a] !== null);
   const m = (a: Ability) => abilities[a].mod;
-  const pb = PROFICIENCY_BONUS;
+  const pb = proficiencyBonus(level);
 
   // ---- Saves ----
-  const saveProfs = new Set(cls?.raw.savingThrows ?? []);
+  const saveProfs = new Set<Ability>(cls?.raw.savingThrows ?? []);
+  for (const g of grants) if (g.kind === 'saves') g.abilities.forEach((a) => saveProfs.add(a));
   const saves = Object.fromEntries(
     ABILITIES.map((a) => [a, { proficient: saveProfs.has(a), bonus: m(a) + (saveProfs.has(a) ? pb : 0) }]),
   ) as Derived['saves'];
@@ -170,9 +233,10 @@ export function derive(c: Character): Derived {
 
   // Feat skill: proficiency, or expertise if already proficient.
   const expertise = new Set<string>();
-  if (feat?.skill) {
-    if (skillSources.has(feat.skill)) expertise.add(feat.skill);
-    else grant(feat.skill, feat.id);
+  for (const { feat: f } of feats) {
+    if (!f.skill) continue;
+    if (skillSources.has(f.skill)) expertise.add(f.skill);
+    else grant(f.skill, f.id);
   }
 
   // ---- Tools / weapons / armor / languages ----
@@ -194,18 +258,36 @@ export function derive(c: Character): Derived {
     ...slots.filter((s) => s.kind === 'language').flatMap((s) => filled(c, s.id)),
   ]);
 
-  // ---- Expertise (class) ----
+  // ---- Expertise (class, level 1 and later) ----
+  const expertiseOptions = [...[...skillSources.keys()].sort(), ...tools];
+  const expertiseSlots: ChoiceSlot[] = [];
   if (cls?.mechanics.expertise) {
-    const options = [...[...skillSources.keys()].sort(), ...tools];
-    slots.push({
+    expertiseSlots.push({
       id: SLOT.expertise,
       step: 'class',
       kind: 'expertise',
       label: 'Expertise',
       count: cls.mechanics.expertise,
-      options,
+      options: expertiseOptions,
+      distinctGroup: 'expertise',
     });
-    for (const v of picks(c, SLOT.expertise)) if (options.includes(v)) expertise.add(v);
+  }
+  for (const g of grants) {
+    if (g.kind !== 'expertise') continue;
+    expertiseSlots.push({
+      id: SLOT.levelGrant(g.level, 'expertise'),
+      step: 'levels',
+      kind: 'expertise',
+      label: 'Expertise',
+      count: g.count,
+      level: g.level,
+      options: expertiseOptions,
+      distinctGroup: 'expertise',
+    });
+  }
+  for (const s of expertiseSlots) {
+    slots.push(s);
+    for (const v of picks(c, s.id)) if (expertiseOptions.includes(v)) expertise.add(v);
   }
 
   const skills: SkillLine[] = SKILLS.map((s) => {
@@ -223,8 +305,23 @@ export function derive(c: Character): Derived {
 
   // ---- Combat numbers ----
   const hitDie = cls?.raw.hitDiceDieType ?? null;
+  const hpLevels: HpLevel[] = [];
+  for (let n = 2; n <= level && hitDie; n++) {
+    const choice = hpChoice(c, n);
+    const die =
+      choice.mode === 'average'
+        ? averageHp(hitDie)
+        : choice.value !== null && Number.isInteger(choice.value) && choice.value >= 1 && choice.value <= hitDie
+          ? choice.value
+          : null;
+    hpLevels.push({ level: n, mode: choice.mode, die });
+  }
   const hp =
-    cls && abilitiesComplete ? cls.raw.hitPointsAtFirstLevelNumber + m('Constitution') + (sm?.hpPerLevel ?? 0) : null;
+    cls && abilitiesComplete && hpLevels.every((l) => l.die !== null)
+      ? cls.raw.hitPointsAtFirstLevelNumber +
+        hpLevels.reduce((sum, l) => sum + (l.die ?? 0), 0) +
+        (m('Constitution') + (sm?.hpPerLevel ?? 0)) * level
+      : null;
 
   const acOptions: { value: number; label: string }[] = [{ value: 10 + m('Dexterity'), label: 'Unarmored (10 + DEX)' }];
   if (sm?.naturalArmor) {
@@ -245,14 +342,17 @@ export function derive(c: Character): Derived {
 
   // ---- Casting ----
   let casting: Casting | null = null;
-  if (cls?.caster) {
-    const { type, points, powersKnown, maxPowerLevel } = cls.caster;
+  const caster = cls ? casterAt(cls.raw, level) : null;
+  if (caster) {
+    const { type, points, powersKnown, maxPowerLevel } = caster;
     if (type === 'Force') {
       const best = Math.max(m('Wisdom'), m('Charisma'));
+      // Consular Force Affinity (Bendu): add both modifiers to force points.
+      const bendu = picks(c, SLOT.levelGrant(3, slugify('Force Affinity'))).includes('Bendu') && level >= 3;
       casting = {
         type,
-        points: points + best,
-        pointsFormula: `${points} + WIS or CHA mod`,
+        points: points + (bendu ? m('Wisdom') + m('Charisma') : best),
+        pointsFormula: bendu ? `${points} + WIS mod + CHA mod (Bendu)` : `${points} + WIS or CHA mod`,
         powersKnown,
         maxPowerLevel,
         dcs: [
@@ -274,11 +374,11 @@ export function derive(c: Character): Derived {
   }
 
   let superiority: Derived['superiority'] = null;
-  if (cls?.mechanics.maneuvers) {
-    const l1 = cls.raw.levelChanges['1'] ?? {};
+  if (cls && levelColumn(cls.raw, level, 'Maneuvers Known') > 0) {
+    const row = levelRow(cls.raw, level);
     const best = (as: Ability[]) => Math.max(...as.map(m));
     superiority = {
-      dice: `${l1['Superiority Dice Quantity'] ?? '?'}${l1['Superiority Dice Size'] ?? ''}`,
+      dice: `${row['Superiority Dice Quantity'] ?? '?'}${row['Superiority Dice Size'] ?? ''}`,
       dcs: [
         { label: 'Physical (STR/DEX/CON)', dc: 8 + pb + best(['Strength', 'Dexterity', 'Constitution']) },
         { label: 'Mental (INT/WIS/CHA)', dc: 8 + pb + best(['Intelligence', 'Wisdom', 'Charisma']) },
@@ -288,7 +388,8 @@ export function derive(c: Character): Derived {
   }
 
   // ---- Chosen content ----
-  const fightingStyle = getFightingStyle(picks(c, SLOT.fightingStyle)[0] ?? '') ;
+  const styleSlot = slots.find((s) => s.kind === 'fightingStyle');
+  const fightingStyle = styleSlot ? getFightingStyle(picks(c, styleSlot.id)[0] ?? '') : null;
   const maneuvers = picks(c, SLOT.maneuvers).map(getManeuver).filter((x): x is RawManeuver => !!x);
   const powers = picks(c, SLOT.powers)
     .map(getPower)
@@ -309,18 +410,38 @@ export function derive(c: Character): Derived {
       if (!hide.includes(t.name)) features.push({ source: species.id, name: t.name, text: t.description });
     }
   }
-  cls?.level1Features.forEach((f) => features.push({ source: cls.id, name: f.name, text: f.text }));
+  cls?.features
+    .filter((f) => f.levels[0] <= level)
+    .forEach((f) => features.push({ source: cls.id, name: f.name, text: f.text }));
   if (background) {
     features.push({ source: background.id, name: background.raw.featureName, text: background.raw.featureText });
   }
-  if (feat) features.push({ source: 'Feat', name: feat.id, text: feat.raw.text });
+  for (const f of feats) {
+    features.push({ source: f.level === 1 ? 'Feat' : `Feat (level ${f.level})`, name: f.feat.id, text: f.feat.raw.text });
+  }
+  for (const s of slots) {
+    if (s.kind !== 'option') continue;
+    for (const v of picks(c, s.id)) {
+      if (s.descriptions?.[v]) features.push({ source: s.label, name: v, text: s.descriptions[v] });
+    }
+  }
   if (fightingStyle) features.push({ source: 'Fighting Style', name: fightingStyle.name, text: fightingStyle.description });
 
+  // ---- Class resources and speed ----
+  const row = cls ? levelRow(cls.raw, level) : {};
+  const classResources = Object.entries(row)
+    .filter(([k, v]) => !NON_RESOURCE_COLUMNS.has(k) && v && !/^[\s\u2014\ufffd-]*$/.test(v))
+    .map(([label, value]) => ({ label, value }));
+  const unarmoredMovement = cls ? levelColumn(cls.raw, level, 'Unarmored Movement') : 0;
+  const speed = sm?.speed != null ? sm.speed + unarmoredMovement : null;
+
   return {
+    level,
     species,
     cls,
     background,
     feat,
+    feats,
     slots,
     abilities,
     abilitiesComplete,
@@ -330,9 +451,11 @@ export function derive(c: Character): Derived {
     duplicateSkills,
     hp,
     hitDie,
+    hpLevels,
     ac,
     initiative: m('Dexterity'),
-    speed: sm?.speed ?? null,
+    speed,
+    speedNote: unarmoredMovement ? `incl. +${unarmoredMovement} ft. Unarmored Movement` : null,
     climbSpeed: sm?.climbSpeed ?? null,
     swimSpeed: sm?.swimSpeed ?? null,
     darkvision: sm?.darkvision ?? null,
@@ -349,6 +472,7 @@ export function derive(c: Character): Derived {
     fightingStyle,
     maneuvers,
     powers,
+    classResources,
     speciesPowers,
     features,
   };

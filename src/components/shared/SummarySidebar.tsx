@@ -21,7 +21,7 @@ export default function SummarySidebar() {
         <div className="label">Character</div>
         <div className="truncate text-lg font-semibold">{c.details.name || 'Unnamed'}</div>
         <div className="text-sm text-muted">
-          Level 1 {[d.species?.id, d.cls?.id].filter(Boolean).join(' ') || '—'}
+          Level {c.level} {[d.species?.id, d.cls?.id].filter(Boolean).join(' ') || '—'}
           {d.background && <> · {d.background.id}</>}
         </div>
       </div>

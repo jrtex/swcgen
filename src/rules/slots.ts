@@ -1,17 +1,22 @@
 import type { Character } from '../model/character';
 import { ABILITIES } from '../model/types';
 import {
+  FEATS,
   FIGHTING_STYLES,
   MANEUVERS,
   POWERS,
   SKILL_NAMES,
+  casterAt,
   getBackground,
   getClass,
   getFeat,
+  getPower,
   getSpecies,
+  levelColumn,
+  subsections,
 } from '../data';
 
-export type StepId = 'species' | 'class' | 'abilities' | 'background' | 'feat' | 'powers' | 'details';
+export type StepId = 'species' | 'class' | 'abilities' | 'background' | 'feat' | 'levels' | 'powers' | 'details';
 
 export const STEPS: { id: StepId; label: string }[] = [
   { id: 'species', label: 'Species' },
@@ -19,6 +24,7 @@ export const STEPS: { id: StepId; label: string }[] = [
   { id: 'abilities', label: 'Abilities' },
   { id: 'background', label: 'Background' },
   { id: 'feat', label: 'Feat' },
+  { id: 'levels', label: 'Levels' },
   { id: 'powers', label: 'Powers' },
   { id: 'details', label: 'Details' },
 ];
@@ -33,7 +39,12 @@ export type SlotKind =
   | 'fightingStyle'
   | 'maneuver'
   | 'expertise'
-  | 'power';
+  | 'power'
+  /** Ability Score Improvement: +2 to one, +1 to two, or a feat. */
+  | 'asiChoice'
+  | 'feat'
+  /** A pick from a named list with descriptions (e.g. Force Affinity). */
+  | 'option';
 
 export interface ChoiceSlot {
   id: string;
@@ -52,7 +63,16 @@ export interface ChoiceSlot {
   distinctGroup?: string;
   /** Free-text suggestions (datalist). */
   suggestions?: string[];
+  /** Markdown descriptions for options ('option' slots). */
+  descriptions?: Record<string, string>;
+  /** Class level that grants this slot (level-scoped slots only). */
+  level?: number;
+  /** For ability slots: the increase also raises the score's maximum (capstones). */
+  raisesMax?: boolean;
 }
+
+export const ASI_MODES = { plus2: '+2 to one ability', plus1x2: '+1 to two abilities', feat: 'A feat' } as const;
+export type AsiMode = keyof typeof ASI_MODES;
 
 export const SLOT = {
   speciesAsiVariant: 'species.asi.variant',
@@ -72,7 +92,28 @@ export const SLOT = {
   bgLanguages: 'background.languages',
   featAbility: 'feat.ability',
   powers: 'powers',
+  /** Level-scoped slots live under `class.level.<n>.` so changing class clears them. */
+  level: (n: number) => `class.level.${n}.`,
+  levelHp: (n: number) => `class.level.${n}.hp`,
+  levelAsi: (n: number) => `class.level.${n}.asi`,
+  levelAsiAbility: (n: number) => `class.level.${n}.asi.ability`,
+  levelFeat: (n: number) => `class.level.${n}.asi.feat`,
+  levelFeatAbility: (n: number) => `class.level.${n}.asi.feat.ability`,
+  levelGrant: (n: number, key: string) => `class.level.${n}.${key}`,
 } as const;
+
+/** Proficiency bonus by character level. */
+export const proficiencyBonus = (level: number) => 2 + Math.floor((Math.max(1, level) - 1) / 4);
+
+/** Hit points stored for a level after 1st: average (default) or a typed-in roll. */
+export type HpChoice = { mode: 'average' } | { mode: 'rolled'; value: number | null };
+
+export function hpChoice(c: Character, level: number): HpChoice {
+  const [mode, value] = picks(c, SLOT.levelHp(level));
+  if (mode !== 'rolled') return { mode: 'average' };
+  const n = Number(value);
+  return { mode: 'rolled', value: value !== undefined && value !== '' && Number.isFinite(n) ? n : null };
+}
 
 export function picks(c: Character, slotId: string): string[] {
   return c.choices[slotId] ?? [];
@@ -188,18 +229,20 @@ export function baseSlots(c: Character): ChoiceSlot[] {
         options: FIGHTING_STYLES.map((f) => f.name),
       });
     }
-    if (cls.mechanics.maneuvers) {
+    const maneuversKnown = levelColumn(cls.raw, c.level, 'Maneuvers Known');
+    if (maneuversKnown > 0) {
       slots.push({
         id: SLOT.maneuvers,
         step: 'class',
         kind: 'maneuver',
         label: 'Maneuvers',
-        count: cls.mechanics.maneuvers,
+        count: maneuversKnown,
         options: MANEUVERS.map((m) => m.name),
       });
     }
-    if (cls.caster) {
-      const { type, powersKnown, maxPowerLevel } = cls.caster;
+    const caster = casterAt(cls.raw, c.level);
+    if (caster) {
+      const { type, powersKnown, maxPowerLevel } = caster;
       slots.push({
         id: SLOT.powers,
         step: 'powers',
@@ -209,6 +252,7 @@ export function baseSlots(c: Character): ChoiceSlot[] {
         options: POWERS.filter((p) => p.powerType === type && p.level <= maxPowerLevel).map((p) => p.name),
       });
     }
+    slots.push(...levelSlots(c));
   }
 
   // ---- Background ----
@@ -254,3 +298,135 @@ export function baseSlots(c: Character): ChoiceSlot[] {
 
   return slots;
 }
+
+/**
+ * Slots granted by class levels 1..c.level beyond the basics above: ASIs,
+ * overlay grants (fighting style, feature options, capstone increases,
+ * signature powers). Expertise grants are added in derive.ts, since their
+ * options depend on proficiencies.
+ */
+function levelSlots(c: Character): ChoiceSlot[] {
+  const cls = getClass(c.classId);
+  if (!cls) return [];
+  const slots: ChoiceSlot[] = [];
+  const step = (level: number): StepId => (level === 1 ? 'class' : 'levels');
+
+  for (let n = 2; n <= c.level; n++) {
+    if (!cls.asiLevels.includes(n)) continue;
+    slots.push({
+      id: SLOT.levelAsi(n),
+      step: 'levels',
+      kind: 'asiChoice',
+      label: 'Ability Score Improvement',
+      count: 1,
+      level: n,
+      options: Object.keys(ASI_MODES),
+      optionLabels: { ...ASI_MODES },
+    });
+    const mode = picks(c, SLOT.levelAsi(n))[0] as AsiMode | undefined;
+    if (mode === 'plus2' || mode === 'plus1x2') {
+      slots.push({
+        id: SLOT.levelAsiAbility(n),
+        step: 'levels',
+        kind: 'ability',
+        label: mode === 'plus2' ? '+2 to one ability' : '+1 to two abilities',
+        count: mode === 'plus2' ? 1 : 2,
+        amount: mode === 'plus2' ? 2 : 1,
+        level: n,
+        options: [...ABILITIES],
+      });
+    } else if (mode === 'feat') {
+      slots.push({
+        id: SLOT.levelFeat(n),
+        step: 'levels',
+        kind: 'feat',
+        label: 'Feat',
+        count: 1,
+        level: n,
+        options: FEATS.map((f) => f.id),
+      });
+      const feat = getFeat(picks(c, SLOT.levelFeat(n))[0] ?? null);
+      if (feat?.asiOptions) {
+        slots.push({
+          id: SLOT.levelFeatAbility(n),
+          step: 'levels',
+          kind: 'ability',
+          label: `${feat.id}: +1 ability`,
+          count: 1,
+          amount: 1,
+          level: n,
+          options: feat.asiOptions.length ? feat.asiOptions : [...ABILITIES],
+        });
+      }
+    }
+  }
+
+  for (const g of cls.mechanics.levels ?? []) {
+    if (g.level > c.level) continue;
+    const n = g.level;
+    switch (g.kind) {
+      case 'fightingStyle':
+        slots.push({
+          id: SLOT.levelGrant(n, 'fightingStyle'),
+          step: step(n),
+          kind: 'fightingStyle',
+          label: 'Fighting Style',
+          count: 1,
+          level: n,
+          options: FIGHTING_STYLES.map((f) => f.name),
+        });
+        break;
+      case 'featureOption': {
+        const feature = cls.features.find((f) => f.name === g.feature);
+        const descriptions = subsections(feature?.text ?? '');
+        slots.push({
+          id: SLOT.levelGrant(n, slugify(g.feature)),
+          step: step(n),
+          kind: 'option',
+          label: g.feature,
+          count: g.count,
+          level: n,
+          options: Object.keys(descriptions),
+          descriptions,
+        });
+        break;
+      }
+      case 'abilityIncrease':
+        if (g.choice) {
+          slots.push({
+            id: SLOT.levelGrant(n, `${slugify(g.feature)}.ability`),
+            step: step(n),
+            kind: 'ability',
+            label: `${g.feature}: +${g.choice.amount} ability`,
+            count: 1,
+            amount: g.choice.amount,
+            level: n,
+            options: g.choice.from,
+            raisesMax: true,
+          });
+        }
+        break;
+      case 'signaturePower': {
+        const known = picks(c, SLOT.powers)
+          .map(getPower)
+          .filter((p) => p && p.level === g.powerLevel);
+        slots.push({
+          id: SLOT.levelGrant(n, `${slugify(g.feature)}.power`),
+          step: step(n),
+          kind: 'option',
+          label: `${g.feature}: signature power (a level-${g.powerLevel} power you know)`,
+          count: 1,
+          level: n,
+          options: known.map((p) => p!.name),
+          descriptions: Object.fromEntries(known.map((p) => [p!.name, p!.description])),
+        });
+        break;
+      }
+      default:
+        break;
+    }
+  }
+  return slots;
+}
+
+export const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

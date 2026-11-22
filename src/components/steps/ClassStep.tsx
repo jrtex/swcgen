@@ -14,7 +14,7 @@ export default function ClassStep() {
     <div className="space-y-4">
       <StepIntro title="Choose a class">
         Your class determines hit points, saving throws, proficiencies and your level-1 features. Changing class clears
-        class-specific choices and powers.
+        class-specific choices, level-up choices and powers.
       </StepIntro>
       <StepIssues step="class" />
       <Section title="Class">
@@ -35,7 +35,10 @@ export default function ClassStep() {
                 </div>
               </>
             ),
-            badge: c.caster ? <Badge tone="accent">{c.caster.type}</Badge> : undefined,
+            badge:
+              c.raw.casterType === 'Force' || c.raw.casterType === 'Tech' ? (
+                <Badge tone="accent">{c.raw.casterType}</Badge>
+              ) : undefined,
             };
           })}
           selected={cls?.id ?? null}

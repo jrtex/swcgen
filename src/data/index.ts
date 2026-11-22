@@ -46,13 +46,27 @@ export interface CasterInfo {
   points: number;
   maxPowerLevel: number;
 }
+
+export interface ClassFeatureDef {
+  name: string;
+  /** Markdown body, without the level line. */
+  text: string;
+  /** Class levels at which the feature is gained or improves (first = when gained). */
+  levels: number[];
+}
+
 export interface ClassDef {
   id: string;
   raw: RawClass;
   mechanics: ClassMechanics;
+  /** Level-1 casting (null for classes that don't cast at level 1). */
   caster: CasterInfo | null;
+  /** All leveled class features, in book order. */
+  features: ClassFeatureDef[];
   /** Level-1 class features (name + markdown body). */
   level1Features: { name: string; text: string }[];
+  /** Levels at which the class gains an Ability Score Improvement. */
+  asiLevels: number[];
 }
 
 function int(v: string | undefined): number {
@@ -60,44 +74,88 @@ function int(v: string | undefined): number {
   return Number.isFinite(n) ? n : 0;
 }
 
-function casterInfo(raw: RawClass): CasterInfo | null {
-  const l1 = raw.levelChanges['1'] ?? {};
+/** The class-table row for a level (empty object if missing). */
+export function levelRow(raw: RawClass, level: number): Record<string, string> {
+  return raw.levelChanges[String(level)] ?? {};
+}
+
+/** A numeric class-table column at a level; 0 when blank ("—"). */
+export function levelColumn(raw: RawClass, level: number, column: string): number {
+  return int(levelRow(raw, level)[column]);
+}
+
+/** Casting at a given class level, read from the class table. */
+export function casterAt(raw: RawClass, level: number): CasterInfo | null {
+  const row = levelRow(raw, level);
   for (const type of ['Force', 'Tech'] as const) {
-    const known = int(l1[`${type} Powers Known`]);
+    const known = int(row[`${type} Powers Known`]);
     if (known > 0) {
       return {
         type,
         powersKnown: known,
-        points: int(l1[`${type} Points`]),
-        maxPowerLevel: int(l1['Max Power Level']),
+        points: int(row[`${type} Points`]),
+        maxPowerLevel: int(row['Max Power Level']),
       };
     }
   }
   return null;
 }
 
-/** Splits classFeatureText into `### Heading` sections and keeps those available at 1st level. */
-export function parseLevel1Features(raw: RawClass): { name: string; text: string }[] {
+const LEVEL_LINE = /^_\*\*[^*]+:\*\*\s*(.+?)_\s*$/m;
+
+/**
+ * Splits classFeatureText into `### Heading` sections and keeps those with a
+ * level line ("_**Fighter:** 3rd, 7th, and 10th level_"). Sections without
+ * one are the option lists at the end of the class description.
+ */
+export function parseFeatures(raw: RawClass): ClassFeatureDef[] {
   const sections = raw.classFeatureText.split(/\r?\n(?=### )/);
-  const out: { name: string; text: string }[] = [];
+  const out: ClassFeatureDef[] = [];
   for (const sec of sections) {
     const m = sec.match(/^### (.+?)\r?\n([\s\S]*)$/);
     if (!m) continue;
     const [, name, body] = m;
-    const lvl = body.match(/^_\*\*[^*]+:\*\*\s*(.+?)_/m);
-    if (!lvl || !/\b1st\b/.test(lvl[1])) continue;
-    out.push({ name: name.trim(), text: body.replace(/^_\*\*[^*]+:\*\*.*_\s*\r?\n/m, '').trim() });
+    const lvl = body.match(LEVEL_LINE);
+    if (!lvl) continue;
+    const levels = [...lvl[1].matchAll(/(\d+)(?:st|nd|rd|th)/g)].map((x) => Number(x[1]));
+    if (!levels.length) continue;
+    out.push({ name: name.trim(), text: body.replace(LEVEL_LINE, '').trim(), levels });
   }
   return out;
 }
 
-export const CLASSES: ClassDef[] = (classRaw as unknown as RawClass[]).map((raw) => ({
-  id: raw.name,
-  raw,
-  mechanics: CLASS_MECHANICS[raw.name] ?? { tools: [], toolChoices: [] },
-  caster: casterInfo(raw),
-  level1Features: parseLevel1Features(raw),
-}));
+/** Level-1 class features (kept for the Class step). */
+export function parseLevel1Features(raw: RawClass): { name: string; text: string }[] {
+  return parseFeatures(raw)
+    .filter((f) => f.levels.includes(1))
+    .map(({ name, text }) => ({ name, text }));
+}
+
+/** `#### Heading` subsections of a markdown body, as name -> text. */
+export function subsections(text: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const part of text.split(/\r?\n(?=#### )/)) {
+    const m = part.match(/^#### (.+?)\r?\n([\s\S]*)$/);
+    if (m) out[m[1].trim()] = m[2].trim();
+  }
+  return out;
+}
+
+export const CLASSES: ClassDef[] = (classRaw as unknown as RawClass[]).map((raw) => {
+  const features = parseFeatures(raw);
+  return {
+    id: raw.name,
+    raw,
+    mechanics: CLASS_MECHANICS[raw.name] ?? { tools: [], toolChoices: [] },
+    caster: casterAt(raw, 1),
+    features,
+    level1Features: features.filter((f) => f.levels.includes(1)).map(({ name, text }) => ({ name, text })),
+    asiLevels: features.find((f) => f.name === 'Ability Score Improvement')?.levels ?? [],
+  };
+});
+
+/** Average hit points per level after 1st (half the hit die + 1). */
+export const averageHp = (hitDie: number) => hitDie / 2 + 1;
 
 // ---------- Backgrounds ----------
 export interface BackgroundDef {
@@ -141,6 +199,8 @@ export interface FeatDef {
   asiOptions: Ability[] | null;
   /** Skill proficiency granted (expertise if already proficient). */
   skill: string | null;
+  /** The feat says it can be taken more than once. */
+  repeatable: boolean;
 }
 
 function featAsi(raw: RawFeat): Ability[] | null {
@@ -161,6 +221,7 @@ export const FEATS: FeatDef[] = (featRaw as RawFeat[]).map((raw) => ({
   raw,
   asiOptions: featAsi(raw),
   skill: featSkill(raw),
+  repeatable: /more than once|multiple times/i.test(raw.text),
 }));
 
 // ---------- Powers / maneuvers / fighting styles ----------

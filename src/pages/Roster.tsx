@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
 import { derive, validate } from '../rules';
 import { href, navigate } from '../router';
-import { exportCharacter, useStore } from '../store';
+import { exportCharacter, setLevel, useStore } from '../store';
+import { MAX_LEVEL } from '../model/character';
 import { Badge } from '../components/shared/Badges';
 
 export default function Roster() {
@@ -63,7 +64,7 @@ export default function Roster() {
                     {errors ? <Badge tone="warn">{errors} to do</Badge> : <Badge tone="ok">Complete</Badge>}
                   </div>
                   <div className="text-sm text-muted">
-                    Level 1 {[d.species?.id, d.cls?.id].filter(Boolean).join(' ') || 'character'}
+                    Level {c.level} {[d.species?.id, d.cls?.id].filter(Boolean).join(' ') || 'character'}
                     {d.background && ` · ${d.background.id}`}
                   </div>
                   <div className="mt-1 text-xs text-muted">Updated {new Date(c.updatedAt).toLocaleString()}</div>
@@ -72,6 +73,17 @@ export default function Roster() {
                   <a className="btn" href={href.build(id)}>
                     Edit
                   </a>
+                  {d.cls && c.level < MAX_LEVEL && (
+                    <button
+                      className="btn"
+                      onClick={() => {
+                        setLevel(id, c.level + 1);
+                        navigate(href.build(id, 'levels'));
+                      }}
+                    >
+                      Level up
+                    </button>
+                  )}
                   <button className="btn" onClick={() => duplicate(id)}>
                     Duplicate
                   </button>

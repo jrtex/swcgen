@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { FIGHTING_STYLES, KNOWN_LANGUAGES, MANEUVERS } from '../../data';
+import { FEATS, FIGHTING_STYLES, KNOWN_LANGUAGES, MANEUVERS } from '../../data';
 import { useStore } from '../../store';
-import { picks, type ChoiceSlot } from '../../rules';
+import { checkFeatPrereq, picks, type ChoiceSlot } from '../../rules';
 import { useCharacter } from '../../store/useCharacter';
 import { Badge } from './Badges';
 import RichText from './RichText';
@@ -203,15 +203,64 @@ export function slotToggle(values: string[], id: string, max: number) {
 /** Renders the right editor for a slot (except powers, handled by PowersStep). */
 export default function SlotEditor({ slot }: { slot: ChoiceSlot }) {
   if ((slot.kind === 'tool' || slot.kind === 'weapon' || slot.kind === 'language') && !slot.options) return <TextSlot slot={slot} />;
-  if (slot.kind === 'fightingStyle' || slot.kind === 'maneuver') return <DescribedSlot slot={slot} />;
+  if (slot.kind === 'fightingStyle' || slot.kind === 'maneuver' || slot.kind === 'option') return <DescribedSlot slot={slot} />;
+  if (slot.kind === 'feat') return <FeatSlot slot={slot} />;
   return <ChipSlot slot={slot} />;
+}
+
+/** Feat taken at an ASI level. Feats whose checkable prerequisites aren't met are hidden. */
+function FeatSlot({ slot }: { slot: ChoiceSlot }) {
+  const { c, d, setChoice } = useCharacter();
+  const includeExpanded = useIncludeExpanded();
+  const values = picks(c, slot.id);
+  const owned = new Set(d.feats.map((f) => f.feat.id));
+  const options = FEATS.filter((f) => {
+    if (values.includes(f.id)) return true;
+    if (!includeExpanded && f.raw.contentType !== 'Core') return false;
+    if (owned.has(f.id) && !f.repeatable) return false;
+    return !checkFeatPrereq(f.raw.prerequisite, d).hard;
+  }).map((f) => {
+    const { problem } = checkFeatPrereq(f.raw.prerequisite, d, f.id);
+    return {
+      id: f.id,
+      title: f.id,
+      body: f.raw.text,
+      meta: f.raw.prerequisite ? `Prerequisite: ${f.raw.prerequisite}` : undefined,
+      badges: [
+        ...(problem ? [{ text: 'Prereq', tone: 'warn' as const, title: problem }] : []),
+        ...(f.asiOptions ? [{ text: '+1 ASI', tone: 'muted' as const }] : []),
+        ...(f.raw.contentType !== 'Core' ? [{ text: 'EC', tone: 'muted' as const }] : []),
+      ],
+    };
+  });
+  return (
+    <div>
+      <SlotHeader slot={slot} n={values.length} />
+      <RichOptionList
+        options={options}
+        selected={values}
+        max={1}
+        onToggle={(id) => setChoice(slot.id, toggle(values, id, 1))}
+        searchPlaceholder="Search feats…"
+        emptyText="No feats available."
+      />
+      <p className="mt-1 text-xs text-muted">
+        Feats you don't qualify for (level, ability scores, casting, type, size or a required feat) are hidden.
+      </p>
+    </div>
+  );
 }
 
 function DescribedSlot({ slot }: { slot: ChoiceSlot }) {
   const { c, setChoice } = useCharacter();
   const includeExpanded = useIncludeExpanded();
   const values = picks(c, slot.id);
-  const source = slot.kind === 'fightingStyle' ? fightingStyleOptions() : maneuverOptions();
+  const source =
+    slot.kind === 'option'
+      ? (slot.options ?? []).map((o) => ({ id: o, title: o, body: slot.descriptions?.[o] ?? '', expandedContent: false }))
+      : slot.kind === 'fightingStyle'
+        ? fightingStyleOptions()
+        : maneuverOptions();
   const options = source.filter((o) => includeExpanded || !o.expandedContent || values.includes(o.id));
   return (
     <div>
@@ -222,6 +271,7 @@ function DescribedSlot({ slot }: { slot: ChoiceSlot }) {
         max={slot.count}
         onToggle={(id) => setChoice(slot.id, toggle(values, id, slot.count))}
         searchPlaceholder={`Search ${slot.label.toLowerCase()}…`}
+        emptyText={slot.kind === 'option' ? 'Nothing to choose from yet.' : undefined}
       />
     </div>
   );

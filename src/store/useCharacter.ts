@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo } from 'react';
-import type { Character } from '../model/character';
+import { clampLevel, type Character } from '../model/character';
 import type { Ability } from '../model/types';
 import { derive, validate, issuesByStep, SLOT, type Derived, type Issue, type StepId } from '../rules';
 import { useStore } from '.';
@@ -15,6 +15,8 @@ export interface CharacterCtx {
   setBackground: (id: string | null) => void;
   setFeat: (id: string | null) => void;
   setScore: (a: Ability, v: number | null) => void;
+  /** Sets the level (1–20). Choices above the new level are kept but ignored. */
+  setLevel: (n: number) => void;
   setDetail: (k: keyof Character['details'], v: string) => void;
 }
 
@@ -39,7 +41,8 @@ export function useCharacterState(id: string): CharacterCtx | null {
       byStep: issuesByStep(issues),
       setChoice: (slotId, values) =>
         up((c) => {
-          let choices = { ...c.choices, [slotId]: values };
+          // Changing a slot resets the slots that depend on it (ids nested under `<slotId>.`).
+          let choices = { ...without(c.choices, `${slotId}.`), [slotId]: values };
           // Changing the species ASI variant resets its picks.
           if (slotId === SLOT.speciesAsiVariant) choices = { ...without(choices, 'species.asi.'), [slotId]: values };
           return { ...c, choices };
@@ -51,6 +54,7 @@ export function useCharacterState(id: string): CharacterCtx | null {
       setBackground: (bid) =>
         up((c) => (c.backgroundId === bid ? c : { ...c, backgroundId: bid, choices: without(c.choices, 'background.') })),
       setFeat: (fid) => up((c) => (c.featId === fid ? c : { ...c, featId: fid, choices: without(c.choices, 'feat.') })),
+      setLevel: (n) => up((c) => ({ ...c, level: clampLevel(n) })),
       setScore: (a, v) => up((c) => ({ ...c, baseScores: { ...c.baseScores, [a]: v } })),
       setDetail: (k, v) => up((c) => ({ ...c, details: { ...c.details, [k]: v } })),
     };

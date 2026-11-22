@@ -1,6 +1,12 @@
 import { ABILITIES, type Ability } from './types';
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
+
+export const MIN_LEVEL = 1;
+export const MAX_LEVEL = 20;
+
+export const clampLevel = (n: unknown): number =>
+  typeof n === 'number' && Number.isFinite(n) ? Math.min(MAX_LEVEL, Math.max(MIN_LEVEL, Math.trunc(n))) : MIN_LEVEL;
 
 /**
  * A character stores only the player's *choices*. Everything shown on the
@@ -9,13 +15,16 @@ export const SCHEMA_VERSION = 1;
  * `choices` is keyed by choice-slot id (see src/rules/slots.ts). Each value is
  * the list of picked option ids (skill names, ability names, power names,
  * free-text entries, ...).
+ *
+ * Choices for levels above `level` are kept but ignored, so lowering and
+ * raising the level again restores them.
  */
 export interface Character {
   id: string;
   schemaVersion: number;
   createdAt: string;
   updatedAt: string;
-  level: 1;
+  level: number;
   speciesId: string | null;
   classId: string | null;
   backgroundId: string | null;
@@ -84,7 +93,10 @@ export function createCharacter(): Character {
 export function parseCharacter(input: unknown): Character {
   if (!input || typeof input !== 'object') throw new Error('Not a character object');
   const o = input as Partial<Character>;
-  if (o.schemaVersion !== SCHEMA_VERSION) throw new Error(`Unsupported schemaVersion: ${String(o.schemaVersion)}`);
+  // v1 characters were all level 1; v2 adds leveling.
+  if (o.schemaVersion !== 1 && o.schemaVersion !== SCHEMA_VERSION) {
+    throw new Error(`Unsupported schemaVersion: ${String(o.schemaVersion)}`);
+  }
   const base = createCharacter();
   const str = (v: unknown) => (typeof v === 'string' ? v : null);
   const scores = { ...base.baseScores };
@@ -110,6 +122,7 @@ export function parseCharacter(input: unknown): Character {
     id: str(o.id) ?? base.id,
     createdAt: str(o.createdAt) ?? base.createdAt,
     updatedAt: str(o.updatedAt) ?? base.updatedAt,
+    level: o.schemaVersion === 1 ? 1 : clampLevel(o.level),
     speciesId: str(o.speciesId),
     classId: str(o.classId),
     backgroundId: str(o.backgroundId),

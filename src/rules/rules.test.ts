@@ -4,7 +4,7 @@ import { BACKGROUNDS, CLASSES, FEATS, SPECIES, getPower, parseSkillChoice } from
 import { SPECIES_MECHANICS } from '../data/overlay/species';
 import { BACKGROUND_MECHANICS } from '../data/overlay/backgrounds';
 import { CLASS_MECHANICS } from '../data/overlay/classes';
-import { SLOT, derive, featPrereqProblem, validate } from '.';
+import { SLOT, checkFeatPrereq, derive, featPrereqProblem, proficiencyBonus, slugify, validate } from '.';
 
 function build(patch: Partial<Character> & { scores?: number[] }): Character {
   const c = createCharacter();
@@ -330,5 +330,202 @@ describe('core species mechanics', () => {
     expect(featPrereqProblem('Type droid', human)).toMatch(/creature type droid/);
     expect(featPrereqProblem('Type beast or humanoid', human)).toBeNull();
     expect(featPrereqProblem('Type humanoid', droid)).toMatch(/humanoid/);
+  });
+});
+
+describe('leveling', () => {
+  const fighter = (level: number, extra: Record<string, string[]> = {}) =>
+    build({
+      level,
+      speciesId: 'Human',
+      classId: 'Fighter',
+      backgroundId: 'Soldier',
+      featId: 'Brawny',
+      scores: [15, 12, 14, 8, 13, 10],
+      choices: {
+        [SLOT.classSkills]: ['Athletics', 'Perception'],
+        [SLOT.fightingStyle]: ['Defense Style'],
+        [SLOT.bgSkills]: ['Persuasion', 'Piloting'],
+        [SLOT.bgTool(0)]: ['Sabacc deck'],
+        [SLOT.bgLanguages]: ['Galactic Basic'],
+        [SLOT.featAbility]: ['Strength'],
+        ...extra,
+      },
+    });
+  const errors = (c: Character) => validate(c, derive(c)).filter((i) => i.severity === 'error');
+
+  it('migrates v1 characters and clamps levels on import', () => {
+    const v1 = { ...createCharacter(), schemaVersion: 1, level: 7 };
+    expect(parseCharacter(v1)).toMatchObject({ schemaVersion: 2, level: 1 });
+    const v2 = { ...createCharacter(), level: 25 };
+    expect(parseCharacter(v2).level).toBe(20);
+    expect(parseCharacter({ ...v2, level: 'x' }).level).toBe(1);
+  });
+
+  it('proficiency bonus by level', () => {
+    expect([1, 4, 5, 8, 9, 12, 13, 16, 17, 20].map(proficiencyBonus)).toEqual([2, 2, 3, 3, 4, 4, 5, 5, 6, 6]);
+    expect(derive(fighter(9)).proficiencyBonus).toBe(4);
+  });
+
+  it('every class parses leveled features and ASI levels', () => {
+    for (const cls of CLASSES) {
+      expect(cls.asiLevels.length, cls.id).toBeGreaterThanOrEqual(5);
+      expect(cls.asiLevels, cls.id).toContain(19);
+      expect(Math.max(...cls.features.flatMap((f) => f.levels)), cls.id).toBe(20);
+    }
+    expect(CLASSES.find((c) => c.id === 'Fighter')!.asiLevels).toEqual([4, 6, 8, 12, 14, 16, 19]);
+  });
+
+  it('every overlay level grant resolves', () => {
+    for (const cls of CLASSES) {
+      for (const g of cls.mechanics.levels ?? []) {
+        if (g.kind === 'featureOption' || g.kind === 'abilityIncrease' || g.kind === 'signaturePower') {
+          expect(cls.features.find((f) => f.name === g.feature && f.levels.includes(g.level)), `${cls.id}: ${g.feature}`).toBeDefined();
+        }
+        if (g.kind === 'featureOption') {
+          const slot = derive(build({ classId: cls.id, level: 20 })).slots.find((s) => s.id === SLOT.levelGrant(g.level, slugify(g.feature)));
+          expect(slot?.options?.length, `${cls.id}: ${g.feature}`).toBeGreaterThanOrEqual(2);
+        }
+      }
+    }
+  });
+
+  it('hit points: average by default, rolled when entered', () => {
+    // Level 1: 10 + CON 2. Each later level: 6 (average d10) + 2.
+    expect(derive(fighter(1)).hp).toBe(12);
+    expect(derive(fighter(5)).hp).toBe(12 + 4 * 8);
+    const rolled = fighter(3, { [SLOT.levelHp(2)]: ['rolled', '10'] });
+    expect(derive(rolled).hp).toBe(12 + 12 + 8);
+    const missing = fighter(3, { [SLOT.levelHp(2)]: ['rolled'] });
+    expect(derive(missing).hp).toBeNull();
+    expect(errors(missing).some((i) => i.message.includes('Level 2: enter your hit die roll'))).toBe(true);
+    const bad = fighter(3, { [SLOT.levelHp(2)]: ['rolled', '11'] });
+    expect(errors(bad).some((i) => i.message.includes('1 to 10'))).toBe(true);
+  });
+
+  it('species toughness adds HP every level', () => {
+    const name = Object.entries(SPECIES_MECHANICS).find(([, m]) => m.hpPerLevel)![0];
+    const c = build({ speciesId: name, classId: 'Fighter', level: 4, scores: [10, 10, 10, 10, 10, 10] });
+    expect(derive(c).hp).toBe(10 + 3 * 6 + 4);
+  });
+
+  it('ASI: +2 to one ability, +1 to two, or a feat', () => {
+    expect(errors(fighter(4)).some((i) => i.message.startsWith('Ability Score Improvement'))).toBe(true);
+    const plus2 = fighter(4, { [SLOT.levelAsi(4)]: ['plus2'], [SLOT.levelAsiAbility(4)]: ['Strength'] });
+    expect(derive(plus2).abilities.Strength.total).toBe(18); // 15 + 1 (Brawny) + 2
+    const plus1 = fighter(4, { [SLOT.levelAsi(4)]: ['plus1x2'], [SLOT.levelAsiAbility(4)]: ['Dexterity', 'Wisdom'] });
+    expect(derive(plus1).abilities.Dexterity.bonus).toBe(derive(fighter(4)).abilities.Dexterity.bonus + 1);
+    expect(errors(plus1).filter((i) => i.step === 'levels')).toEqual([]);
+    const feat = fighter(4, { [SLOT.levelAsi(4)]: ['feat'], [SLOT.levelFeat(4)]: ['Alert'] });
+    const fd = derive(feat);
+    expect(fd.feats.map((f) => f.feat.id)).toEqual(['Brawny', 'Alert']);
+    expect(fd.features.some((f) => f.name === 'Alert' && f.source === 'Feat (level 4)')).toBe(true);
+  });
+
+  it('caps abilities at 20 and warns about wasted increases', () => {
+    // STR 15 + 1 (Brawny) + 2 + 2 + 2 = 22 -> capped at 20.
+    const c = fighter(8, {
+      [SLOT.levelAsi(4)]: ['plus2'],
+      [SLOT.levelAsiAbility(4)]: ['Strength'],
+      [SLOT.levelAsi(6)]: ['plus2'],
+      [SLOT.levelAsiAbility(6)]: ['Strength'],
+      [SLOT.levelAsi(8)]: ['plus2'],
+      [SLOT.levelAsiAbility(8)]: ['Strength'],
+    });
+    const d = derive(c);
+    expect(d.abilities.Strength.total).toBe(20);
+    expect(d.abilities.Strength.overflow).toBe(2);
+    expect(validate(c, d).some((i) => i.severity === 'warning' && i.message.startsWith("Strength can't go above 20"))).toBe(true);
+  });
+
+  it('rejects duplicate feats and unmet feat prerequisites', () => {
+    const dup = fighter(4, { [SLOT.levelAsi(4)]: ['feat'], [SLOT.levelFeat(4)]: ['Brawny'] });
+    expect(errors(dup).some((i) => i.message.includes("already have Brawny"))).toBe(true);
+    const high = FEATS.find((f) => f.raw.prerequisite?.startsWith('12th level'))!;
+    const early = fighter(4, { [SLOT.levelAsi(4)]: ['feat'], [SLOT.levelFeat(4)]: [high.id] });
+    expect(errors(early).some((i) => i.message.includes('Requires 12th level'))).toBe(true);
+  });
+
+  it('checks feat prerequisites by level, feat and any-of abilities', () => {
+    const d1 = derive(fighter(1));
+    const d4 = derive(fighter(4));
+    expect(checkFeatPrereq('4th level', d1)).toEqual({ problem: 'Requires 4th level', hard: true });
+    expect(checkFeatPrereq('4th level', d4).problem).toBeNull();
+    expect(checkFeatPrereq('4th level, Brawny feat', d4).problem).toBeNull();
+    expect(checkFeatPrereq('4th level, Lucky feat', d4)).toMatchObject({ hard: true, problem: 'Requires the Lucky feat' });
+    expect(checkFeatPrereq('4th level; Dexterity, Intelligence, Wisdom, or Charisma 13', d4).problem).toBeNull();
+    expect(checkFeatPrereq('4th level; Dexterity, Intelligence, or Charisma 13', d4).hard).toBe(true);
+    expect(checkFeatPrereq('4th level, the ability to cast force or tech powers', d4).problem).toMatch(/casting/);
+    expect(checkFeatPrereq('Something odd', d4)).toMatchObject({ hard: false, problem: 'Check prerequisite: Something odd' });
+  });
+
+  it('lowering the level keeps but ignores higher choices', () => {
+    const c4 = fighter(4, { [SLOT.levelAsi(4)]: ['plus2'], [SLOT.levelAsiAbility(4)]: ['Dexterity'] });
+    const c3 = { ...c4, level: 3 };
+    const d3 = derive(c3);
+    expect(d3.slots.some((s) => s.id === SLOT.levelAsi(4))).toBe(false);
+    expect(d3.abilities.Dexterity.total).toBe(derive(fighter(3)).abilities.Dexterity.total);
+    expect(errors(c3).some((i) => i.step === 'levels')).toBe(false);
+    expect(derive({ ...c3, level: 4 }).abilities.Dexterity.total).toBe(derive(c4).abilities.Dexterity.total);
+  });
+
+  it('maneuver and power pools grow with level', () => {
+    const count = (c: Character, id: string) => derive(c).slots.find((s) => s.id === id)?.count;
+    expect(count(fighter(1), SLOT.maneuvers)).toBeUndefined();
+    expect(count(fighter(2), SLOT.maneuvers)).toBe(1);
+    expect(count(fighter(20), SLOT.maneuvers)).toBe(12);
+    expect(derive(fighter(20)).superiority!.dice).toBe('6d12');
+    const consular = (level: number) => build({ speciesId: 'Human', classId: 'Consular', level });
+    expect(count(consular(1), SLOT.powers)).toBe(9);
+    expect(count(consular(20), SLOT.powers)).toBe(40);
+    const opts = derive(consular(20)).slots.find((s) => s.id === SLOT.powers)!.options!;
+    expect(opts.some((n) => getPower(n)!.level === 9)).toBe(true);
+    expect(derive(consular(5)).casting!.maxPowerLevel).toBe(3);
+    // Scouts start techcasting at level 2.
+    const scout = (level: number) => build({ speciesId: 'Human', classId: 'Scout', level });
+    expect(derive(scout(1)).casting).toBeNull();
+    expect(derive(scout(2)).casting).toMatchObject({ type: 'Tech', powersKnown: 4 });
+  });
+
+  it('later-level class grants: saves, speed, fighting style, expertise', () => {
+    const monk = (level: number) => build({ speciesId: 'Human', classId: 'Monk', level });
+    expect(derive(monk(13)).saves.Charisma.proficient).toBe(false);
+    expect(derive(monk(14)).saves.Charisma.proficient).toBe(true);
+    expect(derive(monk(3)).speed).toBe(40);
+    expect(derive(build({ speciesId: 'Human', classId: 'Operative', level: 15 })).saves.Wisdom.proficient).toBe(true);
+    const scout2 = derive(build({ speciesId: 'Human', classId: 'Scout', level: 2 }));
+    expect(scout2.slots.find((s) => s.kind === 'fightingStyle')).toMatchObject({ step: 'levels', level: 2 });
+    const scout6 = derive(build({ speciesId: 'Human', classId: 'Scout', level: 6 }));
+    expect(scout6.slots.find((s) => s.id === SLOT.levelGrant(6, 'expertise'))).toMatchObject({ count: 2, distinctGroup: 'expertise' });
+    const guardian = derive(build({ classId: 'Guardian' }));
+    expect(guardian.slots.find((s) => s.label === 'Channel the Force')).toMatchObject({ step: 'class', options: ['Cause Harm', 'Lend Aid'] });
+  });
+
+  it('capstones raise the ability maximum', () => {
+    const c = fighter(20, { [SLOT.levelGrant(20, 'master-of-combat.ability')]: ['Strength'] });
+    const d = derive(c);
+    expect(d.abilities.Constitution.max).toBe(22);
+    expect(d.abilities.Strength.max).toBe(22);
+    expect(d.abilities.Dexterity.max).toBe(20);
+    expect(d.abilities.Constitution.bonus).toBe(derive(fighter(19)).abilities.Constitution.bonus + 2);
+  });
+
+  it('Consular Bendu affinity adds both WIS and CHA to force points', () => {
+    const c = build({
+      speciesId: 'Human',
+      classId: 'Consular',
+      level: 3,
+      scores: [10, 10, 10, 10, 14, 16],
+      choices: { [SLOT.levelGrant(3, 'force-affinity')]: ['Bendu'] },
+    });
+    const base = 12; // Consular level-3 force points
+    expect(derive(c).casting!.points).toBe(base + 2 + 3);
+    expect(derive({ ...c, choices: {} }).casting!.points).toBe(base + 3);
+  });
+
+  it('class resources show the current class-table row', () => {
+    const d = derive(build({ classId: 'Operative', level: 5 }));
+    expect(d.classResources).toContainEqual({ label: 'Sneak Attack', value: '3d6' });
+    expect(derive(build({ classId: 'Consular', level: 5 })).classResources.some((r) => r.label === 'Force Points')).toBe(false);
   });
 });

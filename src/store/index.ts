@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import { createCharacter, newId, parseCharacter, type Character } from '../model/character';
+import { clampLevel, createCharacter, newId, parseCharacter, type Character } from '../model/character';
 
 export type Theme = 'dark' | 'light';
 
@@ -92,12 +92,27 @@ export const useStore = create<State>()(
     }),
     {
       name: 'swcgen',
-      version: 1,
+      version: 2,
       storage: safeStorage,
+      migrate: (persisted, version) => {
+        const s = persisted as Pick<State, 'characters' | 'order' | 'settings'>;
+        if (version < 2 && s?.characters) {
+          // v1 -> v2: characters gain a numeric level (all were level 1).
+          for (const [id, c] of Object.entries(s.characters)) {
+            s.characters[id] = { ...c, schemaVersion: 2, level: 1 };
+          }
+        }
+        return s as State;
+      },
       partialize: (s) => ({ characters: s.characters, order: s.order, settings: s.settings }),
     },
   ),
 );
+
+/** Sets a character's level (clamped to 1–20); other choices are kept. */
+export function setLevel(id: string, level: number) {
+  useStore.getState().update(id, (c) => ({ ...c, level: clampLevel(level) }));
+}
 
 export function exportCharacter(c: Character) {
   const blob = new Blob([JSON.stringify(c, null, 2)], { type: 'application/json' });
