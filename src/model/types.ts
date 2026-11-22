@@ -116,6 +116,19 @@ export interface RawFightingStyle {
   contentType: ContentType;
 }
 
+export interface RawArchetype {
+  name: string;
+  className: string;
+  /** Markdown: intro, then `### Feature` sections with level lines. */
+  text: string;
+  text2: string | null;
+  /** Level -> class-table-style columns (casting archetypes only). */
+  leveledTable: Record<string, { key: string; value: string }[]> | null;
+  casterRatio: number;
+  casterType: 'Force' | 'Tech' | 'None';
+  contentType: ContentType;
+}
+
 export interface RawFightingMastery {
   name: string;
   text: string;

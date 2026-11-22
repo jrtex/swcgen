@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createCharacter, parseCharacter, type Character } from '../model/character';
-import { BACKGROUNDS, CLASSES, FEATS, SPECIES, getPower, parseSkillChoice } from '../data';
+import { ARCHETYPES, BACKGROUNDS, CLASSES, FEATS, LIGHTSABER_FORMS, SPECIES, availableOptions, getPower, parseSkillChoice } from '../data';
+import { ARCHETYPE_MECHANICS } from '../data/overlay/archetypes';
 import { SPECIES_MECHANICS } from '../data/overlay/species';
 import { BACKGROUND_MECHANICS } from '../data/overlay/backgrounds';
 import { CLASS_MECHANICS } from '../data/overlay/classes';
@@ -643,5 +644,136 @@ describe('class options', () => {
     expect(slot(2).count).toBe(2);
     expect(slot(7).count).toBe(5);
     expect(slot(7).options!.every((n) => getPower(n)!.forceAlignment === 'Universal' && getPower(n)!.level <= 2)).toBe(true);
+  });
+});
+
+describe('archetypes', () => {
+  const at = (classId: string, level: number, archetype: string | null, choices: Record<string, string[]> = {}, speciesId = 'Human') =>
+    build({ speciesId, classId, level, choices: { ...(archetype ? { [SLOT.archetype]: [archetype] } : {}), ...choices } });
+  const errors = (c: Character) => validate(c, derive(c)).filter((i) => i.severity === 'error');
+  const slot = (c: Character, id: string) => derive(c).slots.find((s) => s.id === id);
+
+  it('40 core archetypes, 4 per class, each with an overlay entry and level-3 features', () => {
+    expect(ARCHETYPES.length).toBe(40);
+    for (const cls of CLASSES) expect(ARCHETYPES.filter((a) => a.className === cls.id).length, cls.id).toBe(4);
+    for (const a of ARCHETYPES) {
+      expect(ARCHETYPE_MECHANICS[a.id], a.id).toBeDefined();
+      expect(a.features.some((f) => f.levels[0] === 3), a.id).toBe(true);
+      expect(a.intro.length, a.id).toBeGreaterThan(20);
+    }
+    expect(Object.keys(ARCHETYPE_MECHANICS).sort()).toEqual(ARCHETYPES.map((a) => a.id).sort());
+  });
+
+  it('every overlay grant matches a feature at that level', () => {
+    for (const a of ARCHETYPES) {
+      for (const g of a.mechanics.grants) {
+        if (g.kind === 'proficiencies') continue;
+        // Grants are at a level the feature lists, or later (e.g. "choose another at 6th level" in the text).
+        const f = a.features.find((x) => x.name === g.feature);
+        expect(f, `${a.id}: ${g.feature}`).toBeDefined();
+        expect(f!.levels[0], `${a.id}: ${g.feature}`).toBeLessThanOrEqual(g.level);
+        if (!f!.levels.includes(g.level)) expect(f!.text, `${a.id}: ${g.feature}`).toMatch(new RegExp(`\\b${g.level}th\\b`));
+        if (g.kind === 'lightsaberForm') for (const form of g.forms) expect(LIGHTSABER_FORMS.some((x) => x.name === form), form).toBe(true);
+      }
+    }
+  });
+
+  it('archetype is chosen at level 3 and ignored below it', () => {
+    expect(slot(at('Fighter', 2, null), SLOT.archetype)).toBeUndefined();
+    expect(slot(at('Fighter', 3, null), SLOT.archetype)).toMatchObject({ step: 'levels', level: 3, count: 1 });
+    expect(slot(at('Fighter', 3, null), SLOT.archetype)!.options).toHaveLength(4);
+    expect(errors(at('Fighter', 3, null)).some((i) => i.slotId === SLOT.archetype)).toBe(true);
+    expect(derive(at('Fighter', 2, 'Blademaster Specialist')).archetype).toBeNull();
+    expect(derive(at('Fighter', 3, 'Consular Tradition')).archetype).toBeNull();
+    expect(SLOT.archetypeGrant('form').startsWith(`${SLOT.archetype}.`)).toBe(true);
+  });
+
+  it('archetype features join the feature list by level', () => {
+    const names = (level: number) => derive(at('Fighter', level, 'Shield Specialist')).features.filter((f) => f.source === 'Shield Specialist').map((f) => f.name);
+    expect(names(3)).toEqual(['Techcasting', 'Stay in Formation']);
+    expect(names(7)).toContain('Rallying Cry');
+  });
+
+  it('casting archetypes use their own table', () => {
+    expect(derive(at('Fighter', 3, 'Shield Specialist')).casting).toMatchObject({ type: 'Tech', powersKnown: 3, maxPowerLevel: 1 });
+    expect(slot(at('Fighter', 3, 'Shield Specialist'), SLOT.powers)!.count).toBe(3);
+    expect(derive(at('Berserker', 3, 'Marauder Approach')).casting!.type).toBe('Force');
+    expect(derive(at('Operative', 7, 'Beguiler Practice')).casting!.type).toBe('Force');
+    expect(derive(at('Fighter', 3, 'Assault Specialist')).casting).toBeNull();
+  });
+
+  it('droids cannot take forcecasting archetypes', () => {
+    const c = at('Berserker', 3, 'Marauder Approach', {}, 'Droid, Class III');
+    expect(errors(c).some((i) => i.slotId === SLOT.archetype && i.message.includes('forcecasting'))).toBe(true);
+  });
+
+  it('Tactical Specialist maneuvers and dice come from its table', () => {
+    const d = derive(at('Fighter', 7, 'Tactical Specialist'));
+    expect(d.slots.find((s) => s.id === SLOT.maneuvers)!.count).toBe(9);
+    expect(d.superiority!.dice).toMatch(/^6d/);
+    expect(slot(at('Fighter', 9, 'Tactical Specialist'), SLOT.archetypeGrant('versatile.maneuvers'))!.count).toBe(4);
+  });
+
+  it('Blademaster Unarmored Defense adds an AC option', () => {
+    const c = build({ speciesId: 'Human', classId: 'Fighter', level: 3, scores: [16, 14, 10, 10, 10, 10], choices: { [SLOT.archetype]: ['Blademaster Specialist'] } });
+    expect(derive(c).ac.value).toBe(10 + 2 + 3);
+  });
+
+  it('proficiency grants, including Crimson Order heavy armor', () => {
+    expect(derive(at('Engineer', 3, 'Armormech Engineering')).armor).toEqual(expect.arrayContaining(['Heavy armor']));
+    expect(derive(at('Engineer', 3, 'Armormech Engineering')).tools).toContain("Armormech's implements");
+    const monk = (choices: Record<string, string[]>) => derive(at('Monk', 3, 'Crimson Order', choices)).armor;
+    expect(monk({})).toEqual(['Light armor', 'Medium armor']);
+    expect(monk({ [SLOT.classOptions]: ['Vow of the Sentry', 'Vow of Freedom'] })).toContain('Heavy armor');
+  });
+
+  it('archetype choices: skills, forms, feature options, capstones', () => {
+    const gambler = at('Scholar', 3, 'Gambler Pursuit', { [SLOT.archetypeGrant('skill.skill')]: ['Insight'] });
+    expect(derive(gambler).skills.find((s) => s.name === 'Insight')).toMatchObject({ proficient: true, sources: ['Gambler Pursuit'] });
+    expect(slot(gambler, SLOT.archetypeGrant('skill.skill'))!.options).toEqual(['Insight', 'Deception', 'Persuasion', 'Sleight of Hand']);
+
+    const shien = (form: string) => at('Guardian', 7, 'Shien/Djem So Form', { [SLOT.archetypeGrant('form')]: [form] });
+    expect(slot(shien('Shien Form'), SLOT.archetypeGrant('negotiations.skill'))!.options).toEqual(['Intimidation', 'Persuasion']);
+    expect(slot(shien('Djem So Form'), SLOT.archetypeGrant('negotiations.skill'))).toBeUndefined();
+
+    expect(derive(at('Guardian', 3, 'Makashi Form')).features.some((f) => f.name === 'Makashi Form' && f.source === 'Lightsaber form')).toBe(true);
+
+    expect(slot(at('Scout', 3, 'Hunter Technique'), SLOT.archetypeGrant("hunter-s-prey"))!.options).toEqual([
+      'Colossus Slayer',
+      'Giant Killer',
+      'Horde Breaker',
+    ]);
+
+    const soresu = derive(at('Guardian', 20, 'Soresu Form', { [SLOT.archetypeGrant('master-of-resilience.ability')]: ['Wisdom'] }));
+    expect(soresu.abilities.Constitution.max).toBe(22);
+    expect(soresu.abilities.Wisdom.max).toBe(22);
+  });
+
+  it('changing archetype resets its choices via nesting', () => {
+    const c = at('Guardian', 3, 'Shien/Djem So Form', { [SLOT.archetypeGrant('form')]: ['Shien Form'] });
+    expect(Object.keys(c.choices).filter((k) => k.startsWith(`${SLOT.archetype}.`))).toEqual([SLOT.archetypeGrant('form')]);
+  });
+
+  it('archetype option lists join the class pool', () => {
+    const scholar = derive(at('Scholar', 5, 'Gambler Pursuit'));
+    const opts = scholar.slots.find((s) => s.id === SLOT.classOptions)!.options!;
+    expect(opts).toContain('Academic Memory');
+    expect(opts).toContain('Ace Up Your Sleeve');
+    expect(derive(at('Scholar', 5, 'Physician Pursuit')).slots.find((s) => s.id === SLOT.classOptions)!.options).not.toContain('Ace Up Your Sleeve');
+
+    const eng = at('Engineer', 3, 'Armormech Engineering');
+    const pool = slot(eng, SLOT.classOptions)!;
+    expect(pool.label).toBe('Armormech Modifications');
+    expect(pool.count).toBeGreaterThan(0);
+    expect(slot(at('Engineer', 3, 'Unstable Engineering'), SLOT.classOptions)).toBeUndefined();
+    const arm = availableOptions(CLASSES.find((c) => c.id === 'Engineer')!, derive(eng).archetype);
+    expect(arm.find((o) => o.name === 'Advanced Power Fist')).toMatchObject({ minLevel: 11, requires: ['Prototype Power Fist'] });
+    expect(arm.find((o) => o.name === 'Accelerated Movement')!.requires).toEqual([]); // "Armor" is the item, not an option
+  });
+
+  it('option requirements are enforced; item-type prerequisites are not', () => {
+    const eng = (mods: string[]) => at('Engineer', 13, 'Armormech Engineering', { [SLOT.classOptions]: mods });
+    expect(errors(eng(['Advanced Power Fist'])).some((i) => i.message.startsWith('Advanced Power Fist requires Prototype Power Fist'))).toBe(true);
+    expect(errors(eng(['Accelerated Movement'])).some((i) => i.message.startsWith('Accelerated Movement requires'))).toBe(false);
   });
 });

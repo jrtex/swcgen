@@ -22,11 +22,12 @@ const ENDPOINTS: Record<string, string[] | undefined> = {
   fightingStyle: undefined,
   fightingMastery: ['name', 'text', 'contentType', 'contentSource'],
   lightsaberForm: ['name', 'description', 'contentType', 'contentSource'],
+  archetype: ['name', 'className', 'text', 'text2', 'leveledTable', 'casterRatio', 'casterType', 'contentType', 'contentSource'],
   skills: ['name', 'baseAttribute'],
 };
 
-// Only core species/backgrounds are ever enabled; keep the bundle small.
-const CORE_ONLY = new Set(['species', 'background']);
+// Only core species/backgrounds/archetypes are ever enabled; keep the bundle small.
+const CORE_ONLY = new Set(['species', 'background', 'archetype']);
 
 function clean(rec: Record<string, unknown>, keep?: string[]) {
   const out: Record<string, unknown> = {};

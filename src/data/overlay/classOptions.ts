@@ -7,9 +7,12 @@ import type { Ability } from '../../model/types';
 export type OptionChoice =
   | { kind: 'fightingStyle' }
   | { kind: 'fightingMastery' }
-  | { kind: 'lightsaberForm' }
-  /** Proficiency in `count` skills of your choice. */
-  | { kind: 'skill'; count: number }
+  /** A lightsaber form (from `from`, or any form). */
+  | { kind: 'lightsaberForm'; from?: string[] }
+  /** Proficiency in `count` skills of your choice (from `from`, or any skill). */
+  | { kind: 'skill'; count: number; from?: string[] }
+  /** Tool proficiencies (free text). */
+  | { kind: 'tool'; count: number; label: string }
   /** "A skill and a tool, or two tools." */
   | { kind: 'skillAndToolOrTwoTools' }
   | { kind: 'language'; count: number }

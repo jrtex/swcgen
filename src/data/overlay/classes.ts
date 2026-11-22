@@ -82,6 +82,8 @@ export const CLASS_MECHANICS: Record<string, ClassMechanics> = {
     ],
   },
   Engineer: {
+    // The Engineer has no class option list; its archetypes' modifications fill this pool.
+    optionList: { heading: 'Modifications', column: 'Modification Slots' },
     tools: ["Tinker's implements"],
     toolChoices: ['Engineer: tool of your choice'],
     levels: [

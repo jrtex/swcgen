@@ -1,9 +1,13 @@
 import type { Character } from '../model/character';
 import { ABILITIES, type Ability, type RawManeuver, type RawPower, type RawFightingStyle } from '../model/types';
 import {
+  LIGHTSABER_FORMS,
   SKILLS,
   averageHp,
-  casterAt,
+  availableOptions,
+  casterFor,
+  columnAt,
+  columnNumber,
   getBackground,
   getClass,
   getFeat,
@@ -13,13 +17,14 @@ import {
   getSpecies,
   levelColumn,
   levelRow,
+  type ArchetypeDef,
   type BackgroundDef,
   type ClassDef,
   type FeatDef,
   type Species,
 } from '../data';
 import { hiddenTraits } from '../data/overlay/species';
-import { SLOT, baseSlots, classOptionInstances, hpChoice, picks, proficiencyBonus, slugify, type ChoiceSlot } from './slots';
+import { SLOT, archetypeOf, baseSlots, classOptionInstances, hpChoice, picks, proficiencyBonus, slugify, type ChoiceSlot } from './slots';
 import { OPTION_MECHANICS, type OptionMechanics } from '../data/overlay/classOptions';
 
 export const ABILITY_MAX = 20;
@@ -98,6 +103,7 @@ export interface Derived {
   level: number;
   species: Species | null;
   cls: ClassDef | null;
+  archetype: ArchetypeDef | null;
   background: BackgroundDef | null;
   feat: FeatDef | null;
   /** All feats: the level-1 feat plus any taken at ASI levels. */
@@ -166,6 +172,9 @@ export function derive(c: Character): Derived {
   const slots = baseSlots(c);
   const level = c.level;
   const grants = (cls?.mechanics.levels ?? []).filter((g) => g.level <= level);
+  const archetype = archetypeOf(c);
+  const archGrants = (archetype?.mechanics.grants ?? []).filter((g) => g.level <= level);
+  const proficiencyGrants = archGrants.flatMap((g) => (g.kind === 'proficiencies' ? [g] : []));
 
   // Class options taken (Fighter Strategies, ...) and their static effects.
   const optionInstances = cls ? classOptionInstances(c, cls) : [];
@@ -184,7 +193,7 @@ export function derive(c: Character): Derived {
   if (sm) {
     for (const [a, n] of Object.entries(sm.asiFixed)) bonus[a as Ability] += n ?? 0;
   }
-  for (const g of grants) {
+  for (const g of [...grants, ...archGrants]) {
     if (g.kind !== 'abilityIncrease') continue;
     for (const [a, n] of Object.entries(g.fixed)) {
       bonus[a as Ability] += n ?? 0;
@@ -249,19 +258,26 @@ export function derive(c: Character): Derived {
     ...(sm?.tools ?? []),
     ...(cls?.mechanics.tools ?? []),
     ...(background?.mechanics?.tools ?? []),
+    ...proficiencyGrants.flatMap((g) => g.tools ?? []),
     ...slots.filter((s) => s.kind === 'tool').flatMap((s) => filled(c, s.id)),
   ]);
   const weapons = uniq([
     ...(cls?.raw.weaponProficiencies ?? []),
     ...(sm?.weapons ?? []),
     ...optionMechs.flatMap((o) => o.weapons ?? []),
+    ...proficiencyGrants.flatMap((g) => g.weapons ?? []),
     ...slots.filter((s) => s.kind === 'weapon').flatMap((s) => filled(c, s.id)),
   ]);
-  const armor = uniq(
-    [...(cls?.raw.armorProficiencies ?? []), ...(sm?.armor ?? []), ...optionMechs.flatMap((o) => o.armor ?? [])].filter(
-      (a) => a.toLowerCase() !== 'none',
-    ),
+  let armorList = [...(cls?.raw.armorProficiencies ?? []), ...(sm?.armor ?? []), ...optionMechs.flatMap((o) => o.armor ?? [])].filter(
+    (a) => a.toLowerCase() !== 'none',
   );
+  for (const g of proficiencyGrants) {
+    const has = (a: string) => armorList.some((x) => x.toLowerCase() === a.toLowerCase());
+    // e.g. Crimson Armaments: light and medium armor, or heavy armor if you already have both.
+    if (g.armorIfProficient && (g.armor ?? []).every(has)) armorList = [...armorList, ...g.armorIfProficient];
+    else armorList = [...armorList, ...(g.armor ?? [])];
+  }
+  const armor = uniq(armorList);
   const languages = uniq([
     ...(sm?.languages ?? []),
     ...(background?.mechanics?.languages ?? []),
@@ -342,6 +358,11 @@ export function derive(c: Character): Derived {
   if (sm?.naturalArmor) {
     acOptions.push({ value: sm.naturalArmor.base + m('Dexterity'), label: `${sm.naturalArmor.label} (${sm.naturalArmor.base} + DEX)` });
   }
+  for (const g of archGrants) {
+    if (g.kind !== 'unarmoredDefense') continue;
+    const best = g.abilities.reduce((b, a) => (m(a) > m(b) ? a : b));
+    acOptions.push({ value: 10 + m('Dexterity') + m(best), label: `${g.feature} (10 + DEX + ${best.slice(0, 3).toUpperCase()})` });
+  }
   const ud = cls?.mechanics.unarmoredDefense;
   if (ud) {
     const best = ud.abilities.reduce((b, a) => (m(a) > m(b) ? a : b));
@@ -357,7 +378,7 @@ export function derive(c: Character): Derived {
 
   // ---- Casting ----
   let casting: Casting | null = null;
-  const caster = cls ? casterAt(cls.raw, level) : null;
+  const caster = cls ? casterFor(cls, archetype, level) : null;
   if (caster) {
     const { type, points, powersKnown, maxPowerLevel } = caster;
     if (type === 'Force') {
@@ -389,11 +410,11 @@ export function derive(c: Character): Derived {
   }
 
   let superiority: Derived['superiority'] = null;
-  if (cls && levelColumn(cls.raw, level, 'Maneuvers Known') > 0) {
-    const row = levelRow(cls.raw, level);
+  if (cls && columnNumber(cls, archetype, level, 'Maneuvers Known') > 0) {
+    const col = (k: string) => columnAt(cls, archetype, level, k);
     const best = (as: Ability[]) => Math.max(...as.map(m));
     superiority = {
-      dice: `${row['Superiority Dice Quantity'] ?? '?'}${row['Superiority Dice Size'] ?? ''}`,
+      dice: `${col('Superiority Dice Quantity') ?? '?'}${col('Superiority Dice Size') ?? ''}`,
       dcs: [
         { label: 'Physical (STR/DEX/CON)', dc: 8 + pb + best(['Strength', 'Dexterity', 'Constitution']) },
         { label: 'Mental (INT/WIS/CHA)', dc: 8 + pb + best(['Intelligence', 'Wisdom', 'Charisma']) },
@@ -428,6 +449,14 @@ export function derive(c: Character): Derived {
   cls?.features
     .filter((f) => f.levels[0] <= level)
     .forEach((f) => features.push({ source: cls.id, name: f.name, text: f.text }));
+  archetype?.features
+    .filter((f) => f.levels[0] <= level)
+    .forEach((f) => features.push({ source: archetype.id, name: f.name, text: f.text }));
+  for (const g of archGrants) {
+    if (g.kind !== 'lightsaberForm' || g.forms.length !== 1) continue;
+    const form = LIGHTSABER_FORMS.find((f) => f.name === g.forms[0]);
+    if (form) features.push({ source: 'Lightsaber form', name: form.name, text: form.description });
+  }
   if (background) {
     features.push({ source: background.id, name: background.raw.featureName, text: background.raw.featureText });
   }
@@ -436,7 +465,7 @@ export function derive(c: Character): Derived {
   }
   // Class options, with a summary of the choices made for each.
   for (const inst of optionInstances) {
-    const opt = cls!.options.find((o) => o.name === inst.name)!;
+    const opt = availableOptions(cls!, archetype).find((o) => o.name === inst.name)!;
     const chosen = slots
       .filter((s) => s.parent === inst.key)
       .map((s) => {
@@ -445,7 +474,7 @@ export function derive(c: Character): Derived {
       })
       .filter(Boolean);
     features.push({
-      source: cls!.mechanics.optionList!.heading,
+      source: slots.find((s) => s.id === SLOT.classOptions)?.label ?? cls!.mechanics.optionList!.heading,
       name: inst.k > 0 ? `${inst.name} (${inst.k + 1})` : inst.name,
       text: [opt.text, ...chosen].join('\n\n'),
     });
@@ -482,6 +511,7 @@ export function derive(c: Character): Derived {
     level,
     species,
     cls,
+    archetype,
     background,
     feat,
     feats,

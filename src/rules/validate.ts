@@ -1,6 +1,6 @@
 import type { Character } from '../model/character';
 import { ABILITIES, type Ability } from '../model/types';
-import { getFeat, getManeuver, getPower, type ClassDef, type Species } from '../data';
+import { availableOptions, getFeat, getManeuver, getPower, type ClassDef, type Species } from '../data';
 import type { Derived } from './derive';
 import { SLOT, STEPS, hpChoice, picks, type StepId } from './slots';
 
@@ -130,6 +130,10 @@ export function validate(c: Character, d: Derived): Issue[] {
   if (!d.cls) err('class', 'Choose a class.');
   const conflict = speciesClassConflict(d.species, d.cls);
   if (conflict) err('class', `${conflict}. Choose a different class or species.`);
+  const archType = d.archetype?.raw.casterType;
+  if (d.species && d.archetype && (archType === 'Force' || archType === 'Tech') && d.species.mechanics?.forbiddenCasters.includes(archType)) {
+    err('levels', `${d.species.id} can't take ${archType.toLowerCase()}casting archetypes like ${d.archetype.id}.`, SLOT.archetype);
+  }
   if (!d.background) err('background', 'Choose a background.');
   else if (!d.background.enabled) err('background', `${d.background.id} is not supported yet.`);
   if (!d.feat) err('feat', 'Choose a feat.');
@@ -227,8 +231,9 @@ export function validate(c: Character, d: Derived): Issue[] {
   // ---- Class option prerequisites (level and other options) ----
   if (d.cls) {
     const taken = picks(c, SLOT.classOptions);
+    const options = availableOptions(d.cls, d.archetype);
     for (const name of new Set(taken)) {
-      const opt = d.cls.options.find((o) => o.name === name);
+      const opt = options.find((o) => o.name === name);
       if (!opt) continue;
       if (opt.minLevel > c.level) err('levels', `${name} requires level ${opt.minLevel}.`, SLOT.classOptions);
       for (const r of opt.requires) {

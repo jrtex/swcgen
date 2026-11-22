@@ -1,4 +1,4 @@
-import { averageHp, casterAt, levelColumn } from '../../data';
+import { availableOptions, averageHp, casterFor, columnNumber } from '../../data';
 import { MAX_LEVEL, MIN_LEVEL } from '../../model/character';
 import { useState } from 'react';
 import { SLOT, hpChoice, picks, proficiencyBonus, type ChoiceSlot } from '../../rules';
@@ -84,8 +84,8 @@ function PoolNotes({ level }: { level: number }) {
   const { c, d } = useCharacter();
   const cls = d.cls!;
   const notes: { text: string; step: 'powers' | 'class' | null }[] = [];
-  const now = casterAt(cls.raw, level);
-  const before = casterAt(cls.raw, level - 1);
+  const now = casterFor(cls, d.archetype, level);
+  const before = casterFor(cls, d.archetype, level - 1);
   if (now && now.powersKnown > (before?.powersKnown ?? 0)) {
     notes.push({
       text: `${now.type} powers known: ${before?.powersKnown ?? 0} → ${now.powersKnown}${
@@ -96,12 +96,12 @@ function PoolNotes({ level }: { level: number }) {
   }
   const list = cls.mechanics.optionList;
   if (list) {
-    const oNow = levelColumn(cls.raw, level, list.column);
-    const oBefore = levelColumn(cls.raw, level - 1, list.column);
-    if (oNow > oBefore) notes.push({ text: `${list.heading} known: ${oBefore} → ${oNow} (choose above)`, step: null });
+    const oNow = columnNumber(cls, d.archetype, level, list.column);
+    const oBefore = columnNumber(cls, d.archetype, level - 1, list.column);
+    if (oNow > oBefore && availableOptions(cls, d.archetype).length) notes.push({ text: `${list.heading} known: ${oBefore} → ${oNow} (choose above)`, step: null });
   }
-  const mNow = levelColumn(cls.raw, level, 'Maneuvers Known');
-  const mBefore = levelColumn(cls.raw, level - 1, 'Maneuvers Known');
+  const mNow = columnNumber(cls, d.archetype, level, 'Maneuvers Known');
+  const mBefore = columnNumber(cls, d.archetype, level - 1, 'Maneuvers Known');
   if (mNow > mBefore) notes.push({ text: `Maneuvers known: ${mBefore} → ${mNow}`, step: 'class' });
   if (proficiencyBonus(level) > proficiencyBonus(level - 1)) {
     notes.push({ text: `Proficiency bonus: +${proficiencyBonus(level)}`, step: null });
@@ -129,7 +129,10 @@ function PoolNotes({ level }: { level: number }) {
 function LevelSection({ level, slots }: { level: number; slots: ChoiceSlot[] }) {
   const { c, d, issues } = useCharacter();
   const cls = d.cls!;
-  const features = cls.features.filter((f) => f.levels.includes(level));
+  const features = [
+    ...cls.features.filter((f) => f.levels.includes(level)),
+    ...(d.archetype?.features.filter((f) => f.levels.includes(level)).map((f) => ({ ...f, name: `${f.name} (${d.archetype!.id})` })) ?? []),
+  ];
   const errors = issues.filter((i) => i.severity === 'error' && i.slotId?.startsWith(SLOT.level(level))).length;
   return (
     <Collapsible
@@ -168,7 +171,7 @@ function ClassOptions({ slot }: { slot: ChoiceSlot }) {
   const { c, d, setChoice } = useCharacter();
   const [open, setOpen] = useState<string | null>(null);
   const [q, setQ] = useState('');
-  const cls = d.cls!;
+  const options = availableOptions(d.cls!, d.archetype);
   const values = picks(c, slot.id);
   const full = values.length >= slot.count;
   const countOf = (n: string) => values.filter((v) => v === n).length;
@@ -178,12 +181,12 @@ function ClassOptions({ slot }: { slot: ChoiceSlot }) {
     setChoice(slot.id, values.filter((_, j) => j !== i));
   };
   // Hide options whose level or option prerequisites aren't met (unless already taken).
-  const shown = cls.options.filter(
+  const shown = options.filter(
     (o) =>
       (countOf(o.name) > 0 || (o.minLevel <= c.level && o.requires.every((r) => values.includes(r)))) &&
       (!q || o.name.toLowerCase().includes(q.toLowerCase()) || o.text.toLowerCase().includes(q.toLowerCase())),
   );
-  const hidden = cls.options.length - cls.options.filter((o) => o.minLevel <= c.level).length;
+  const hidden = options.length - options.filter((o) => o.minLevel <= c.level).length;
   const subSlots = d.slots.filter((s) => s.parent);
   const parents = [...new Set(subSlots.map((s) => s.parent!))];
   return (

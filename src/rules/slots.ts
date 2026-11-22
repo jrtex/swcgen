@@ -8,15 +8,19 @@ import {
   MANEUVERS,
   POWERS,
   SKILL_NAMES,
-  casterAt,
+  ARCHETYPE_LEVEL,
+  archetypesFor,
+  availableOptions,
+  casterFor,
+  columnNumber,
   getBackground,
   getClass,
   getFeat,
   getPower,
   getSpecies,
-  levelColumn,
   parseSkillExploits,
   subsections,
+  type ArchetypeDef,
   type ClassDef,
 } from '../data';
 import { OPTION_MECHANICS, devotedProgression, type OptionChoice } from '../data/overlay/classOptions';
@@ -119,6 +123,9 @@ export const SLOT = {
   levelFeat: (n: number) => `class.level.${n}.asi.feat`,
   levelFeatAbility: (n: number) => `class.level.${n}.asi.feat.ability`,
   levelGrant: (n: number, key: string) => `class.level.${n}.${key}`,
+  archetype: 'class.archetype',
+  /** Archetype choices are nested under the archetype slot, so changing archetype clears them. */
+  archetypeGrant: (key: string) => `class.archetype.${key}`,
   classOptions: 'class.options',
   /** Sub-choice `key` of the k-th instance of a class option. Not nested under classOptions, so editing the pool keeps them. */
   classOption: (name: string, k: number, key: string) => `class.option.${slugify(name)}.${k}.${key}`,
@@ -139,6 +146,12 @@ export function hpChoice(c: Character, level: number): HpChoice {
 
 export function picks(c: Character, slotId: string): string[] {
   return c.choices[slotId] ?? [];
+}
+
+/** The character's archetype, once they've reached the archetype level and chosen one for their class. */
+export function archetypeOf(c: Character): ArchetypeDef | null {
+  if (c.level < ARCHETYPE_LEVEL) return null;
+  return archetypesFor(c.classId).find((a) => a.id === picks(c, SLOT.archetype)[0]) ?? null;
 }
 
 /**
@@ -251,12 +264,13 @@ export function baseSlots(c: Character): ChoiceSlot[] {
         options: FIGHTING_STYLES.map((f) => f.name),
       });
     }
+    const arch = archetypeOf(c);
     const optionSlots = classOptionSlots(c, cls);
     const extraManeuvers = classOptionInstances(c, cls).reduce(
       (n, { name }) => n + (OPTION_MECHANICS[cls.id]?.[name]?.extraManeuvers ?? 0),
       0,
     );
-    const maneuversKnown = levelColumn(cls.raw, c.level, 'Maneuvers Known') + extraManeuvers;
+    const maneuversKnown = columnNumber(cls, arch, c.level, 'Maneuvers Known') + extraManeuvers;
     if (maneuversKnown > 0) {
       slots.push({
         id: SLOT.maneuvers,
@@ -267,7 +281,7 @@ export function baseSlots(c: Character): ChoiceSlot[] {
         options: MANEUVERS.map((m) => m.name),
       });
     }
-    const caster = casterAt(cls.raw, c.level);
+    const caster = casterFor(cls, arch, c.level);
     if (caster) {
       const { type, powersKnown, maxPowerLevel } = caster;
       slots.push({
@@ -279,7 +293,7 @@ export function baseSlots(c: Character): ChoiceSlot[] {
         options: POWERS.filter((p) => p.powerType === type && p.level <= maxPowerLevel).map((p) => p.name),
       });
     }
-    slots.push(...levelSlots(c), ...optionSlots);
+    slots.push(...levelSlots(c), ...archetypeSlots(c, cls), ...optionSlots);
   }
 
   // ---- Background ----
@@ -462,8 +476,8 @@ export const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-'
 export function classOptionInstances(c: Character, cls: ClassDef): { name: string; k: number; key: string }[] {
   const list = cls.mechanics.optionList;
   if (!list) return [];
-  const count = levelColumn(cls.raw, c.level, list.column);
-  const names = new Set(cls.options.map((o) => o.name));
+  const count = columnNumber(cls, archetypeOf(c), c.level, list.column);
+  const names = new Set(availableOptions(cls, archetypeOf(c)).map((o) => o.name));
   const seen = new Map<string, number>();
   return picks(c, SLOT.classOptions)
     .filter((n) => names.has(n))
@@ -478,38 +492,129 @@ export function classOptionInstances(c: Character, cls: ClassDef): { name: strin
 function classOptionSlots(c: Character, cls: ClassDef): ChoiceSlot[] {
   const list = cls.mechanics.optionList;
   if (!list) return [];
-  const count = levelColumn(cls.raw, c.level, list.column);
-  if (count <= 0) return [];
+  const arch = archetypeOf(c);
+  const count = columnNumber(cls, arch, c.level, list.column);
+  const options = availableOptions(cls, arch);
+  if (count <= 0 || !options.length) return [];
   const mech = OPTION_MECHANICS[cls.id] ?? {};
   const slots: ChoiceSlot[] = [
     {
       id: SLOT.classOptions,
       step: 'levels',
       kind: 'classOption',
-      label: list.heading,
+      label: cls.options.length ? list.heading : (arch?.optionHeading ?? list.heading),
       count,
-      options: cls.options.map((o) => o.name),
-      descriptions: Object.fromEntries(cls.options.map((o) => [o.name, o.text])),
-      repeatable: cls.options.filter((o) => mech[o.name]?.repeatable).map((o) => o.name),
+      options: options.map((o) => o.name),
+      descriptions: Object.fromEntries(options.map((o) => [o.name, o.text])),
+      repeatable: options.filter((o) => mech[o.name]?.repeatable || /multiple times|more than once/i.test(o.text)).map((o) => o.name),
     },
   ];
   for (const inst of classOptionInstances(c, cls)) {
-    const opt = cls.options.find((o) => o.name === inst.name)!;
+    const opt = options.find((o) => o.name === inst.name)!;
     for (const choice of mech[inst.name]?.choices ?? []) {
-      slots.push(...optionChoiceSlots(c, inst, opt.text, choice));
+      slots.push(
+        ...choiceSlots(c, { parent: inst.key, source: inst.name, id: (key) => SLOT.classOption(inst.name, inst.k, key) }, opt.text, choice),
+      );
     }
   }
   return slots;
 }
 
-function optionChoiceSlots(
-  c: Character,
-  inst: { name: string; k: number; key: string },
-  text: string,
-  choice: OptionChoice,
-): ChoiceSlot[] {
-  const base = { step: 'levels' as const, parent: inst.key, source: inst.name };
-  const id = (key: string) => SLOT.classOption(inst.name, inst.k, key);
+/** Slots for the archetype pick and its grants (levels 3..c.level). */
+function archetypeSlots(c: Character, cls: ClassDef): ChoiceSlot[] {
+  if (c.level < ARCHETYPE_LEVEL) return [];
+  const archetypes = archetypesFor(cls.id);
+  const slots: ChoiceSlot[] = [
+    {
+      id: SLOT.archetype,
+      step: 'levels',
+      kind: 'option',
+      label: `${cls.id} archetype`,
+      count: 1,
+      level: ARCHETYPE_LEVEL,
+      options: archetypes.map((a) => a.id),
+      descriptions: Object.fromEntries(archetypes.map((a) => [a.id, a.intro])),
+    },
+  ];
+  const arch = archetypeOf(c);
+  if (!arch) return slots;
+  for (const g of arch.mechanics.grants) {
+    if (g.level > c.level) continue;
+    const n = g.level;
+    const ctx = (key: string) => ({ level: n, source: arch.id, id: (k: string) => SLOT.archetypeGrant(`${key}.${k}`) });
+    switch (g.kind) {
+      case 'choice': {
+        if (g.when && !picks(c, SLOT.archetypeGrant(g.when.key)).includes(g.when.value)) break;
+        const feature = arch.features.find((f) => f.name === g.feature);
+        slots.push(...choiceSlots(c, ctx(g.key), feature?.text ?? '', g.choice).map((s) => ({ ...s, label: `${g.feature}: ${s.label}` })));
+        break;
+      }
+      case 'featureOption': {
+        const feature = arch.features.find((f) => f.name === g.feature);
+        const descriptions = subsections(feature?.text ?? '');
+        slots.push({
+          id: SLOT.archetypeGrant(slugify(g.feature)),
+          step: 'levels',
+          kind: 'option',
+          label: g.feature,
+          count: g.count,
+          level: n,
+          source: arch.id,
+          options: Object.keys(descriptions),
+          descriptions,
+        });
+        break;
+      }
+      case 'lightsaberForm':
+        if (g.forms.length > 1) {
+          const forms = LIGHTSABER_FORMS.filter((f) => g.forms.includes(f.name));
+          slots.push({
+            id: SLOT.archetypeGrant('form'),
+            step: 'levels',
+            kind: 'option',
+            label: `${g.feature}: lightsaber form`,
+            count: 1,
+            level: n,
+            source: arch.id,
+            options: forms.map((f) => f.name),
+            descriptions: Object.fromEntries(forms.map((f) => [f.name, f.description])),
+          });
+        }
+        break;
+      case 'abilityIncrease':
+        if (g.choice) {
+          slots.push({
+            id: SLOT.archetypeGrant(`${slugify(g.feature)}.ability`),
+            step: 'levels',
+            kind: 'ability',
+            label: `${g.feature}: +${g.choice.amount} ability`,
+            count: 1,
+            amount: g.choice.amount,
+            level: n,
+            options: g.choice.from,
+            raisesMax: true,
+          });
+        }
+        break;
+      default:
+        break;
+    }
+  }
+  return slots;
+}
+
+interface ChoiceCtx {
+  /** Slot id for a sub-key of this choice. */
+  id: (key: string) => string;
+  parent?: string;
+  source?: string;
+  level?: number;
+}
+
+/** Slots for one OptionChoice (used by class options and archetype features). */
+function choiceSlots(c: Character, ctx: ChoiceCtx, text: string, choice: OptionChoice): ChoiceSlot[] {
+  const base = { step: 'levels' as const, parent: ctx.parent, source: ctx.source, level: ctx.level };
+  const id = ctx.id;
   switch (choice.kind) {
     case 'fightingStyle':
       return [{ ...base, id: id('style'), kind: 'fightingStyle', label: 'Fighting Style', count: 1, options: FIGHTING_STYLES.map((f) => f.name) }];
@@ -525,7 +630,8 @@ function optionChoiceSlots(
           descriptions: Object.fromEntries(FIGHTING_MASTERIES.map((f) => [f.name, f.text])),
         },
       ];
-    case 'lightsaberForm':
+    case 'lightsaberForm': {
+      const forms = LIGHTSABER_FORMS.filter((f) => !choice.from || choice.from.includes(f.name));
       return [
         {
           ...base,
@@ -533,14 +639,25 @@ function optionChoiceSlots(
           kind: 'option',
           label: 'Lightsaber form',
           count: 1,
-          options: LIGHTSABER_FORMS.map((f) => f.name),
-          descriptions: Object.fromEntries(LIGHTSABER_FORMS.map((f) => [f.name, f.description])),
+          options: forms.map((f) => f.name),
+          descriptions: Object.fromEntries(forms.map((f) => [f.name, f.description])),
         },
       ];
+    }
     case 'skill':
       return [
-        { ...base, id: id('skill'), kind: 'skill', label: 'Skill proficiency', count: choice.count, options: SKILL_NAMES, distinctGroup: 'skills' },
+        {
+          ...base,
+          id: id('skill'),
+          kind: 'skill',
+          label: 'Skill proficiency',
+          count: choice.count,
+          options: choice.from ?? SKILL_NAMES,
+          distinctGroup: 'skills',
+        },
       ];
+    case 'tool':
+      return [{ ...base, id: id('tools'), kind: 'tool', label: choice.label, count: choice.count }];
     case 'skillAndToolOrTwoTools': {
       const modeId = id('mode');
       const out: ChoiceSlot[] = [
@@ -584,7 +701,7 @@ function optionChoiceSlots(
           count: 1,
           options: powers.map((p) => p.name),
           descriptions: Object.fromEntries(powers.map((p) => [p.name, p.description])),
-          distinctGroup: `power.${slugify(inst.name)}`,
+          distinctGroup: `power.${id('')}`,
         },
       ];
     }

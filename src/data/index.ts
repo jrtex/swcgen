@@ -7,10 +7,12 @@ import maneuverRaw from './raw/maneuvers.json';
 import fightingStyleRaw from './raw/fightingStyle.json';
 import fightingMasteryRaw from './raw/fightingMastery.json';
 import lightsaberFormRaw from './raw/lightsaberForm.json';
+import archetypeRaw from './raw/archetype.json';
 import skillRaw from './raw/skills.json';
 import {
   ABILITIES,
   type Ability,
+  type RawArchetype,
   type RawBackground,
   type RawClass,
   type RawFeat,
@@ -25,6 +27,7 @@ import {
 import { SPECIES_MECHANICS, type SpeciesMechanics } from './overlay/species';
 import { CLASS_MECHANICS, type ClassMechanics } from './overlay/classes';
 import { BACKGROUND_MECHANICS, type BackgroundMechanics } from './overlay/backgrounds';
+import { ARCHETYPE_MECHANICS, type ArchetypeMechanics } from './overlay/archetypes';
 
 // ---------- Skills ----------
 export const SKILLS = skillRaw as RawSkill[];
@@ -82,7 +85,11 @@ export interface ClassOptionDef {
   prerequisite: string | null;
   /** Minimum class level from the prerequisite (1 if none). */
   minLevel: number;
-  /** Other options of the same list required by the prerequisite. */
+  /**
+   * Other prerequisite parts. Those naming another option of the list are
+   * enforced (see availableOptions); others (e.g. "Armor" on a modification)
+   * are informational.
+   */
   requires: string[];
 }
 
@@ -103,7 +110,10 @@ export function levelColumn(raw: RawClass, level: number, column: string): numbe
 
 /** Casting at a given class level, read from the class table. */
 export function casterAt(raw: RawClass, level: number): CasterInfo | null {
-  const row = levelRow(raw, level);
+  return casterFromRow(levelRow(raw, level));
+}
+
+function casterFromRow(row: Record<string, string>): CasterInfo | null {
   for (const type of ['Force', 'Tech'] as const) {
     const known = int(row[`${type} Powers Known`]);
     if (known > 0) {
@@ -128,7 +138,12 @@ const PREREQ_LINE = /^\s*_\*\*Prerequisite:\*\*\s*(.+?)_[ \t]*\r?(?:\n|$)/;
  * one are the option lists at the end of the class description.
  */
 export function parseFeatures(raw: RawClass): ClassFeatureDef[] {
-  const sections = raw.classFeatureText.split(/\r?\n(?=### )/);
+  return parseFeatureSections(raw.classFeatureText);
+}
+
+/** Leveled `### Feature` sections of class or archetype text. */
+export function parseFeatureSections(text: string): ClassFeatureDef[] {
+  const sections = text.split(/\r?\n(?=### )/);
   const out: ClassFeatureDef[] = [];
   for (const sec of sections) {
     const m = sec.match(/^### (.+?)\r?\n([\s\S]*)$/);
@@ -155,12 +170,24 @@ export function parseLevel1Features(raw: RawClass): { name: string; text: string
  * line, whose `####` subsections are the options.
  */
 export function parseOptionList(raw: RawClass, heading: string): ClassOptionDef[] {
-  const sections = raw.classFeatureText.split(/\r?\n(?=### )/);
-  const sec = sections.find((s) => {
-    const m = s.match(/^### (.+?)\r?\n([\s\S]*)$/);
-    return m && m[1].trim() === heading && !LEVEL_LINE.test(m[2]);
-  });
-  if (!sec) return [];
+  return parseOptionSection(raw.classFeatureText, heading)?.options ?? [];
+}
+
+/**
+ * A `### heading` section without a level line whose `####` subsections are
+ * options. Without `heading`, the first such section that has options.
+ */
+export function parseOptionSection(text: string, heading?: string): { heading: string; options: ClassOptionDef[] } | null {
+  for (const sec of text.split(/\r?\n(?=### )/)) {
+    const m = sec.match(/^### (.+?)\r?\n([\s\S]*)$/);
+    if (!m || LEVEL_LINE.test(m[2]) || (heading && m[1].trim() !== heading)) continue;
+    const options = parseOptions(sec);
+    if (options.length) return { heading: m[1].trim(), options };
+  }
+  return null;
+}
+
+function parseOptions(sec: string): ClassOptionDef[] {
   return Object.entries(subsections(sec)).map(([name, body]) => {
     const pre = body.match(PREREQ_LINE);
     const prerequisite = pre ? pre[1].trim() : null;
@@ -208,6 +235,100 @@ export const CLASSES: ClassDef[] = (classRaw as unknown as RawClass[]).map((raw)
     options: CLASS_MECHANICS[raw.name]?.optionList ? parseOptionList(raw, CLASS_MECHANICS[raw.name].optionList!.heading) : [],
   };
 });
+
+// ---------- Archetypes ----------
+export interface ArchetypeDef {
+  id: string;
+  className: string;
+  raw: RawArchetype;
+  /** Flavor text before the first feature. */
+  intro: string;
+  features: ClassFeatureDef[];
+  /** Options this archetype adds to the class option pool (Engineer modifications, Scholar discoveries). */
+  optionHeading: string | null;
+  options: ClassOptionDef[];
+  /** Level -> columns from the archetype's own table (casting, or overrides like Maneuvers Known). */
+  table: Record<number, Record<string, string>>;
+  mechanics: ArchetypeMechanics;
+}
+
+/** The level at which every class chooses its archetype. */
+export const ARCHETYPE_LEVEL = 3;
+
+/** Parses a `##### heading` markdown table whose first column is the level. */
+export function parseLevelTable(text: string, heading: string): Record<number, Record<string, string>> {
+  const at = text.indexOf(`##### ${heading}`);
+  if (at < 0) return {};
+  const lines = text
+    .slice(at)
+    .split(/\r?\n/)
+    .slice(1)
+    .map((l) => l.trim());
+  const start = lines.findIndex((l) => l.includes('|'));
+  if (start < 0) return {};
+  const table: string[] = [];
+  for (const l of lines.slice(start)) {
+    if (!l.includes('|')) break;
+    table.push(l);
+  }
+  const cells = (l: string) => l.replace(/^\||\|$/g, '').split('|').map((x) => x.trim());
+  const cols = cells(table[0]);
+  // The header may or may not include a "Level" cell; rows always start with the level.
+  if (/^level$/i.test(cols[0])) cols.shift();
+  const rows = table.slice(1).filter((l) => !/^\|?\s*:?-/.test(l));
+  const out: Record<number, Record<string, string>> = {};
+  for (const r of rows) {
+    const [lvl, ...vals] = cells(r);
+    const n = int(lvl);
+    if (n) out[n] = Object.fromEntries(cols.map((c, i) => [c, vals[i] ?? '']));
+  }
+  return out;
+}
+
+export const ARCHETYPES: ArchetypeDef[] = (archetypeRaw as unknown as RawArchetype[]).map((raw) => {
+  const mechanics = ARCHETYPE_MECHANICS[raw.name] ?? { grants: [] };
+  const table: Record<number, Record<string, string>> = {};
+  for (const [lvl, cols] of Object.entries(raw.leveledTable ?? {})) {
+    table[Number(lvl)] = Object.fromEntries(cols.map((x) => [x.key, x.value]));
+  }
+  if (mechanics.tableHeading) Object.assign(table, parseLevelTable(raw.text, mechanics.tableHeading));
+  const list = parseOptionSection(raw.text);
+  return {
+    id: raw.name,
+    className: raw.className,
+    raw,
+    intro: raw.text.split(/\r?\n(?=### )/)[0].trim(),
+    features: parseFeatureSections(raw.text),
+    optionHeading: list?.heading ?? null,
+    options: list?.options ?? [],
+    table,
+    mechanics,
+  };
+});
+
+export const archetypesFor = (classId: string | null) => ARCHETYPES.filter((a) => a.className === classId);
+
+/** A class-table column at a level, with the archetype's own table taking precedence. */
+export function columnAt(cls: ClassDef, arch: ArchetypeDef | null, level: number, column: string): string | undefined {
+  return arch?.table[level]?.[column] ?? levelRow(cls.raw, level)[column];
+}
+export const columnNumber = (cls: ClassDef, arch: ArchetypeDef | null, level: number, column: string) =>
+  int(columnAt(cls, arch, level, column));
+
+/** Casting from the class table, or from a casting archetype's table. */
+export function casterFor(cls: ClassDef, arch: ArchetypeDef | null, level: number): CasterInfo | null {
+  return casterAt(cls.raw, level) ?? (arch?.table[level] ? casterFromRow(arch.table[level]) : null);
+}
+
+/**
+ * The option pool for a class and archetype, with `requires` narrowed to
+ * names of other options in the pool (the parts that are enforced).
+ */
+export function availableOptions(cls: ClassDef, arch: ArchetypeDef | null): ClassOptionDef[] {
+  const all = [...cls.options, ...(arch?.options ?? [])];
+  const names = new Set(all.map((o) => o.name));
+  return all.map((o) => ({ ...o, requires: o.requires.filter((r) => names.has(r)) }));
+}
 
 /** Average hit points per level after 1st (half the hit die + 1). */
 export const averageHp = (hitDie: number) => hitDie / 2 + 1;
