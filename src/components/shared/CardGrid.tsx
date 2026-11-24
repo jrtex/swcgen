@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useT } from '../../aliases/useT';
 
 export interface CardItem {
   id: string;
@@ -19,8 +20,9 @@ export default function CardGrid({
   onSelect: (id: string) => void;
   label: string;
 }) {
+  const t = useT();
   return (
-    <div role="radiogroup" aria-label={label} className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+    <div role="radiogroup" aria-label={t(label)} className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((it) => {
         const on = it.id === selected;
         return (
@@ -36,10 +38,10 @@ export default function CardGrid({
             }`}
           >
             <div className="flex items-start justify-between gap-2">
-              <span className={`font-semibold ${on ? 'text-accent' : ''}`}>{it.title}</span>
+              <span className={`font-semibold ${on ? 'text-accent' : ''}`}>{t(it.title)}</span>
               {it.badge}
             </div>
-            {it.subtitle && <div className="mt-1 text-xs text-muted">{it.subtitle}</div>}
+            {it.subtitle && <div className="mt-1 text-xs text-muted">{typeof it.subtitle === 'string' ? t(it.subtitle) : it.subtitle}</div>}
           </button>
         );
       })}

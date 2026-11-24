@@ -17,6 +17,27 @@ Single-class characters only; multiclassing isn't supported.
 
 The finished character is shown as a character sheet that you can print or save as a PDF. Characters are saved in your browser, and you can export or import them as JSON files.
 
+## Using another setting
+
+The rules work for any setting, not just Star Wars. Open **⚙ Setting** in the header to rename SW5e terms, for example **Force → Telekinetic** or **Species → Ancestry**. Each alias is applied everywhere text is shown: labels, the names of species, classes, powers and features, and the rules text.
+
+- Matching ignores case and keeps the original's capitalisation (force → telekinetic, Force → Telekinetic, FORCE → TELEKINETIC).
+- Whole-word aliases also cover plurals ("Droids" → "Constructs"). Turn off **Whole word** for terms that appear inside longer words, like "forcecasting".
+- Longer terms are replaced first, so "Force Points" can have its own alias alongside "Force".
+- **Load example** gives you a starting point; **Export** and **Import** save and share a setting as a JSON file:
+
+```json
+{
+  "name": "Generic",
+  "entries": [
+    { "from": "Force", "to": "Telekinetic", "wholeWord": true },
+    { "from": "forcecasting", "to": "telekinetic casting", "wholeWord": false }
+  ]
+}
+```
+
+Aliases only change what is displayed. Saved and exported characters keep the SW5e names, so you can switch settings or turn aliases off at any time.
+
 ## Running it
 
 Requires [Node.js](https://nodejs.org) 18 or newer.

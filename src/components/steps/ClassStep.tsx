@@ -1,6 +1,7 @@
 import { CLASSES } from '../../data';
 import { speciesClassConflict } from '../../rules';
 import { useCharacter } from '../../store/useCharacter';
+import { useT } from '../../aliases/useT';
 import { Badge } from '../shared/Badges';
 import CardGrid from '../shared/CardGrid';
 import Collapsible from '../shared/Collapsible';
@@ -9,6 +10,7 @@ import { KV, Section, StepIntro, StepIssues, StepSlots } from './common';
 
 export default function ClassStep() {
   const { d, setClass } = useCharacter();
+  const t = useT();
   const cls = d.cls;
   return (
     <div className="space-y-4">
@@ -28,8 +30,8 @@ export default function ClassStep() {
             disabled: conflict !== null && c.id !== cls?.id,
             subtitle: (
               <>
-                {conflict && <div className="mb-1 text-warn">{conflict}</div>}
-                {c.raw.summary}
+                {conflict && <div className="mb-1 text-warn">{t(conflict)}</div>}
+                {t(c.raw.summary)}
                 <div className="mt-1 font-mono">
                   d{c.raw.hitDiceDieType} · {c.raw.primaryAbility}
                 </div>

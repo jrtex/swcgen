@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { SLOT, hpChoice, picks, proficiencyBonus, type ChoiceSlot } from '../../rules';
 import { href } from '../../router';
 import { useCharacter } from '../../store/useCharacter';
+import { useT } from '../../aliases/useT';
 import { Badge } from '../shared/Badges';
 import Collapsible from '../shared/Collapsible';
 import RichText from '../shared/RichText';
@@ -82,6 +83,7 @@ function HpEditor({ level }: { level: number }) {
 /** Reminders for pools that grow at this level but are edited on other steps. */
 function PoolNotes({ level }: { level: number }) {
   const { c, d } = useCharacter();
+  const t = useT();
   const cls = d.cls!;
   const notes: { text: string; step: 'powers' | 'class' | null }[] = [];
   const now = casterFor(cls, d.archetype, level);
@@ -111,7 +113,7 @@ function PoolNotes({ level }: { level: number }) {
     <ul className="space-y-1 text-sm">
       {notes.map((n) => (
         <li key={n.text}>
-          {n.text}
+          {t(n.text)}
           {n.step && (
             <>
               {' · '}
@@ -128,6 +130,7 @@ function PoolNotes({ level }: { level: number }) {
 
 function LevelSection({ level, slots }: { level: number; slots: ChoiceSlot[] }) {
   const { c, d, issues } = useCharacter();
+  const t = useT();
   const cls = d.cls!;
   const features = [
     ...cls.features.filter((f) => f.levels.includes(level)),
@@ -139,7 +142,7 @@ function LevelSection({ level, slots }: { level: number; slots: ChoiceSlot[] }) 
       title={
         <span>
           Level {level}
-          <span className="ml-2 text-xs font-normal text-muted">{features.map((f) => f.name).join(', ')}</span>
+          <span className="ml-2 text-xs font-normal text-muted">{t(features.map((f) => f.name).join(', '))}</span>
         </span>
       }
       defaultOpen={level === c.level}
@@ -169,6 +172,7 @@ function LevelSection({ level, slots }: { level: number; slots: ChoiceSlot[] }) 
 /** The class option pool (Strategies, Exploits, ...) and the sub-choices of each option taken. */
 function ClassOptions({ slot }: { slot: ChoiceSlot }) {
   const { c, d, setChoice } = useCharacter();
+  const t = useT();
   const [open, setOpen] = useState<string | null>(null);
   const [q, setQ] = useState('');
   const options = availableOptions(d.cls!, d.archetype);
@@ -184,7 +188,7 @@ function ClassOptions({ slot }: { slot: ChoiceSlot }) {
   const shown = options.filter(
     (o) =>
       (countOf(o.name) > 0 || (o.minLevel <= c.level && o.requires.every((r) => values.includes(r)))) &&
-      (!q || o.name.toLowerCase().includes(q.toLowerCase()) || o.text.toLowerCase().includes(q.toLowerCase())),
+      (!q || t(o.name).toLowerCase().includes(q.toLowerCase()) || t(o.text).toLowerCase().includes(q.toLowerCase())),
   );
   const hidden = options.length - options.filter((o) => o.minLevel <= c.level).length;
   const subSlots = d.slots.filter((s) => s.parent);
@@ -195,7 +199,7 @@ function ClassOptions({ slot }: { slot: ChoiceSlot }) {
       right={<Badge tone={values.length === slot.count ? 'ok' : 'accent'}>{values.length === slot.count ? 'Done' : `${slot.count - values.length} to choose`}</Badge>}
     >
       <div className="mb-2 flex flex-wrap items-center gap-2">
-        <input className="input max-w-xs" placeholder={`Search ${slot.label.toLowerCase()}…`} value={q} onChange={(e) => setQ(e.target.value)} />
+        <input className="input max-w-xs" placeholder={t(`Search ${slot.label.toLowerCase()}…`)} value={q} onChange={(e) => setQ(e.target.value)} />
         <span className="ml-auto text-xs text-muted">
           {hidden > 0 && `${hidden} need a higher level · `}
           {shown.length} shown
@@ -211,11 +215,11 @@ function ClassOptions({ slot }: { slot: ChoiceSlot }) {
               <div className="flex items-start gap-2 px-3 py-2">
                 {repeatable ? (
                   <span className="flex items-center gap-1">
-                    <button className="btn px-2 py-0.5" disabled={!n} onClick={() => removeOne(o.name)} aria-label={`Remove one ${o.name}`}>
+                    <button className="btn px-2 py-0.5" disabled={!n} onClick={() => removeOne(o.name)} aria-label={t(`Remove one ${o.name}`)}>
                       −
                     </button>
                     <span className="w-4 text-center font-mono text-sm">{n}</span>
-                    <button className="btn px-2 py-0.5" disabled={full} onClick={() => add(o.name)} aria-label={`Take ${o.name}`}>
+                    <button className="btn px-2 py-0.5" disabled={full} onClick={() => add(o.name)} aria-label={t(`Take ${o.name}`)}>
                       +
                     </button>
                   </span>
@@ -226,12 +230,12 @@ function ClassOptions({ slot }: { slot: ChoiceSlot }) {
                     checked={n > 0}
                     disabled={!n && full}
                     onChange={() => (n ? removeOne(o.name) : add(o.name))}
-                    aria-label={o.name}
+                    aria-label={t(o.name)}
                   />
                 )}
                 <button type="button" className="min-w-0 flex-1 text-left" onClick={() => setOpen(isOpen ? null : o.name)}>
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className={`font-medium ${n ? 'text-accent' : ''}`}>{o.name}</span>
+                    <span className={`font-medium ${n ? 'text-accent' : ''}`}>{t(o.name)}</span>
                     {o.prerequisite && <Badge tone="muted">Prereq: {o.prerequisite}</Badge>}
                     {repeatable && <Badge tone="muted">Repeatable</Badge>}
                   </div>
@@ -249,7 +253,7 @@ function ClassOptions({ slot }: { slot: ChoiceSlot }) {
             return (
               <div key={p} className="rounded-md border border-line p-3">
                 <div className="mb-3 font-medium">
-                  {name}
+                  {t(name)}
                   {Number(k) > 1 || countOf(name) > 1 ? ` (${k})` : ''}
                 </div>
                 <div className="space-y-4">

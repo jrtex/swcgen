@@ -5,6 +5,7 @@ import { checkFeatPrereq, picks, type ChoiceSlot } from '../../rules';
 import { useCharacter } from '../../store/useCharacter';
 import { Badge } from './Badges';
 import RichText from './RichText';
+import { useT } from '../../aliases/useT';
 
 /** Values used by *other* slots that this slot must not repeat. */
 function useTaken(slot: ChoiceSlot): Set<string> {
@@ -28,10 +29,11 @@ function useTaken(slot: ChoiceSlot): Set<string> {
 }
 
 function SlotHeader({ slot, n }: { slot: ChoiceSlot; n: number }) {
+  const t = useT();
   const done = n === slot.count;
   return (
     <div className="mb-2 flex items-center justify-between gap-2">
-      <span className="label">{slot.label}</span>
+      <span className="label">{t(slot.label)}</span>
       <Badge tone={done ? 'ok' : n > slot.count ? 'warn' : 'accent'}>
         {n}/{slot.count}
       </Badge>
@@ -49,6 +51,7 @@ export function ChipSlot({ slot }: { slot: ChoiceSlot }) {
   const { c, setChoice } = useCharacter();
   const values = picks(c, slot.id);
   const taken = useTaken(slot);
+  const t = useT();
   return (
     <div>
       <SlotHeader slot={slot} n={values.length} />
@@ -66,7 +69,7 @@ export function ChipSlot({ slot }: { slot: ChoiceSlot }) {
               title={taken.has(o) ? 'Already granted or chosen elsewhere' : undefined}
               onClick={() => setChoice(slot.id, toggle(values, o, slot.count))}
             >
-              {slot.optionLabels?.[o] ?? o}
+              {t(slot.optionLabels?.[o] ?? o)}
             </button>
           );
         })}
@@ -74,7 +77,7 @@ export function ChipSlot({ slot }: { slot: ChoiceSlot }) {
       {/* Invalid leftovers (e.g. after changing class) */}
       {values.filter((v) => !slot.options!.includes(v)).map((v) => (
         <button key={v} className="chip mt-2 border-warn text-warn" onClick={() => setChoice(slot.id, values.filter((x) => x !== v))}>
-          {v} ✕ (invalid)
+          {t(v)} ✕ (invalid)
         </button>
       ))}
     </div>
@@ -86,6 +89,7 @@ export function TextSlot({ slot }: { slot: ChoiceSlot }) {
   const values = picks(c, slot.id);
   const listId = `dl-${slot.kind}`;
   const filledCount = values.filter((v) => v.trim()).length;
+  const t = useT();
   return (
     <div>
       <SlotHeader slot={slot} n={filledCount} />
@@ -96,8 +100,8 @@ export function TextSlot({ slot }: { slot: ChoiceSlot }) {
             className="input"
             value={values[i] ?? ''}
             list={slot.kind === 'language' ? listId : undefined}
-            placeholder={slot.kind === 'language' ? 'Language…' : slot.kind === 'weapon' ? 'e.g. Lightsaber, Blaster rifle' : 'Tool…'}
-            aria-label={`${slot.label} ${i + 1}`}
+            placeholder={slot.kind === 'language' ? 'Language…' : slot.kind === 'weapon' ? t('e.g. Lightsaber, Blaster rifle') : 'Tool…'}
+            aria-label={`${t(slot.label)} ${i + 1}`}
             onChange={(e) => {
               const next = Array.from({ length: slot.count }, (_, j) => values[j] ?? '');
               next[i] = e.target.value;
@@ -148,13 +152,16 @@ export function RichOptionList({
 }) {
   const [q, setQ] = useState('');
   const [open, setOpen] = useState<string | null>(null);
+  const t = useT();
+  // Search what the user sees (aliased names and text).
+  const needle = q.toLowerCase();
   const shown = options.filter(
-    (o) => !q || o.title.toLowerCase().includes(q.toLowerCase()) || o.body.toLowerCase().includes(q.toLowerCase()),
+    (o) => !q || t(o.title).toLowerCase().includes(needle) || t(o.body).toLowerCase().includes(needle),
   );
   return (
     <div>
       <div className="mb-2 flex flex-wrap items-center gap-2">
-        <input className="input max-w-xs" placeholder={searchPlaceholder} value={q} onChange={(e) => setQ(e.target.value)} />
+        <input className="input max-w-xs" placeholder={t(searchPlaceholder)} value={q} onChange={(e) => setQ(e.target.value)} />
         {extraFilters}
         <span className="ml-auto text-xs text-muted">{shown.length} shown</span>
       </div>
@@ -173,18 +180,18 @@ export function RichOptionList({
                   checked={on}
                   disabled={full}
                   onChange={() => onToggle(o.id)}
-                  aria-label={o.title}
+                  aria-label={t(o.title)}
                 />
                 <button type="button" className="min-w-0 flex-1 text-left" onClick={() => setOpen(isOpen ? null : o.id)}>
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className={`font-medium ${on ? 'text-accent' : ''}`}>{o.title}</span>
+                    <span className={`font-medium ${on ? 'text-accent' : ''}`}>{t(o.title)}</span>
                     {o.badges?.map((b, i) => (
                       <Badge key={i} tone={b.tone} title={b.title}>
-                        {b.text}
+                        {t(b.text)}
                       </Badge>
                     ))}
                   </div>
-                  {o.meta && <div className="text-xs text-muted">{o.meta}</div>}
+                  {o.meta && <div className="text-xs text-muted">{t(o.meta)}</div>}
                 </button>
               </div>
               {isOpen && <RichText text={o.body} className="px-9 pb-3" />}

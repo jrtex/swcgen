@@ -1,11 +1,15 @@
+import { useMemo } from 'react';
 import Markdown from 'react-markdown';
+import { useT } from '../../aliases/useT';
 
-/** Renders SW5e API markdown (traits, features, powers). */
+/** Renders SW5e API markdown (traits, features, powers), with setting aliases applied. */
 export default function RichText({ text, className = '' }: { text: string | null | undefined; className?: string }) {
-  if (!text) return null;
+  const t = useT();
+  const body = useMemo(() => (text ? t(text.replace(/\r\n/g, '\n')) : ''), [t, text]);
+  if (!body) return null;
   return (
     <div className={`prose-sw ${className}`}>
-      <Markdown>{text.replace(/\r\n/g, '\n')}</Markdown>
+      <Markdown>{body}</Markdown>
     </div>
   );
 }

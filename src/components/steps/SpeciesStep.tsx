@@ -3,6 +3,7 @@ import { hiddenTraits } from '../../data/overlay/species';
 import { ABILITY_ABBR, type Ability } from '../../model/types';
 import { speciesClassConflict } from '../../rules';
 import { useCharacter } from '../../store/useCharacter';
+import { useT } from '../../aliases/useT';
 import { Badge } from '../shared/Badges';
 import CardGrid from '../shared/CardGrid';
 import Collapsible from '../shared/Collapsible';
@@ -13,6 +14,7 @@ const sorted = [...SPECIES].sort((a, b) => Number(b.enabled) - Number(a.enabled)
 
 export default function SpeciesStep() {
   const { d, setSpecies } = useCharacter();
+  const t = useT();
   const s = d.species;
   const m = s?.mechanics;
   return (
@@ -32,10 +34,10 @@ export default function SpeciesStep() {
               disabled: !sp.enabled || (conflict !== null && sp.id !== s?.id),
               subtitle: (
                 <>
-                  {conflict && <div className="mb-1 text-warn">{conflict}</div>}
+                  {conflict && <div className="mb-1 text-warn">{t(conflict)}</div>}
                   {sp.enabled
                     ? asiSummary(sp.mechanics!.asiFixed, sp.mechanics!.asiVariants.length > 0)
-                    : sp.raw.homeworld}
+                    : t(sp.raw.homeworld)}
                 </>
               ),
               badge: !sp.enabled ? (
@@ -66,20 +68,20 @@ export default function SpeciesStep() {
               {m.armor.length > 0 && <KV k="Armor" v={m.armor.join(', ')} />}
               {m.weapons.length > 0 && <KV k="Weapons" v={m.weapons.join(', ')} />}
               {m.innatePowers.length > 0 && (
-                <KV k="Powers" v={m.innatePowers.map((p) => `${p.name} (${p.usage}, ${p.ability.slice(0, 3).toUpperCase()})`).join(', ')} />
+                <KV k="Powers" v={m.innatePowers.map((p) => `${t(p.name)} (${p.usage}, ${p.ability.slice(0, 3).toUpperCase()})`).join(', ')} />
               )}
               {m.forbiddenCasters.length > 0 && (
-                <KV k="Restriction" v={`Can't take ${m.forbiddenCasters.map((t) => t.toLowerCase()).join('/')}casting classes`} />
+                <KV k="Restriction" v={`Can't take ${m.forbiddenCasters.map((x) => x.toLowerCase()).join('/')}casting classes`} />
               )}
               <KV k="Languages" v={[...m.languages, ...(m.extraLanguages ? [`+${m.extraLanguages} of your choice`] : [])].join(', ')} />
               {s.raw.homeworld && <KV k="Homeworld" v={s.raw.homeworld} />}
             </div>
             <div className="space-y-2">
               {s.raw.traits
-                .filter((t) => !hiddenTraits(m).includes(t.name) || t.name === 'Ability Score Increase')
-                .map((t) => (
-                  <Collapsible key={t.name} title={t.name} defaultOpen={t.name === 'Ability Score Increase'}>
-                    <RichText text={t.description} />
+                .filter((tr) => !hiddenTraits(m).includes(tr.name) || tr.name === 'Ability Score Increase')
+                .map((tr) => (
+                  <Collapsible key={tr.name} title={tr.name} defaultOpen={tr.name === 'Ability Score Increase'}>
+                    <RichText text={tr.description} />
                   </Collapsible>
                 ))}
             </div>

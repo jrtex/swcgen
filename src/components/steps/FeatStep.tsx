@@ -2,12 +2,14 @@ import { useMemo, useState } from 'react';
 import { FEATS } from '../../data';
 import { featPrereqProblem } from '../../rules';
 import { useCharacter } from '../../store/useCharacter';
+import { useT } from '../../aliases/useT';
 import { useIncludeExpanded, RichOptionList } from '../shared/SlotEditor';
 import ExpandedToggle from '../shared/ExpandedToggle';
 import { Section, StepIntro, StepIssues, StepSlots } from './common';
 
 export default function FeatStep() {
   const { d, setFeat } = useCharacter();
+  const t = useT();
   const includeExpanded = useIncludeExpanded();
   const [suggestedOnly, setSuggestedOnly] = useState(false);
   const suggested = useMemo(
@@ -58,7 +60,7 @@ export default function FeatStep() {
             <ExpandedToggle />
             {d.background && (
               <button className="btn" onClick={roll}>
-                🎲 Roll d8 ({d.background.id})
+                🎲 Roll d8 ({t(d.background.id)})
               </button>
             )}
           </div>

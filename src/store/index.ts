@@ -1,12 +1,14 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { clampLevel, createCharacter, newId, parseCharacter, type Character } from '../model/character';
+import { DEFAULT_ALIASES, type AliasPack, type AliasSettings } from '../aliases';
 
 export type Theme = 'dark' | 'light';
 
 interface Settings {
   includeExpanded: boolean;
   theme: Theme;
+  aliases: AliasSettings;
 }
 
 interface State {
@@ -43,7 +45,7 @@ export const useStore = create<State>()(
     (set, get) => ({
       characters: {},
       order: [],
-      settings: { includeExpanded: false, theme: 'dark' },
+      settings: { includeExpanded: false, theme: 'dark', aliases: DEFAULT_ALIASES },
 
       create: () => {
         const c = createCharacter();
@@ -92,7 +94,7 @@ export const useStore = create<State>()(
     }),
     {
       name: 'swcgen',
-      version: 2,
+      version: 3,
       storage: safeStorage,
       migrate: (persisted, version) => {
         const s = persisted as Pick<State, 'characters' | 'order' | 'settings'>;
@@ -101,6 +103,10 @@ export const useStore = create<State>()(
           for (const [id, c] of Object.entries(s.characters)) {
             s.characters[id] = { ...c, schemaVersion: 2, level: 1 };
           }
+        }
+        if (version < 3 && s?.settings) {
+          // v2 -> v3: settings gain setting aliases (off by default).
+          s.settings = { ...s.settings, aliases: s.settings.aliases ?? DEFAULT_ALIASES };
         }
         return s as State;
       },
@@ -121,6 +127,17 @@ export function exportCharacter(c: Character) {
   const slug = (c.details.name || 'character').replace(/[^\w-]+/g, '_').toLowerCase();
   a.href = url;
   a.download = `${slug}.swcgen.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export function exportAliasPack(pack: AliasPack) {
+  const blob = new Blob([JSON.stringify(pack, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const slug = (pack.name || 'setting').replace(/[^\w-]+/g, '_').toLowerCase();
+  a.href = url;
+  a.download = `${slug}.aliases.json`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

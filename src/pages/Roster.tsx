@@ -4,10 +4,12 @@ import { href, navigate } from '../router';
 import { exportCharacter, setLevel, useStore } from '../store';
 import { MAX_LEVEL } from '../model/character';
 import { Badge } from '../components/shared/Badges';
+import { useT } from '../aliases/useT';
 
 export default function Roster() {
   const { characters, order, create, duplicate, remove, importJson } = useStore();
   const fileRef = useRef<HTMLInputElement>(null);
+  const t = useT();
   const [error, setError] = useState<string | null>(null);
 
   const onImport = async (f: File | undefined) => {
@@ -64,8 +66,8 @@ export default function Roster() {
                     {errors ? <Badge tone="warn">{errors} to do</Badge> : <Badge tone="ok">Complete</Badge>}
                   </div>
                   <div className="text-sm text-muted">
-                    Level {c.level} {[d.species?.id, d.cls?.id].filter(Boolean).join(' ') || 'character'}
-                    {d.background && ` · ${d.background.id}`}
+                    Level {c.level} {t([d.species?.id, d.cls?.id].filter(Boolean).join(' ')) || 'character'}
+                    {d.background && ` · ${t(d.background.id)}`}
                   </div>
                   <div className="mt-1 text-xs text-muted">Updated {new Date(c.updatedAt).toLocaleString()}</div>
                 </a>

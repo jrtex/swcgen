@@ -3,6 +3,7 @@ import { POWERS } from '../../data';
 import type { ForceAlignment } from '../../model/types';
 import { SLOT, picks } from '../../rules';
 import { useCharacter } from '../../store/useCharacter';
+import { useT } from '../../aliases/useT';
 import { Badge } from '../shared/Badges';
 import ExpandedToggle from '../shared/ExpandedToggle';
 import { RichOptionList, slotToggle, useIncludeExpanded } from '../shared/SlotEditor';
@@ -17,6 +18,7 @@ const ALIGN_TONE: Record<ForceAlignment, 'accent' | 'warn' | 'muted' | 'ok'> = {
 
 export default function PowersStep() {
   const { c, d, setChoice } = useCharacter();
+  const t = useT();
   const includeExpanded = useIncludeExpanded();
   const [level, setLevel] = useState<string>('all');
   const [align, setAlign] = useState<'all' | ForceAlignment>('all');
@@ -27,9 +29,9 @@ export default function PowersStep() {
       <div className="label mb-1">Known from your species</div>
       {d.speciesPowers.map((sp) => (
         <div key={sp.power.name}>
-          <span className="font-medium text-accent">{sp.power.name}</span>{' '}
+          <span className="font-medium text-accent">{t(sp.power.name)}</span>{' '}
           <span className="text-muted">
-            ({sp.power.powerType}, {sp.usage}, uses {sp.ability}). Doesn't count toward powers known.
+            ({t(sp.power.powerType)}, {sp.usage}, uses {sp.ability}). Doesn't count toward powers known.
           </span>
         </div>
       ))}
@@ -49,7 +51,7 @@ export default function PowersStep() {
       <div className="space-y-4">
         <StepIntro title="Powers" />
         <div className="panel p-4 text-sm text-muted">
-          {d.cls.id}s don't learn force or tech powers at level {c.level}. Nothing to choose here.
+          {t(`${d.cls.id}s don't learn force or tech powers at level ${c.level}. Nothing to choose here.`)}
         </div>
         {speciesNote}
       </div>
@@ -112,7 +114,7 @@ export default function PowersStep() {
                 onClick={() => setChoice(SLOT.powers, selected.filter((x) => x !== n))}
                 title="Remove"
               >
-                {n} ✕
+                {t(n)} ✕
               </button>
             ))}
             {remaining > 0 && <Badge tone="accent">{remaining} left</Badge>}
@@ -136,7 +138,7 @@ export default function PowersStep() {
                 ))}
               </select>
               {type === 'Force' && (
-                <select className="input w-auto" value={align} onChange={(e) => setAlign(e.target.value as typeof align)} aria-label="Alignment">
+                <select className="input w-auto" value={align} onChange={(e) => setAlign(e.target.value as typeof align)} aria-label={t('Alignment')}>
                   <option value="all">All alignments</option>
                   <option value="Light">Light</option>
                   <option value="Dark">Dark</option>

@@ -8,11 +8,13 @@ import { CharacterContext, useCharacterState } from '../store/useCharacter';
 import { Badge, IssueList } from '../components/shared/Badges';
 import RichText from '../components/shared/RichText';
 import NotFound from './NotFound';
+import { useT } from '../aliases/useT';
 
 function Box({ title, children, className = '' }: { title: string; children: ReactNode; className?: string }) {
+  const t = useT();
   return (
     <section className={`panel print-break-avoid p-3 ${className}`}>
-      <h2 className="h-section mb-2 text-xs">{title}</h2>
+      <h2 className="h-section mb-2 text-xs">{t(title)}</h2>
       {children}
     </section>
   );
@@ -32,6 +34,7 @@ const dash = (ok: boolean, v: ReactNode) => (ok ? v : '—');
 
 export default function Sheet({ id }: { id: string }) {
   const ctx = useCharacterState(id);
+  const t = useT();
   if (!ctx) return <NotFound />;
   const { c, d, issues, setLevel } = ctx;
   const ok = d.abilitiesComplete;
@@ -83,9 +86,9 @@ export default function Sheet({ id }: { id: string }) {
           </div>
           <dl className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm sm:grid-cols-4">
             {[
-              ['Class & level', d.cls ? `${d.cls.id} ${c.level}` : '—'],
-              ['Species', d.species?.id ?? '—'],
-              ['Background', d.background?.id ?? '—'],
+              ['Class & level', d.cls ? `${t(d.cls.id)} ${c.level}` : '—'],
+              [t('Species'), t(d.species?.id) || '—'],
+              ['Background', t(d.background?.id) || '—'],
               ['Alignment', c.details.alignment || '—'],
             ].map(([k, v]) => (
               <div key={k}>
@@ -146,7 +149,7 @@ export default function Sheet({ id }: { id: string }) {
                 <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
                   {d.classResources.map((r) => (
                     <div key={r.label}>
-                      <dt className="label text-[10px]">{r.label}</dt>
+                      <dt className="label text-[10px]">{t(r.label)}</dt>
                       <dd className="font-mono">{r.value}</dd>
                     </div>
                   ))}
@@ -170,7 +173,7 @@ export default function Sheet({ id }: { id: string }) {
               <Box title="Skills">
                 <ul className="grid grid-cols-1 gap-x-4 text-sm sm:grid-cols-2">
                   {d.skills.map((s) => (
-                    <li key={s.name} className="flex items-center gap-2" title={s.sources.join(', ')}>
+                    <li key={s.name} className="flex items-center gap-2" title={t(s.sources.join(', '))}>
                       <span
                         className={`h-2 w-2 shrink-0 rounded-full border border-accent ${s.proficient ? 'bg-accent' : ''} ${
                           s.expertise ? 'ring-2 ring-accent/50' : ''
@@ -197,7 +200,7 @@ export default function Sheet({ id }: { id: string }) {
                 ].map(([k, v]) => (
                   <div key={k as string} className="flex gap-2">
                     <dt className="label w-24 shrink-0 pt-0.5">{k}</dt>
-                    <dd>{(v as string[]).join(', ') || '—'}</dd>
+                    <dd>{t((v as string[]).join(', ')) || '—'}</dd>
                   </div>
                 ))}
               </dl>
@@ -207,8 +210,8 @@ export default function Sheet({ id }: { id: string }) {
               <Box title={`${d.casting.type} casting`}>
                 <div className="mb-2 flex flex-wrap gap-x-6 gap-y-1 text-sm">
                   <span>
-                    {d.casting.type} points: <b className="font-mono">{dash(ok, d.casting.points)}</b>{' '}
-                    <span className="text-xs text-muted">({d.casting.pointsFormula})</span>
+                    {t(d.casting.type)} points: <b className="font-mono">{dash(ok, d.casting.points)}</b>{' '}
+                    <span className="text-xs text-muted">({t(d.casting.pointsFormula)})</span>
                   </span>
                   <span>
                     Max power level: <b className="font-mono">{d.casting.maxPowerLevel}</b>
@@ -225,7 +228,7 @@ export default function Sheet({ id }: { id: string }) {
                   <tbody>
                     {d.casting.dcs.map((x) => (
                       <tr key={x.label}>
-                        <td className="pr-4">{x.label}</td>
+                        <td className="pr-4">{t(x.label)}</td>
                         <td className="pr-4 font-mono">{dash(ok, x.dc)}</td>
                         <td className="font-mono">{dash(ok, fmtMod(x.attack))}</td>
                       </tr>
@@ -237,7 +240,7 @@ export default function Sheet({ id }: { id: string }) {
                     <li key={p.name} className="py-1.5">
                       <details>
                         <summary className="cursor-pointer">
-                          <span className="font-medium">{p.name}</span>{' '}
+                          <span className="font-medium">{t(p.name)}</span>{' '}
                           <span className="text-xs text-muted">
                             {p.level === 0 ? 'At-will' : `Lvl ${p.level}`} · {p.castingPeriodText} · {p.range} · {p.duration}
                           </span>{' '}
@@ -259,9 +262,9 @@ export default function Sheet({ id }: { id: string }) {
                     <li key={p.name} className="py-1.5">
                       <details>
                         <summary className="cursor-pointer">
-                          <span className="font-medium">{p.name}</span>{' '}
+                          <span className="font-medium">{t(p.name)}</span>{' '}
                           <span className="text-xs text-muted">
-                            {usage} · {p.powerType} · {p.castingPeriodText} · {p.range} · {ability.slice(0, 3).toUpperCase()} DC{' '}
+                            {usage} · {t(p.powerType)} · {p.castingPeriodText} · {p.range} · {ability.slice(0, 3).toUpperCase()} DC{' '}
                             {dash(ok, dc)}, attack {dash(ok, fmtMod(attack))}
                           </span>
                         </summary>
@@ -277,12 +280,12 @@ export default function Sheet({ id }: { id: string }) {
               <Box title="Maneuvers">
                 <p className="mb-2 text-sm">
                   Superiority dice: <b className="font-mono">{d.superiority.dice}</b> ·{' '}
-                  {d.superiority.dcs.map((x) => `${x.label} DC ${ok ? x.dc : '—'}`).join(' · ')}
+                  {t(d.superiority.dcs.map((x) => `${x.label} DC ${ok ? x.dc : '—'}`).join(' · '))}
                 </p>
                 {d.maneuvers.map((m) => (
                   <details key={m.name} className="text-sm">
                     <summary className="cursor-pointer font-medium">
-                      {m.name} <span className="text-xs text-muted">({m.type})</span>
+                      {t(m.name)} <span className="text-xs text-muted">({t(m.type)})</span>
                     </summary>
                     <RichText text={m.description} />
                   </details>
@@ -295,7 +298,7 @@ export default function Sheet({ id }: { id: string }) {
                 {d.features.map((f) => (
                   <details key={`${f.source}-${f.name}`} className="print-break-avoid text-sm" open={false}>
                     <summary className="cursor-pointer">
-                      <span className="font-medium">{f.name}</span> <span className="text-xs text-muted">· {f.source}</span>
+                      <span className="font-medium">{t(f.name)}</span> <span className="text-xs text-muted">· {t(f.source)}</span>
                     </summary>
                     <RichText text={f.text} />
                   </details>

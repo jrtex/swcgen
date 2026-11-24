@@ -2,6 +2,7 @@ import { ABILITIES, ABILITY_ABBR } from '../../model/types';
 import { fmtMod } from '../../rules';
 import { href } from '../../router';
 import { useCharacter } from '../../store/useCharacter';
+import { useT } from '../../aliases/useT';
 
 function Stat({ label, value }: { label: string; value: string | number | null }) {
   return (
@@ -14,6 +15,7 @@ function Stat({ label, value }: { label: string; value: string | number | null }
 
 export default function SummarySidebar() {
   const { c, d, issues } = useCharacter();
+  const t = useT();
   const errors = issues.filter((i) => i.severity === 'error').length;
   return (
     <aside className="panel space-y-4 p-4">
@@ -21,8 +23,8 @@ export default function SummarySidebar() {
         <div className="label">Character</div>
         <div className="truncate text-lg font-semibold">{c.details.name || 'Unnamed'}</div>
         <div className="text-sm text-muted">
-          Level {c.level} {[d.species?.id, d.cls?.id].filter(Boolean).join(' ') || '—'}
-          {d.background && <> · {d.background.id}</>}
+          Level {c.level} {t([d.species?.id, d.cls?.id].filter(Boolean).join(' ')) || '—'}
+          {d.background && <> · {t(d.background.id)}</>}
         </div>
       </div>
 
@@ -50,9 +52,9 @@ export default function SummarySidebar() {
 
       {d.casting && (
         <div className="text-sm">
-          <div className="label mb-1">{d.casting.type} casting</div>
+          <div className="label mb-1">{t(d.casting.type)} casting</div>
           <div>
-            {d.casting.type} points: <span className="font-mono text-accent">{d.abilitiesComplete ? d.casting.points : '—'}</span>
+            {t(d.casting.type)} points: <span className="font-mono text-accent">{d.abilitiesComplete ? d.casting.points : '—'}</span>
           </div>
           <div>
             Powers: <span className="font-mono">{d.powers.length}/{d.casting.powersKnown}</span>

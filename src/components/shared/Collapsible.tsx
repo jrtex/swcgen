@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { useT } from '../../aliases/useT';
 
 export default function Collapsible({
   title,
@@ -12,6 +13,7 @@ export default function Collapsible({
   right?: ReactNode;
 }) {
   const [open, setOpen] = useState(defaultOpen);
+  const t = useT();
   return (
     <div className="rounded-md border border-line bg-panel2/40">
       <button
@@ -22,7 +24,7 @@ export default function Collapsible({
       >
         <span className="flex items-center gap-2">
           <span className={`text-xs text-muted transition ${open ? 'rotate-90' : ''}`}>▶</span>
-          {title}
+          {typeof title === 'string' ? t(title) : title}
         </span>
         {right}
       </button>

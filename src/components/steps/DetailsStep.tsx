@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { CharacterDetails } from '../../model/character';
 import { useCharacter } from '../../store/useCharacter';
+import { useT } from '../../aliases/useT';
 import Collapsible from '../shared/Collapsible';
 import RichText from '../shared/RichText';
 import { Section, StepIntro, StepIssues } from './common';
@@ -19,23 +20,25 @@ function Field({
   placeholder?: string;
 }) {
   const { c, setDetail } = useCharacter();
+  const t = useT();
   const id = `detail-${k}`;
   return (
     <div>
       <label htmlFor={id} className="label mb-1 block">
-        {label}
+        {t(label)}
       </label>
       {multiline ? (
         <textarea id={id} className="input min-h-[5rem]" value={c.details[k]} placeholder={placeholder} onChange={(e) => setDetail(k, e.target.value)} />
       ) : (
         <input id={id} className="input" value={c.details[k]} placeholder={placeholder} onChange={(e) => setDetail(k, e.target.value)} />
       )}
-      {hint && <div className="mt-1 text-xs text-muted">{hint}</div>}
+      {hint && <div className="mt-1 text-xs text-muted">{typeof hint === 'string' ? t(hint) : hint}</div>}
     </div>
   );
 }
 
 function RollTable({ title, rows }: { title: string; rows: { roll: number; name: string | null; description: string | null }[] }) {
+  const t = useT();
   if (!rows?.length) return null;
   return (
     <Collapsible title={title}>
@@ -44,8 +47,8 @@ function RollTable({ title, rows }: { title: string; rows: { roll: number; name:
           <li key={r.roll} className="flex gap-2">
             <span className="w-5 shrink-0 font-mono text-muted">{r.roll}</span>
             <span>
-              {r.name && <strong>{r.name}. </strong>}
-              {r.description}
+              {r.name && <strong>{t(r.name)}. </strong>}
+              {t(r.description)}
             </span>
           </li>
         ))}
@@ -56,6 +59,7 @@ function RollTable({ title, rows }: { title: string; rows: { roll: number; name:
 
 export default function DetailsStep() {
   const { d } = useCharacter();
+  const t = useT();
   const sp = d.species?.raw;
   const bg = d.background?.raw;
   return (
@@ -79,7 +83,7 @@ export default function DetailsStep() {
           </div>
           {bg && (
             <div className="space-y-2">
-              <div className="label">{bg.name} suggestions</div>
+              <div className="label">{t(bg.name)} suggestions</div>
               {bg.suggestedCharacteristics && <RichText text={bg.suggestedCharacteristics} className="text-muted" />}
               <RollTable title="Personality traits (d8)" rows={bg.personalityTraitOptions} />
               <RollTable title="Ideals (d6)" rows={bg.idealOptions} />
@@ -107,7 +111,7 @@ export default function DetailsStep() {
           <Field k="hair" label="Hair" hint={sp?.hairColorOptions ?? undefined} />
           <Field k="eyes" label="Eyes" hint={sp?.eyeColorOptions ?? undefined} />
         </div>
-        {sp?.distinctions && <p className="mt-3 text-xs text-muted">Distinctions: {sp.distinctions}</p>}
+        {sp?.distinctions && <p className="mt-3 text-xs text-muted">Distinctions: {t(sp.distinctions)}</p>}
       </Section>
 
       <Section title="Backstory">

@@ -4,11 +4,14 @@ import { useStore } from './store';
 import Roster from './pages/Roster';
 import Builder from './pages/Builder';
 import Sheet from './pages/Sheet';
+import Settings from './pages/Settings';
+import { useT } from './aliases/useT';
 
 export default function App() {
   const route = useRoute();
   const theme = useStore((s) => s.settings.theme);
   const setSettings = useStore((s) => s.setSettings);
+  const t = useT();
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -44,8 +47,12 @@ export default function App() {
               <path d="M16 3v6M16 23v6M3 16h6M23 16h6" stroke="currentColor" strokeWidth="1.5" />
             </svg>
             <span className="font-mono text-sm uppercase tracking-[0.2em]">
-              SW5e <span className="text-accent">Character Builder</span>
+              {t('SW5e')} <span className="text-accent">Character Builder</span>
             </span>
+          </a>
+          <div className="flex items-center gap-2">
+          <a className="btn" href={href.settings()} aria-current={route.page === 'settings' ? 'page' : undefined}>
+            ⚙ Setting
           </a>
           <button
             className="btn"
@@ -54,12 +61,14 @@ export default function App() {
           >
             {theme === 'dark' ? '☀ Light' : '☾ Dark'}
           </button>
+          </div>
         </div>
       </header>
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
         {route.page === 'roster' && <Roster />}
         {route.page === 'builder' && <Builder id={route.id} step={route.step} />}
         {route.page === 'sheet' && <Sheet id={route.id} />}
+        {route.page === 'settings' && <Settings />}
       </main>
       <footer className="no-print border-t border-line py-4 text-center text-xs text-muted">
         Rules content from{' '}
