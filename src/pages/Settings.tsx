@@ -44,7 +44,7 @@ export default function Settings() {
     <div className="space-y-4">
       {/* Plain markup (not StepIntro) so this page's own text isn't aliased. */}
       <div>
-        <h1 className="text-2xl font-semibold">Setting</h1>
+        <h1 className="text-2xl font-semibold">Settings</h1>
         <p className="mt-1 max-w-3xl text-sm text-muted">
           Play the SW5e rules in another setting by renaming its terms. Save as many alias sets as you like and pick the
           one to use. An alias set replaces SW5e words everywhere they're shown: labels, names of species, powers and

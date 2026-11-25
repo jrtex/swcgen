@@ -52,8 +52,13 @@ export default function App() {
             </span>
           </a>
           <div className="flex items-center gap-2">
-          <a className="btn" href={href.settings()} title="Setting and alias sets" aria-current={route.page === 'settings' ? 'page' : undefined}>
-            ⚙ {activeSet || 'Setting'}
+          {activeSet && (
+            <span className="badge max-w-[12rem] truncate border-accent/50 text-accent" title={`Active alias set: ${activeSet}`}>
+              {activeSet}
+            </span>
+          )}
+          <a className="btn" href={href.settings()} aria-current={route.page === 'settings' ? 'page' : undefined}>
+            ⚙ Settings
           </a>
           <button
             className="btn"
