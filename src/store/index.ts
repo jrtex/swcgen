@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { clampLevel, createCharacter, newId, parseCharacter, type Character } from '../model/character';
-import { DEFAULT_ALIASES, type AliasPack, type AliasSettings } from '../aliases';
+import { DEFAULT_ALIASES, migrateAliases, uniqueName, type AliasPack, type AliasSet, type AliasSettings } from '../aliases';
 
 export type Theme = 'dark' | 'light';
 
@@ -21,6 +21,13 @@ interface State {
   update: (id: string, fn: (c: Character) => Character) => void;
   importJson: (text: string) => string;
   setSettings: (patch: Partial<Settings>) => void;
+  /** Saves a new alias set (name made unique) and returns its id. */
+  addAliasSet: (pack: AliasPack) => string;
+  updateAliasSet: (id: string, patch: Partial<AliasPack>) => void;
+  /** Deletes a set; deleting the active one switches back to the defaults. */
+  deleteAliasSet: (id: string) => void;
+  /** null = Star Wars defaults. */
+  setActiveAliasSet: (id: string | null) => void;
 }
 
 const safeStorage = createJSONStorage(() => {
@@ -42,7 +49,10 @@ const safeStorage = createJSONStorage(() => {
 
 export const useStore = create<State>()(
   persist(
-    (set, get) => ({
+    (set, get) => {
+      const setAliases = (fn: (a: AliasSettings) => AliasSettings) =>
+        set((s) => ({ settings: { ...s.settings, aliases: fn(s.settings.aliases) } }));
+      return {
       characters: {},
       order: [],
       settings: { includeExpanded: false, theme: 'dark', aliases: DEFAULT_ALIASES },
@@ -91,10 +101,26 @@ export const useStore = create<State>()(
       },
 
       setSettings: (patch) => set((s) => ({ settings: { ...s.settings, ...patch } })),
-    }),
+
+      addAliasSet: (pack) => {
+        const { sets } = get().settings.aliases;
+        const added: AliasSet = { id: newId(), name: uniqueName(pack.name, sets.map((x) => x.name)), entries: pack.entries };
+        setAliases((a) => ({ ...a, sets: [...a.sets, added] }));
+        return added.id;
+      },
+
+      updateAliasSet: (id, patch) =>
+        setAliases((a) => ({ ...a, sets: a.sets.map((x) => (x.id === id ? { ...x, ...patch } : x)) })),
+
+      deleteAliasSet: (id) =>
+        setAliases((a) => ({ sets: a.sets.filter((x) => x.id !== id), activeId: a.activeId === id ? null : a.activeId })),
+
+      setActiveAliasSet: (id) => setAliases((a) => ({ ...a, activeId: id })),
+      };
+    },
     {
       name: 'swcgen',
-      version: 3,
+      version: 4,
       storage: safeStorage,
       migrate: (persisted, version) => {
         const s = persisted as Pick<State, 'characters' | 'order' | 'settings'>;
@@ -107,6 +133,10 @@ export const useStore = create<State>()(
         if (version < 3 && s?.settings) {
           // v2 -> v3: settings gain setting aliases (off by default).
           s.settings = { ...s.settings, aliases: s.settings.aliases ?? DEFAULT_ALIASES };
+        }
+        if (version < 4 && s?.settings) {
+          // v3 -> v4: the single alias pack becomes a list of named sets.
+          s.settings = { ...s.settings, aliases: migrateAliases(s.settings.aliases) };
         }
         return s as State;
       },

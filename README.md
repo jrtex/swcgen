@@ -21,10 +21,16 @@ The finished character is shown as a character sheet that you can print or save 
 
 The rules work for any setting, not just Star Wars. Open **⚙ Setting** in the header to rename SW5e terms, for example **Force → Telekinetic** or **Species → Ancestry**. Each alias is applied everywhere text is shown: labels, the names of species, classes, powers and features, and the rules text.
 
+Aliases are kept in named **alias sets**, so you can keep one per setting:
+
+- **+ New set** starts an empty set; **New from example** starts from a generic set to edit. **Duplicate** copies a set to experiment with.
+- Pick the set in use from **Active setting**. Choose **None (Star Wars defaults)** to turn aliases off. The header button shows the active set's name.
+- Changes are saved as you type. You can edit a set without using it; the preview shows what it does.
+
 - Matching ignores case and keeps the original's capitalisation (force → telekinetic, Force → Telekinetic, FORCE → TELEKINETIC).
 - Whole-word aliases also cover plurals ("Droids" → "Constructs"). Turn off **Whole word** for terms that appear inside longer words, like "forcecasting".
 - Longer terms are replaced first, so "Force Points" can have its own alias alongside "Force".
-- **Load example** gives you a starting point; **Export** and **Import** save and share a setting as a JSON file:
+- **Export** saves one set as a JSON file and **Import** adds it back as a new set (renamed if the name is taken):
 
 ```json
 {

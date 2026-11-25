@@ -12,6 +12,7 @@ export default function App() {
   const theme = useStore((s) => s.settings.theme);
   const setSettings = useStore((s) => s.setSettings);
   const t = useT();
+  const activeSet = useStore((s) => s.settings.aliases.sets.find((x) => x.id === s.settings.aliases.activeId)?.name);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -51,8 +52,8 @@ export default function App() {
             </span>
           </a>
           <div className="flex items-center gap-2">
-          <a className="btn" href={href.settings()} aria-current={route.page === 'settings' ? 'page' : undefined}>
-            ⚙ Setting
+          <a className="btn" href={href.settings()} title="Setting and alias sets" aria-current={route.page === 'settings' ? 'page' : undefined}>
+            ⚙ {activeSet || 'Setting'}
           </a>
           <button
             className="btn"

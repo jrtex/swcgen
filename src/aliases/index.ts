@@ -1,3 +1,5 @@
+import { newId } from '../model/character';
+
 /**
  * Setting aliases: display-only term substitution so the SW5e mechanics can
  * be played in another setting ("Force" -> "Telekinetic", "Wookiee" -> ...).
@@ -24,17 +26,20 @@ export interface AliasPack {
   entries: AliasEntry[];
 }
 
+/** A saved, named alias set. */
+export interface AliasSet extends AliasPack {
+  id: string;
+}
+
 export interface AliasSettings {
-  enabled: boolean;
-  pack: AliasPack;
+  sets: AliasSet[];
+  /** The set in use; null means the Star Wars defaults (no aliases). */
+  activeId: string | null;
 }
 
 export type Translate = (s: string | null | undefined) => string;
 
-export const DEFAULT_ALIASES: AliasSettings = {
-  enabled: false,
-  pack: { name: 'Star Wars (default)', entries: [] },
-};
+export const DEFAULT_ALIASES: AliasSettings = { sets: [], activeId: null };
 
 const e = (from: string, to: string, wholeWord = true): AliasEntry => ({ from, to, wholeWord });
 
@@ -137,4 +142,37 @@ export function parsePack(json: unknown): AliasPack {
     return { from: r.from, to: r.to, wholeWord: r.wholeWord !== false };
   });
   return { name: typeof o.name === 'string' && o.name.trim() ? o.name : 'Imported', entries };
+}
+
+const NO_ENTRIES: AliasEntry[] = [];
+
+/** Entries of the active set ([] when none is active or the id is unknown). */
+export function activeEntries(a: AliasSettings | undefined): AliasEntry[] {
+  if (!a?.activeId) return NO_ENTRIES;
+  return a.sets.find((x) => x.id === a.activeId)?.entries ?? NO_ENTRIES;
+}
+
+/** `name`, or `name (2)`, `name (3)`, ... so it doesn't clash with `taken` (ignoring case). */
+export function uniqueName(name: string, taken: string[]): string {
+  const base = name.trim() || 'Untitled';
+  const used = new Set(taken.map((n) => n.trim().toLowerCase()));
+  if (!used.has(base.toLowerCase())) return base;
+  for (let i = 2; ; i++) {
+    const candidate = `${base} (${i})`;
+    if (!used.has(candidate.toLowerCase())) return candidate;
+  }
+}
+
+/** Converts stored alias settings from the single-pack shape ({ enabled, pack }) to sets. */
+export function migrateAliases(old: unknown): AliasSettings {
+  const o = (old ?? {}) as Record<string, unknown>;
+  if (Array.isArray(o.sets)) return old as AliasSettings;
+  try {
+    const pack = parsePack(o.pack);
+    if (!pack.entries.length) return DEFAULT_ALIASES;
+    const set: AliasSet = { id: newId(), ...pack };
+    return { sets: [set], activeId: o.enabled === true ? set.id : null };
+  } catch {
+    return DEFAULT_ALIASES;
+  }
 }

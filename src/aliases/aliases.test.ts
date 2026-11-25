@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { compileAliases, EXAMPLE_PACK, parsePack, type AliasEntry } from '.';
+import {
+  activeEntries,
+  compileAliases,
+  DEFAULT_ALIASES,
+  EXAMPLE_PACK,
+  migrateAliases,
+  parsePack,
+  uniqueName,
+  type AliasEntry,
+} from '.';
 
 const w = (from: string, to: string, wholeWord = true): AliasEntry => ({ from, to, wholeWord });
 
@@ -67,5 +76,45 @@ describe('parsePack', () => {
     expect(() => parsePack(null)).toThrow();
     expect(() => parsePack({ name: 'X' })).toThrow(/entries/);
     expect(() => parsePack({ entries: [{ from: 'a' }] })).toThrow(/Entry 1/);
+  });
+});
+
+describe('alias sets', () => {
+  const set = (id: string, entries: AliasEntry[] = [w('Force', 'Psi')]) => ({ id, name: id, entries });
+
+  it('activeEntries returns the active set, or nothing', () => {
+    const a = { sets: [set('a'), set('b', [w('Tech', 'Gadget')])], activeId: 'b' };
+    expect(activeEntries(a)).toEqual([w('Tech', 'Gadget')]);
+    expect(activeEntries({ ...a, activeId: null })).toEqual([]);
+    expect(activeEntries({ ...a, activeId: 'gone' })).toEqual([]);
+    expect(activeEntries(undefined)).toEqual([]);
+  });
+
+  it('uniqueName avoids clashes, ignoring case', () => {
+    expect(uniqueName('Generic', [])).toBe('Generic');
+    expect(uniqueName('Generic', ['generic'])).toBe('Generic (2)');
+    expect(uniqueName('Generic', ['Generic', 'Generic (2)'])).toBe('Generic (3)');
+    expect(uniqueName('  ', [])).toBe('Untitled');
+  });
+
+  it('migrates the single-pack shape', () => {
+    const pack = { name: 'Fantasy', entries: [w('Force', 'Magic')] };
+    const on = migrateAliases({ enabled: true, pack });
+    expect(on.sets).toHaveLength(1);
+    expect(on.sets[0]).toMatchObject(pack);
+    expect(on.activeId).toBe(on.sets[0].id);
+
+    const off = migrateAliases({ enabled: false, pack });
+    expect(off.sets).toHaveLength(1);
+    expect(off.activeId).toBeNull();
+
+    expect(migrateAliases({ enabled: true, pack: { name: 'x', entries: [] } })).toEqual(DEFAULT_ALIASES);
+    expect(migrateAliases('garbage')).toEqual(DEFAULT_ALIASES);
+    expect(migrateAliases(undefined)).toEqual(DEFAULT_ALIASES);
+  });
+
+  it('leaves the sets shape alone', () => {
+    const a = { sets: [set('a')], activeId: 'a' };
+    expect(migrateAliases(a)).toBe(a);
   });
 });
