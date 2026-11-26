@@ -65,6 +65,35 @@ npm run dev
 
 Then open http://localhost:5173.
 
+## Install as a Linux service
+
+Run the builder as a background service and open it in your browser. The release tarball contains a single self-contained server binary with the app built in. The target machine needs only **systemd**: no Node, web server or Docker.
+
+```bash
+tar xzf swcgen-<version>-linux-amd64.tar.gz      # or -arm64 for a Raspberry Pi
+cd swcgen-<version>-linux-amd64
+./install.sh                                      # just for you, no sudo; starts at login
+```
+
+Then open **http://localhost:8737/** and bookmark it.
+
+| Option | Effect |
+|---|---|
+| `./install.sh --linger` | Per-user, but starts at boot without logging in |
+| `sudo ./install.sh --system` | System-wide service in `/opt/swcgen`, running as a locked-down `swcgen` user |
+| `--listen 0.0.0.0:8737` | Let other devices on your network connect (open the port in the firewall too; there is no password) |
+
+- **Upgrade**: run the new version's `install.sh` with the same options. Settings are kept.
+- **Settings**: `~/.config/swcgen/swcgen.env` (or `/etc/swcgen/swcgen.env`), then `systemctl --user restart swcgen` (or `sudo systemctl restart swcgen`).
+- **Logs**: `journalctl --user -u swcgen` (or `sudo journalctl -u swcgen`).
+- **Uninstall**: `~/.local/lib/swcgen/uninstall.sh` (or `sudo /opt/swcgen/uninstall.sh --system`). Add `--purge` to remove settings too.
+
+> Characters are saved in the browser **per address**. `localhost:8737`, `127.0.0.1:8737` and a different port each have their own list, so keep using the same URL and port. Export characters as JSON before moving them.
+
+### Building the release
+
+`npm run package:linux` builds `release/swcgen-<version>-linux-{amd64,arm64}.tar.gz` and `SHA256SUMS`. It needs Node 18+ plus Go 1.22+, or podman/docker if Go isn't installed (it then builds in a `golang` container). The server lives in `server/` (Go standard library only) and the install scripts and systemd units live in `packaging/linux/`.
+
 ## Other commands
 
 | Command | What it does |
@@ -73,6 +102,7 @@ Then open http://localhost:5173.
 | `npm run build` | Build a static site into `dist/` |
 | `npm run preview` | Serve the built site locally |
 | `npm run fetch-data` | Refresh the rules data from the SW5e API |
+| `npm run package:linux` | Build the Linux service tarballs into `release/` |
 
 ## Credits
 

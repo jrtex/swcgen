@@ -1,2 +1,6 @@
 node_modules
 dist
+release
+server/web/*
+!server/web/.gitkeep
+.cache

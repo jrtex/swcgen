@@ -1,0 +1,2 @@
+# Account for the system-wide swcgen service. See sysusers.d(5).
+u swcgen - "SW5e Character Builder" - -

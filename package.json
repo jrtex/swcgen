@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "fetch-data": "tsx scripts/fetch-data.ts"
+    "fetch-data": "tsx scripts/fetch-data.ts",
+    "package:linux": "sh scripts/package-linux.sh"
   },
   "dependencies": {
     "@fontsource/exo-2": "^5.1.0",

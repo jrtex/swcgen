@@ -1,0 +1,15 @@
+[Unit]
+Description=SW5e Character Builder (web app)
+Documentation=file://%h/.local/lib/swcgen/README.txt
+After=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=-%h/.config/swcgen/swcgen.env
+ExecStart=%h/.local/lib/swcgen/swcgen
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
