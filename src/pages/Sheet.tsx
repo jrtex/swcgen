@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { ABILITIES, ABILITY_ABBR } from '../model/types';
 import { fmtMod } from '../rules';
 import { href, navigate } from '../router';
-import { exportCharacter } from '../store';
+import { exportCharacter, useStore } from '../store';
 import { MAX_LEVEL } from '../model/character';
 import { CharacterContext, useCharacterState } from '../store/useCharacter';
 import { Badge, IssueList } from '../components/shared/Badges';
@@ -45,9 +45,7 @@ export default function Sheet({ id }: { id: string }) {
     <CharacterContext.Provider value={ctx}>
       <div className="space-y-4">
         <div className="no-print flex flex-wrap items-center justify-between gap-2">
-          <a className="btn" href={href.roster()}>
-            ← Roster
-          </a>
+          <BackLink campaignId={c.campaignId} />
           <div className="flex flex-wrap gap-2">
             <a className="btn" href={href.build(id)}>
               Edit
@@ -343,5 +341,15 @@ export default function Sheet({ id }: { id: string }) {
         </div>
       </div>
     </CharacterContext.Provider>
+  );
+}
+
+/** Back to the character's campaign, or home for characters without one. */
+function BackLink({ campaignId }: { campaignId: string | null }) {
+  const name = useStore((s) => (campaignId ? s.campaigns[campaignId]?.name : undefined));
+  return (
+    <a className="btn" href={name && campaignId ? href.campaign(campaignId) : href.roster()}>
+      ← {name ?? 'Home'}
+    </a>
   );
 }

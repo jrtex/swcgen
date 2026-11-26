@@ -24,6 +24,8 @@ export interface Character {
   schemaVersion: number;
   createdAt: string;
   updatedAt: string;
+  /** The campaign this character belongs to (local only; never exported). */
+  campaignId: string | null;
   level: number;
   speciesId: string | null;
   classId: string | null;
@@ -78,6 +80,7 @@ export function createCharacter(): Character {
     schemaVersion: SCHEMA_VERSION,
     createdAt: now,
     updatedAt: now,
+    campaignId: null,
     level: 1,
     speciesId: null,
     classId: null,
@@ -122,6 +125,8 @@ export function parseCharacter(input: unknown): Character {
     id: str(o.id) ?? base.id,
     createdAt: str(o.createdAt) ?? base.createdAt,
     updatedAt: str(o.updatedAt) ?? base.updatedAt,
+    // Membership is local; the importer decides which campaign it goes in.
+    campaignId: null,
     level: o.schemaVersion === 1 ? 1 : clampLevel(o.level),
     speciesId: str(o.speciesId),
     classId: str(o.classId),

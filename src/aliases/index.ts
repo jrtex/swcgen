@@ -146,10 +146,24 @@ export function parsePack(json: unknown): AliasPack {
 
 const NO_ENTRIES: AliasEntry[] = [];
 
-/** Entries of the active set ([] when none is active or the id is unknown). */
+/** Entries of the set `setId` ([] for null = Star Wars defaults, or an unknown id). */
+export function entriesFor(a: AliasSettings | undefined, setId: string | null): AliasEntry[] {
+  if (!a || !setId) return NO_ENTRIES;
+  return a.sets.find((x) => x.id === setId)?.entries ?? NO_ENTRIES;
+}
+
+/** Entries of the global (outside campaigns) set. */
 export function activeEntries(a: AliasSettings | undefined): AliasEntry[] {
-  if (!a?.activeId) return NO_ENTRIES;
-  return a.sets.find((x) => x.id === a.activeId)?.entries ?? NO_ENTRIES;
+  return entriesFor(a, a?.activeId ?? null);
+}
+
+/**
+ * The alias set in effect: inside a campaign, the campaign's own set (null =
+ * Star Wars defaults); outside campaigns, the global default.
+ */
+export function scopedSetId(a: AliasSettings | undefined, campaign: { aliasSetId: string | null } | undefined): string | null {
+  if (campaign) return campaign.aliasSetId;
+  return a?.activeId ?? null;
 }
 
 /** `name`, or `name (2)`, `name (3)`, ... so it doesn't clash with `taken` (ignoring case). */

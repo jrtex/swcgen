@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   activeEntries,
   compileAliases,
+  entriesFor,
+  scopedSetId,
   DEFAULT_ALIASES,
   EXAMPLE_PACK,
   migrateAliases,
@@ -116,5 +118,24 @@ describe('alias sets', () => {
   it('leaves the sets shape alone', () => {
     const a = { sets: [set('a')], activeId: 'a' };
     expect(migrateAliases(a)).toBe(a);
+  });
+});
+
+describe('alias scope', () => {
+  const a = { sets: [{ id: 's1', ...EXAMPLE_PACK }, { id: 's2', name: 'B', entries: [w('Force', 'Magic')] }], activeId: 's1' };
+
+  it('uses the global default outside campaigns', () => {
+    expect(scopedSetId(a, undefined)).toBe('s1');
+  });
+
+  it("uses the campaign's own set inside a campaign, even when it's the Star Wars defaults", () => {
+    expect(scopedSetId(a, { aliasSetId: 's2' })).toBe('s2');
+    expect(scopedSetId(a, { aliasSetId: null })).toBeNull();
+  });
+
+  it('resolves entries by set id', () => {
+    expect(entriesFor(a, 's2')).toEqual([w('Force', 'Magic')]);
+    expect(entriesFor(a, null)).toEqual([]);
+    expect(entriesFor(a, 'gone')).toEqual([]);
   });
 });

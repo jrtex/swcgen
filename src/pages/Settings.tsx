@@ -14,6 +14,8 @@ export default function Settings() {
   const addAliasSet = useStore((s) => s.addAliasSet);
   const deleteAliasSet = useStore((s) => s.deleteAliasSet);
   const setActiveAliasSet = useStore((s) => s.setActiveAliasSet);
+  const campaigns = useStore((s) => s.campaigns);
+  const usedBy = (setId: string) => Object.values(campaigns).filter((c) => c.aliasSetId === setId).map((c) => c.name);
   const fileRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(activeId ?? sets[0]?.id ?? null);
@@ -35,7 +37,11 @@ export default function Settings() {
   };
 
   const remove = (x: AliasSet) => {
-    if (!confirm(`Delete the alias set "${x.name}"? This can't be undone.`)) return;
+    const users = usedBy(x.id);
+    const note = users.length
+      ? `\n\nUsed by ${users.length === 1 ? 'the campaign' : 'the campaigns'} ${users.map((n) => `"${n}"`).join(', ')}, which will switch to the Star Wars defaults.`
+      : '';
+    if (!confirm(`Delete the alias set "${x.name}"? This can't be undone.${note}`)) return;
     deleteAliasSet(x.id);
     if (editingId === x.id) setEditingId(sets.find((y) => y.id !== x.id)?.id ?? null);
   };
@@ -49,13 +55,13 @@ export default function Settings() {
           Play the SW5e rules in another setting by renaming its terms. Save as many alias sets as you like and pick the
           one to use. An alias set replaces SW5e words everywhere they're shown: labels, names of species, powers and
           features, and rules text. Your characters are not changed, so you can switch sets or go back to the Star Wars
-          defaults at any time.
+          defaults at any time. Each campaign picks its own set; the default below applies everywhere else.
         </p>
       </div>
 
       <section className="panel flex flex-wrap items-center gap-3 p-4">
         <label htmlFor="active-set" className="h-section">
-          Active setting
+          Default (outside campaigns)
         </label>
         <select
           id="active-set"
@@ -117,14 +123,19 @@ export default function Settings() {
                     <span className="text-xs text-muted">
                       · {x.entries.length} alias{x.entries.length === 1 ? '' : 'es'}
                     </span>
-                    {on && <span className="badge ml-2 border-ok/60 text-ok">Active</span>}
+                    {on && <span className="badge ml-2 border-ok/60 text-ok">Default</span>}
+                    {usedBy(x.id).length > 0 && (
+                      <span className="ml-2 text-xs text-muted" title={usedBy(x.id).join(', ')}>
+                        · used by {usedBy(x.id).length} campaign{usedBy(x.id).length === 1 ? '' : 's'}
+                      </span>
+                    )}
                   </button>
                   <div className="flex flex-wrap gap-1.5">
                     <button className="btn px-2 py-0.5" onClick={() => setEditingId(x.id)} disabled={selected}>
                       Edit
                     </button>
                     <button className="btn px-2 py-0.5" onClick={() => setActiveAliasSet(on ? null : x.id)}>
-                      {on ? 'Stop using' : 'Use'}
+                      {on ? 'Clear default' : 'Make default'}
                     </button>
                     <button className="btn px-2 py-0.5" onClick={() => add(`${x.name} copy`, x.entries)}>
                       Duplicate
@@ -168,10 +179,10 @@ function SetEditor({ set, active }: { set: AliasSet; active: boolean }) {
         title="Edit alias set"
         right={
           active ? (
-            <span className="badge border-ok/60 text-ok">Active</span>
+            <span className="badge border-ok/60 text-ok">Default</span>
           ) : (
             <button className="btn" onClick={() => setActiveAliasSet(set.id)}>
-              Use this set
+              Make default
             </button>
           )
         }

@@ -5,14 +5,44 @@ import Roster from './pages/Roster';
 import Builder from './pages/Builder';
 import Sheet from './pages/Sheet';
 import Settings from './pages/Settings';
-import { useT } from './aliases/useT';
+import Campaign from './pages/Campaign';
+import { useScopedSetId, useT } from './aliases/useT';
+import { AliasScopeContext } from './aliases/scope';
+import type { Route } from './router';
+
+/** The campaign whose alias set applies on this route, or undefined (global default). */
+function useScopeFor(route: Route): string | undefined {
+  return useStore((s) => {
+    if (route.page === 'campaign') return s.campaigns[route.id] ? route.id : undefined;
+    if (route.page === 'builder' || route.page === 'sheet') {
+      const cid = s.characters[route.id]?.campaignId;
+      return cid && s.campaigns[cid] ? cid : undefined;
+    }
+    return undefined;
+  });
+}
 
 export default function App() {
   const route = useRoute();
+  const scope = useScopeFor(route);
+  return (
+    <AliasScopeContext.Provider value={scope}>
+      <Shell route={route} />
+    </AliasScopeContext.Provider>
+  );
+}
+
+function Shell({ route }: { route: Route }) {
   const theme = useStore((s) => s.settings.theme);
   const setSettings = useStore((s) => s.setSettings);
   const t = useT();
-  const activeSet = useStore((s) => s.settings.aliases.sets.find((x) => x.id === s.settings.aliases.activeId)?.name);
+  const setId = useScopedSetId();
+  const setName = useStore((s) => (setId ? s.settings.aliases.sets.find((x) => x.id === setId)?.name : undefined));
+  const campaignName = useStore((s) => {
+    const cid = route.page === 'campaign' ? route.id : route.page === 'builder' || route.page === 'sheet' ? s.characters[route.id]?.campaignId : null;
+    return cid ? s.campaigns[cid]?.name : undefined;
+  });
+  const badge = setName && (campaignName ? `${setName} · ${campaignName}` : setName);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -40,7 +70,7 @@ export default function App() {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="no-print border-b border-line bg-panel/80 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <a href={href.roster()} className="flex items-center gap-2.5">
             <svg viewBox="0 0 32 32" className="h-7 w-7 text-accent" aria-hidden>
               <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" strokeWidth="2.5" />
@@ -51,10 +81,10 @@ export default function App() {
               {t('SW5e')} <span className="text-accent">Character Builder</span>
             </span>
           </a>
-          <div className="flex items-center gap-2">
-          {activeSet && (
-            <span className="badge max-w-[12rem] truncate border-accent/50 text-accent" title={`Active alias set: ${activeSet}`}>
-              {activeSet}
+          <div className="flex min-w-0 flex-wrap items-center justify-end gap-2">
+          {badge && (
+            <span className="badge max-w-[12rem] truncate border-accent/50 text-accent" title={`Alias set in use: ${badge}`}>
+              {badge}
             </span>
           )}
           <a className="btn" href={href.settings()} aria-current={route.page === 'settings' ? 'page' : undefined}>
@@ -74,6 +104,7 @@ export default function App() {
         {route.page === 'roster' && <Roster />}
         {route.page === 'builder' && <Builder id={route.id} step={route.step} />}
         {route.page === 'sheet' && <Sheet id={route.id} />}
+        {route.page === 'campaign' && <Campaign id={route.id} />}
         {route.page === 'settings' && <Settings />}
       </main>
       <footer className="no-print border-t border-line py-4 text-center text-xs text-muted">
