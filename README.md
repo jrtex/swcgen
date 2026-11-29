@@ -37,6 +37,8 @@ Then open http://localhost:5173.
 
 Run the builder as a background service and open it in your browser. The release tarball contains a single self-contained server binary with the app built in. The target machine needs only **systemd**: no Node, web server or Docker.
 
+Download the tarball for your machine from the **[latest release](https://github.com/jrtex/swcgen/releases/latest)**: `amd64` for most PCs, `arm64` for a Raspberry Pi or other ARM device. Then:
+
 ```bash
 tar xzf swcgen-<version>-linux-amd64.tar.gz      # or -arm64 for a Raspberry Pi
 cd swcgen-<version>-linux-amd64
@@ -59,6 +61,8 @@ Then open **http://localhost:8737/** and bookmark it.
 > Characters are saved in the browser **per address**. `localhost:8737`, `127.0.0.1:8737` and a different port each have their own list, so keep using the same URL and port. Export characters as JSON before moving them.
 
 ### Building the release
+
+No release for your platform, or want to build it yourself? Run `npm run package:linux`, then extract the tarball from `release/` and run `install.sh` from inside it. `packaging/linux/install.sh` won't work on its own, because it needs the built `swcgen` binary next to it.
 
 `npm run package:linux` builds `release/swcgen-<version>-linux-{amd64,arm64}.tar.gz` and `SHA256SUMS`. It needs Node 18+ plus Go 1.22+, or podman/docker if Go isn't installed (it then builds in a `golang` container). The server lives in `server/` (Go standard library only) and the install scripts and systemd units live in `packaging/linux/`.
 

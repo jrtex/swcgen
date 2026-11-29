@@ -15,8 +15,15 @@ GO_IMAGE=${GO_IMAGE:-docker.io/library/golang:1.23}
 
 VERSION=$(node -p "require('$ROOT/package.json').version")
 if git -C "$ROOT" rev-parse --git-dir >/dev/null 2>&1; then
-	REV=$(git -C "$ROOT" describe --always --dirty 2>/dev/null || echo unknown)
-	VERSION="$VERSION+$REV"
+	TAG=$(git -C "$ROOT" describe --tags --exact-match --match 'v*' 2>/dev/null || true)
+	if [ -n "$TAG" ] && [ -z "$(git -C "$ROOT" status --porcelain)" ]; then
+		# Clean checkout of a release tag: the version is just the tag.
+		[ "${TAG#v}" = "$VERSION" ] ||
+			{ echo "error: tag $TAG doesn't match package.json version $VERSION" >&2; exit 1; }
+	else
+		REV=$(git -C "$ROOT" describe --always --dirty 2>/dev/null || echo unknown)
+		VERSION="$VERSION+$REV"
+	fi
 fi
 FILE_VERSION=$(echo "$VERSION" | sed 's/+.*//')
 
